@@ -1,0 +1,14 @@
+/.build/
+/.lake/
+/Cases/generated/
+.DS_Store
+__pycache__/
+*.py[cod]
+*.olean
+*.ilean
+.env
+.env.*
+.vscode/
+.idea/
+*.zip
+*.log

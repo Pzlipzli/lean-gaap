@@ -1,0 +1,102 @@
+[
+ {
+  "i": 1,
+  "asc": "ASC 606-10-25-9",
+  "title": "两份合同要合并吗？",
+  "summary": "先看签订时间和客户关系，两项必须同时成立。再看 (a) 至 (c)，任一项成立就触发合并。外侧两个 && 连接前提，括号内 || 连接三个独立理由。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "name": "combine",
+  "limit": "只比较两份合同。“相近”没有写死为几天。关联关系、商业目标和履约义务须先查证。",
+  "extra": null
+ },
+ {
+  "i": 2,
+  "asc": "ASC 606-10-25-19",
+  "title": "商品或服务可明确区分吗？",
+  "summary": "(a) 有两条获益途径，任选一条，故用 ||。(b) 要求合同中的转让承诺可单独识别，故再用 &&。第二项不能由产品可单卖直接代替。",
+  "link": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+  "name": "distinct",
+  "limit": "是否需要重大整合、定制或存在高度依赖，要结合 25-20 至 25-22。可区分后还需考虑系列规则。",
+  "extra": null
+ },
+ {
+  "i": 3,
+  "asc": "ASC 606-10-25-27",
+  "title": "是否在一段时间内履约？",
+  "summary": "(a) 客户同步取得并消耗利益，(b) 客户控制在建或改良中的资产，(c) 无其他用途且对迄今履约有可执行收款权。三条用 ||，只有 (c) 的两半用 &&。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+  "name": "overTime",
+  "limit": "在合同开始时判断。25-28 至 25-29 涉及实际用途及可执行权利。时段法进度和具体金额另算。",
+  "extra": null
+ },
+ {
+  "i": 4,
+  "asc": "ASC 606-10-25-23、24、30",
+  "title": "时点法商品能在本期确认吗？",
+  "summary": "25-24 与 25-30 将未按时段履约的义务交给时点法，所以先取反。25-23 把履约与客户取得控制权相连，所以还要同时满足 controlPassed。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+  "name": "pointOK",
+  "limit": "只看截至报告日能否累计确认，假设期初未确认。控制权来自证据综合判断，25-30 的指标不能机械地全部相与，也不能把收款当成控制权。",
+  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35"
+ },
+ {
+  "i": 5,
+  "asc": "ASC 606-10-55-83",
+  "title": "开票后由卖方代管，可以确认吗？",
+  "summary": "(a) 理由实质、(b) 单独标识、(c) 随时可实际交付、(d) 卖方不能自用也不能改供他人。四项须齐备。最后一项拆成两个取反条件，缺一个都不行。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "name": "holdChecks",
+  "limit": "只测试代管附加门槛。还要检查 25-30 的控制权和 55-84 的剩余保管服务及对价分摊。实物留在仓库本身不决定结果。",
+  "extra": "https://www.sec.gov/files/rules/interp/2017/33-10402.pdf"
+ },
+ {
+  "i": 6,
+  "asc": "ASC 606-10-45-2",
+  "title": "未收现金也有合同负债吗？",
+  "summary": "单笔全额对价下，先要求尚未转移。再判断是否已付款，或已经有无条件收款权且到期。用截至当日的两个状态相或，就能表达付款和到期孰早。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "name": "liability",
+  "limit": "限有效的单项合同、单笔全价、无部分履约、退款、解约、重大融资和其他余额。未收款且已到期还可能同时有应收款。真实多项合同要看净头寸。",
+  "extra": null
+ },
+ {
+  "i": 7,
+  "asc": "ASC 340-40-25-1、2",
+  "title": "取得合同的佣金能否先记资产？",
+  "summary": "25-2 以“若未取得合同是否仍会发生”为反事实检验。变量正向问是否仍发生，故代码取反。25-1 还要求预计可收回，故两项用 &&。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "name": "baseAsset",
+  "limit": "限为取得合同而发生的成本。不满足时还要看 25-3 等规定，例如无论成败都可明确向客户收取的成本。此处不推断所有替代处理。",
+  "extra": null
+ },
+ {
+  "i": 8,
+  "asc": "ASC 340-40-25-4",
+  "title": "可以立即把佣金计入费用吗？",
+  "summary": "条文允许选择，所以保留 elected。原本的摊销期为一年或更短，整月模型写成 n ≤ 12，等于 12 包含在内。decide 把可判定的比较转成真假。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "name": "expenseNow",
+  "limit": "仅对 R07 合格成本，假设按整月。受益期可能包含预期续约，不能直接读合同期限。公共企业还要注意 ASC 606-10-50-22 的简化选择披露。",
+  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=54"
+ },
+ {
+  "i": 9,
+  "asc": "ASC 340-40-35-1",
+  "title": "资本化后，累计摊销多少？",
+  "summary": "条文要求摊销模式与相关商品或服务转移一致。本例只有一项均匀服务，每月转移 1/n。累计转移比例为 min(m,n)/n。为避免整除误差，Lean 返回分子，实际金额再除以 n。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+  "name": "amortNum",
+  "limit": "均匀转移是场景假设。准则没有要求一律直线摊销。这里排除减值、预计转移时间变化、跨合同受益等情形。",
+  "extra": null
+ },
+ {
+  "i": 10,
+  "asc": "ASC 360-10-35-17",
+  "title": "长期资产减值为何会突然变化？",
+  "summary": "先比较账面额和使用及最终处置的预计未折现净现金流量之和，再比较账面额和公允价值。两次都严格大于才确认。计量用账面额减公允价值，不能减未折现现金流。",
+  "link": "https://www.grantthornton.com/content/dam/grantthornton/website/assets/content-page-files/audit/pdfs/viewpoint-2020/applying-ASC-360-right-use-assets/applying-asc-360-right-use-assets.pdf#page=12",
+  "name": "loss",
+  "limit": "适用于持有并使用、已触发测试的合适资产组。35-21、35-23、35-29 至 35-30 等另有限制。估计须有证据，考虑其他行动方案及可能性。排除商誉、待售资产及其他计量模型。",
+  "extra": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24"
+ }
+]

@@ -1,2 +1,87 @@
-# lean-gaap
-Search US GAAP terms, turn Chinese accounting scenarios into Lean 4 code, and check five bounded models. Research alpha.
+# Lean GAAP · 会计操作检验
+
+**v0.1.0-alpha**　[打开交互演示](https://pzlipzli.github.io/lean-gaap/) · [下载完整项目](https://github.com/Pzlipzli/lean-gaap/archive/refs/heads/main.zip) · [试用反馈](https://github.com/Pzlipzli/lean-gaap/issues/new/choose)
+
+Search US GAAP terms, turn a short Chinese transaction description into Lean 4 code, and check the result against five limited accounting models. Research prototype. Use synthetic data only.
+
+**如果收到 120 万预付款，能否在本期全部确认为收入？** 试着只改一句话，观察同一笔收款的结论如何改变。
+
+1. 在左侧输入「合同负债」、`deferred revenue` 或 `606-10-45-2`，查看段落出处、适用前提、字段与 Lean 定义。
+2. 在右侧载入「合同负债转收入」，或粘贴下面的模拟交易。点 **转写为 Lean**，核对金额、控制权判断和每个字段旁的原文依据。
+3. 把「尚未转移」改成「已转移」，再次转写。也可以改成「尚未发货」，看系统会追问哪个条件。
+
+> 客户已全额预付120万元，商品控制权尚未转移。我们计划本期将120万元合同负债全部转为收入。
+
+| 在单项时点履约、全额预收、期初未确认等假设下 | 模型累计收入 | 模型合同负债 | 对全额确认的判断 |
+|---|---:|---:|---|
+| 控制权尚未转移 | 0 元 | 120 万元 | 冲突 |
+| 控制权已转移 | 120 万元 | 0 元 | 一致 |
+| 只知道尚未发货 | 未确定 | 未确定 | 证据不足 |
+
+依据可追溯至 FASB 历史更新文件中的 [控制权与履约](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33)、[合同负债](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48)和[开票后代管](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72)。实际判断须核对适用报告期的 [FASB ASC](https://asc.fasb.org/)、合同与证据。
+
+![本机运行示例，Lean 验证了全额确认与模型冲突的断言](docs/preview.png)
+
+## 哪一步真的运行了 Lean？
+
+- **网页演示**和直接打开 `index.html` 均在浏览器解析中文，用 JavaScript 预览，页面会显示「尚未编译」。点「在 Lean 网页运行」并确认后，会将含数值和事实的独立代码带到 [Lean 网页编辑器](https://live.lean-lang.org/)。请检查该编辑器的输出。外部服务的版本与可用性可能变化。
+- **本地版**点击「运行 Lean」后，Python 只接收规定的结构化字段和预期结果，重建案例并调用本机 Lean。前后端生成的代码也会相互核对。点击「检验并存入项目」才会写入 `Cases/generated/`，该目录默认被 Git 忽略。
+- **独立复核**可点「下载独立 .lean」，在下载目录执行 `lean Transaction.lean`。文件已包含所需定义，无需本项目路径。界面上的「复制代码」得到的是引用项目模块的短版。
+
+[第一个案例](Cases/advance.lean)的核心是以下几行。输入金额以整元表示。`some false` 表示明确未转移，`none` 表示尚不清楚。
+
+```lean
+import Workbench
+open Workbench
+
+def transaction : Report :=
+  advance (some 1200000) (some false) (some 1200000)
+
+#eval transaction
+example : transaction = ⟨.conflict, some 0⟩ := by decide
+```
+
+`#eval` 打印计算结果，`by decide` 验证这组输入是否真的得到「冲突、模型收入为 0」。**编译通过也可以意味着冲突得到了验证。** 把最后一行的 `.conflict` 改成 `.consistent`，Lean 就会拒绝。该负向测试已包含在 `tests/parser.cjs --lean` 中。
+
+## 在本机运行
+
+需要 Python 3.9+ 和 [Lean 4](https://lean-lang.org/install/)。仓库的 `lean-toolchain` 指定 Lean 4.19.0，可用 elan 安装。程序只使用 Python 标准库和 Lean 自带库。
+
+```sh
+git clone https://github.com/Pzlipzli/lean-gaap.git
+cd lean-gaap
+lean --version
+python3 run.py --open
+```
+
+浏览器会打开终端显示的本机地址。默认使用 `http://127.0.0.1:8796/`，端口被占用时自动另选。关闭服务用 Ctrl+C。若 Lean 未加入 PATH，可设置环境变量 `LEAN` 为编译器绝对路径。Windows 可以用 `py -3` 代替 `python3`。
+
+## 测试与复现
+
+```sh
+python3 run.py --build
+python3 run.py --check
+node tests/parser.cjs --lean
+```
+
+- `--build` 直接从 `app/`、`data/` 和 Lean 定义生成单文件页面，无需安装 Lean。
+- `--check` 编译项目、证明和 `Cases/` 下的案例，含本地保存的案例。只在可信代码上运行。
+- 最后一条命令需 Node.js 18+。它检查 27 个输入、5 份固定案例、5 个独立文件和一条应失败的断言。
+- 可选的 `node tests/browser.cjs` 需要 Node 可加载 Playwright 和 Chromium，并另开终端启动 `python3 run.py --port 8796`。测试会重建预览图并保存一笔虚构案例。若端口不同，设置 `APP_URL` 为终端显示的地址，不带末尾斜杠。
+
+## 范围
+
+| 场景 | 可以改动的关键事实 | 案例 |
+|---|---|---|
+| 合同负债转收入 | 收款、控制权、拟确认收入 | [advance](Cases/advance.lean) |
+| 开票后代管 | 一般控制权条件、实质理由、标识、可交付性、自用与改供权 | [hold](Cases/hold.lean) |
+| 机器、备件和保管 | 三项分摊、已履行保管部分、拟确认收入 | [splitSale](Cases/splitSale.lean) |
+| 销售佣金 | 增量成本、可收回性、政策、原摊销月数 | [commission](Cases/commission.lean) |
+| 长期资产减值 | 账面金额、未折现现金流、公允价值、拟计提额 | [impairment](Cases/impairment.lean) |
+
+- [219 个词条](data/terms.json)含 194 个历史词头和 25 个研究补充概念。24 个词条可通过字段或场景关联至模型。其余提供检索与出处。近义词仅用于召回候选，定义可能随范围、版本改变。
+- [10 个局部规则](USGAAP.lean)对应[规则卡片](data/rules.json)和 [33 条字段映射](data/bindings.json)。[5 个场景函数](Workbench.lean)只使用部分规则，另有场景假设和金额计算。参见[研究案例](https://pzlipzli.github.io/lean-gaap/docs/review.html)与[对标说明](docs/COMPARISON.md)。
+- [中文解析器](app/logic.js)使用有限句式。建议每句一个事实，使用阿拉伯数字并注明单位。多个交易、币种、时段履约等需要单独分析。部分漏读、否定和复杂条件可能导致误判，请逐项核对，尤其是适用假设。
+- `consistent`、`conflict`、`missing`、`outside` 分别表示与模型一致、冲突、证据或方案不足、超出模型范围。只检验给定模型及输入的逻辑后果。未经过独立会计专业复核，不能据此判定财务造假、盈余管理或出具审计意见。
+
+**隐私**　请用虚构数据。原文在浏览器处理，导出文件、外部编辑器链接和本机保存的案例仍可能包含金额和交易特征。不要向公共 Issue、代码仓库或外部编辑器提交机密信息。见[反馈指南](CONTRIBUTING.md)。

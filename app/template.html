@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="engine" content="standalone"><title>Lean GAAP · 会计操作检验</title><style>@@CSS@@</style></head>
+<body><header><div class="wrap bar"><button data-act="home" class="brand"><svg viewBox="0 0 40 40" width="37" height="37" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#225a50"/><path d="M10 9v22h12" fill="none" stroke="#fff" stroke-width="3"/><path d="m16 19 5 5 10-12" fill="none" stroke="#a0f3bf" stroke-width="3.1" stroke-linejoin="round"/></svg>Lean GAAP <em>α 0.1</em></button>
+<nav><button data-act="home" class="on">操作检验</button><button data-act="catalog">准则目录</button><a href="docs/review.html" target="_blank" rel="noopener">研究案例 ↗</a></nav>
+<div class="row menu"><button data-act="guide">使用说明</button><a href="https://github.com/Pzlipzli/lean-gaap" target="_blank" rel="noopener">GitHub ↗</a></div></div></header>
+<main class="wrap">
+<div class="between top"><div><h1>会计操作检验</h1><p class="hint">查找准则，描述交易，再用 Lean 验证你的处理方案。</p></div><button class="engine" data-act="guide" id="env"></button></div>
+<div class="layout">
+<aside class="card column"><div class="between"><h2><i>01</i>查会计术语</h2><small>219 个词条</small></div>
+<div class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5 5"/></svg><input id="search" aria-label="搜索会计术语" placeholder="会计术语、英文、ASC 编号" autocomplete="off"><button data-act="erase" aria-label="清空术语">×</button></div>
+<div id="results" class="stack" hidden></div>
+<div class="row quick"><button data-act="term:G023">合同负债</button><button data-act="term:S12">佣金</button><button data-act="term:S17">资产减值</button><button data-act="term:S04">经营现金流</button></div>
+<div id="term" class="column"></div></aside>
+<section class="column">
+<div class="card column editor">
+<div class="between"><h2><i>02</i>描述会计操作</h2><select id="scene" aria-label="选择检验场景"></select></div>
+<div class="row samples" id="samples"></div>
+<div class="box"><textarea id="text" aria-label="输入交易和拟议操作" placeholder="例如，客户已预付 80 万元，商品控制权尚未转移。拟确认收入 80 万元。" maxlength="1200"></textarea><div class="between"><small id="count"></small><button class="link" data-act="clear">清空</button></div></div>
+<div class="between tools"><span class="hint small" id="instruction"></span><button data-act="parse" class="primary btn">转写为 Lean　→</button></div>
+</div>
+<div id="work" class="card column"></div>
+</section></div>
+</main>
+<footer class="wrap between"><span>US GAAP 局部模型　·　历史准则资料　·　待专业复核</span><button data-act="guide">范围、证据与隐私 ↗</button></footer>
+<dialog id="sheet"><div class="between sheetTitle"><h2 id="sheetT"></h2><button data-act="close" aria-label="关闭">关闭 ×</button></div><div class="column" id="sheetB"></div></dialog><div id="toast" role="status" hidden></div>
+<script type="application/json" id="bundle">@@BUNDLE@@</script><script>@@JS@@</script></body></html>

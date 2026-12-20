@@ -1,0 +1,471 @@
+[
+ {
+  "pos": "R01.near",
+  "en": "Contracts signed near each other",
+  "zh": "同时或相近时间签订",
+  "key": "nearSigning",
+  "type": "Bool",
+  "scope": "合同对",
+  "ref": "606-10-25-9",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "links": [
+   "S25"
+  ],
+  "note": "时间邻近须判断，不能自动设为同一天"
+ },
+ {
+  "pos": "R01.sameOrRelated",
+  "en": "Same customer or related party",
+  "zh": "同一客户或客户关联方",
+  "key": "sameOrRelatedCustomer",
+  "type": "Bool",
+  "scope": "合同对",
+  "ref": "606-10-25-9",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "links": [
+   "S25",
+   "G030",
+   "G158"
+  ],
+  "note": "先确定关联主体和时点"
+ },
+ {
+  "pos": "R01.packageDeal",
+  "en": "Negotiated together for one objective",
+  "zh": "一揽子谈判且有单一商业目标",
+  "key": "packageDeal",
+  "type": "Bool",
+  "scope": "合同对",
+  "ref": "606-10-25-9",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "links": [
+   "S25"
+  ],
+  "note": "两项事实合成的条件"
+ },
+ {
+  "pos": "R01.linkedPrice",
+  "en": "Consideration depends on the other contract",
+  "zh": "合同对价相互依赖",
+  "key": "linkedConsideration",
+  "type": "Bool",
+  "scope": "合同对",
+  "ref": "606-10-25-9",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "links": [
+   "S25",
+   "G182"
+  ],
+  "note": "经济联动不只指售价"
+ },
+ {
+  "pos": "R01.singlePO",
+  "en": "Single obligation across contracts",
+  "zh": "跨合同的相关承诺构成单一履约义务",
+  "key": "singleObligation",
+  "type": "Bool",
+  "scope": "合同对",
+  "ref": "606-10-25-9",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+  "links": [
+   "G141",
+   "S25"
+  ],
+  "note": "需先识别跨合同承诺"
+ },
+ {
+  "pos": "R02.alone",
+  "en": "Benefit on its own",
+  "zh": "客户可单独获益",
+  "key": "benefitAlone",
+  "type": "Bool",
+  "scope": "承诺的商品或服务",
+  "ref": "606-10-25-19",
+  "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+  "links": [
+   "S23"
+  ],
+  "note": "区分单独和借助资源"
+ },
+ {
+  "pos": "R02.withAvailable",
+  "en": "Benefit with readily available resources",
+  "zh": "客户结合易取得的其他资源可获益",
+  "key": "benefitWithResources",
+  "type": "Bool",
+  "scope": "承诺的商品或服务",
+  "ref": "606-10-25-19",
+  "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+  "links": [
+   "S23"
+  ],
+  "note": "与上一项相或"
+ },
+ {
+  "pos": "R02.separatePromise",
+  "en": "Promise separately identifiable",
+  "zh": "转让承诺可单独识别",
+  "key": "separatelyIdentifiable",
+  "type": "Bool",
+  "scope": "承诺的商品或服务",
+  "ref": "606-10-25-19",
+  "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+  "links": [
+   "S23"
+  ],
+  "note": "与可获益条件同时满足"
+ },
+ {
+  "pos": "R03.simultaneous",
+  "en": "Receive and consume as performed",
+  "zh": "同步取得并消耗利益",
+  "key": "consumeAsPerformed",
+  "type": "Bool",
+  "scope": "履约义务",
+  "ref": "606-10-25-27",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+  "links": [
+   "S24"
+  ],
+  "note": "同时获得并消耗"
+ },
+ {
+  "pos": "R03.controlsWIP",
+  "en": "Controls work in progress",
+  "zh": "客户控制正在形成或改良的资产",
+  "key": "controlsWorkInProgress",
+  "type": "Bool",
+  "scope": "履约义务",
+  "ref": "606-10-25-27",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+  "links": [
+   "S24",
+   "S09"
+  ],
+  "note": "在建资产的控制权不等于取得成品"
+ },
+ {
+  "pos": "R03.noAlt",
+  "en": "No alternative use",
+  "zh": "对企业无替代用途",
+  "key": "noAlternativeUse",
+  "type": "Bool",
+  "scope": "履约义务",
+  "ref": "606-10-25-27",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+  "links": [
+   "S24"
+  ],
+  "note": "与可执行收款权同时使用"
+ },
+ {
+  "pos": "R03.rightToDate",
+  "en": "Enforceable payment for performance to date",
+  "zh": "对迄今已履约部分有可执行收款权",
+  "key": "enforceableRightToDate",
+  "type": "Bool",
+  "scope": "履约义务",
+  "ref": "606-10-25-27",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+  "links": [
+   "S10"
+  ],
+  "note": "不得等同 R06.unconditional"
+ },
+ {
+  "pos": "R04.isOverTime",
+  "en": "Result of over-time assessment",
+  "zh": "时段履约判定结果",
+  "key": "overTime",
+  "type": "Bool",
+  "scope": "履约义务",
+  "ref": "606-10-25-23、24、30",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+  "links": [
+   "S24"
+  ],
+  "note": "来自 R03 输出，不是同义词"
+ },
+ {
+  "pos": "R04.controlPassed",
+  "en": "Customer obtains control",
+  "zh": "客户已取得该商品控制权",
+  "key": "customerControl",
+  "type": "Bool",
+  "scope": "单一时点商品、同一报告日",
+  "ref": "606-10-25-23、24、30",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+  "links": [
+   "S09"
+  ],
+  "note": "共享需同一标的、时点及履约范围"
+ },
+ {
+  "pos": "R05.substantive",
+  "en": "Substantive reason for holding",
+  "zh": "代管理由实质性",
+  "key": "substantiveReason",
+  "type": "Bool",
+  "scope": "代管商品",
+  "ref": "606-10-55-83",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "links": [
+   "S11"
+  ],
+  "note": "不是开票即满足"
+ },
+ {
+  "pos": "R05.identified",
+  "en": "Product earmarked for this customer",
+  "zh": "已单独标识为属于客户",
+  "key": "separatelyIdentified",
+  "type": "Bool",
+  "scope": "代管商品",
+  "ref": "606-10-55-83",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "links": [
+   "S11"
+  ],
+  "note": "产品标识不是 R02 的承诺识别"
+ },
+ {
+  "pos": "R05.ready",
+  "en": "Ready for physical delivery",
+  "zh": "可立即实际交付",
+  "key": "readyForTransfer",
+  "type": "Bool",
+  "scope": "代管商品",
+  "ref": "606-10-55-83",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "links": [
+   "S11"
+  ],
+  "note": "尚未实际交付仍可能满足"
+ },
+ {
+  "pos": "R05.canUse",
+  "en": "Seller can use product",
+  "zh": "卖方可自用",
+  "key": "sellerCanUse",
+  "type": "Bool",
+  "scope": "代管商品",
+  "ref": "606-10-55-83",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "links": [
+   "S11"
+  ],
+  "note": "准则条件须取反"
+ },
+ {
+  "pos": "R05.canRedirect",
+  "en": "Seller can redirect to another buyer",
+  "zh": "卖方可改供其他客户",
+  "key": "sellerCanRedirect",
+  "type": "Bool",
+  "scope": "代管商品",
+  "ref": "606-10-55-83",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+  "links": [
+   "S11"
+  ],
+  "note": "准则条件须取反"
+ },
+ {
+  "pos": "R06.transferred",
+  "en": "Asset transferred to customer",
+  "zh": "客户已取得该商品控制权",
+  "key": "customerControl",
+  "type": "Bool",
+  "scope": "单一时点商品、同一报告日",
+  "ref": "606-10-45-2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "S09",
+   "G023"
+  ],
+  "note": "本例与 R04.controlPassed 同一事实，不可直接改用 R04 结果"
+ },
+ {
+  "pos": "R06.paid",
+  "en": "Customer paid in full",
+  "zh": "客户已全额支付",
+  "key": "paidInFull",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "G023"
+  ],
+  "note": "收款与到期分别记录"
+ },
+ {
+  "pos": "R06.unconditional",
+  "en": "Unconditional right to consideration",
+  "zh": "无条件收款权",
+  "key": "unconditionalRight",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "S08"
+  ],
+  "note": "即使未收款仍可能成立"
+ },
+ {
+  "pos": "R06.due",
+  "en": "Payment due",
+  "zh": "付款已到期",
+  "key": "paymentDue",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "G023",
+   "S08"
+  ],
+  "note": "到期与收款不等价"
+ },
+ {
+  "pos": "R07.incurredWithoutWin",
+  "en": "Cost incurred even without contract",
+  "zh": "未取得合同也会发生该成本",
+  "key": "wouldIncurWithoutWin",
+  "type": "Bool",
+  "scope": "合同取得成本",
+  "ref": "340-40-25-1、2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S12"
+  ],
+  "note": "判断增量成本时取反"
+ },
+ {
+  "pos": "R07.expectRecovery",
+  "en": "Recovery of acquisition costs expected",
+  "zh": "预计成本可收回",
+  "key": "expectRecovery",
+  "type": "Bool",
+  "scope": "合同取得成本",
+  "ref": "340-40-25-1、2",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S12"
+  ],
+  "note": "与长期资产可收回性测试不同"
+ },
+ {
+  "pos": "R08.elected",
+  "en": "Entity elected expense expedient",
+  "zh": "采用简化政策",
+  "key": "expedientElected",
+  "type": "Bool",
+  "scope": "同类合同政策",
+  "ref": "340-40-25-4",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S14"
+  ],
+  "note": "按同类交易政策，不逐笔选择"
+ },
+ {
+  "pos": "R08.n",
+  "en": "Original amortization term in months",
+  "zh": "原本摊销期整月数",
+  "key": "amortizationMonths",
+  "type": "Int",
+  "scope": "同项合同取得成本、估计未变化",
+  "ref": "340-40-25-4",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S13"
+  ],
+  "note": "与 R09 同项成本且估计未变，正整月模型"
+ },
+ {
+  "pos": "R09.c",
+  "en": "Capitalized cost",
+  "zh": "已资本化成本金额",
+  "key": "capitalizedCost",
+  "type": "Int",
+  "scope": "同项合同取得成本、估计未变化",
+  "ref": "340-40-35-1",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+  "links": [
+   "S12"
+  ],
+  "note": "须先判断确认与简化条件"
+ },
+ {
+  "pos": "R09.n",
+  "en": "Original amortization term in months",
+  "zh": "原本摊销期整月数",
+  "key": "amortizationMonths",
+  "type": "Int",
+  "scope": "同项合同取得成本、估计未变化",
+  "ref": "340-40-35-1",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+  "links": [
+   "S13"
+  ],
+  "note": "同 R08.n 的限定，不能直接采用合同期限"
+ },
+ {
+  "pos": "R09.m",
+  "en": "Months elapsed",
+  "zh": "经过整月数",
+  "key": "elapsedMonths",
+  "type": "Int",
+  "scope": "同项合同取得成本、估计未变化",
+  "ref": "340-40-35-1",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+  "links": [
+   "S13"
+  ],
+  "note": "与预计总摊销期不同"
+ },
+ {
+  "pos": "R10.book",
+  "en": "Carrying amount at testing date",
+  "zh": "账面价值",
+  "key": "carryingAmount",
+  "type": "Int",
+  "scope": "同一资产组和测试日同币种单位",
+  "ref": "360-10-35-17",
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+  "links": [
+   "S15"
+  ],
+  "note": "与公允价值分开"
+ },
+ {
+  "pos": "R10.flows",
+  "en": "Total undiscounted expected net cash flows",
+  "zh": "使用及最终处置预计未折现净现金流之和",
+  "key": "undiscountedNetCashFlows",
+  "type": "Int",
+  "scope": "同一资产组和测试日同币种单位",
+  "ref": "360-10-35-17",
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+  "links": [
+   "S16"
+  ],
+  "note": "预测口径，不取当期经营现金流"
+ },
+ {
+  "pos": "R10.fair",
+  "en": "Fair value at testing date",
+  "zh": "公允价值",
+  "key": "fairValue",
+  "type": "Int",
+  "scope": "同一资产组和测试日同币种单位",
+  "ref": "360-10-35-17",
+  "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+  "links": [
+   "G056"
+  ],
+  "note": "同一资产组、日期、币种和单位"
+ }
+]
