@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="engine" content="standalone"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>发现实验室 · Lean GAAP</title>
+<style>@@STYLE@@</style></head><body>
+@@HEADER@@
+<main class="wrap">
+<div class="between top"><div><h1>发现实验室</h1><p class="hint">只改一个输入，看看模型的输出在哪里变化。</p></div>
+<div class="tabs" id="tabs"><button>扫描规则</button><button>我来出题</button><button id="reviewTab">我的复核</button></div></div>
+<div id="explorer">
+<div class="stripe between">
+<div class="row scopeLine"><b>全表扫描</b><label>整数范围 <select id="cap" aria-label="整数扫描范围"></select></label><span>布尔值取真和假</span></div>
+<div class="row scopeLine"><span id="totals" role="status"></span><div class="row"><button class="go" id="rescan">重新扫描　↻</button><button id="batch" class="go">归纳清单</button></div></div>
+</div>
+<div class="desk">
+<div class="column leftRail"><div class="libraryPreview"></div><aside class="card"><div class="between"><h2>规则</h2><small>输出改变 / 相邻对</small></div><div id="list"></div>
+<small class="note">各规则分别比较。变化次数受变量个数和扫描范围影响，不能用来排名风险。</small></aside></div>
+<div class="column">
+<article class="card" id="detail">
+<div class="between"><div><div id="ref" class="kicker"></div><h2 id="title"></h2></div><div class="row"><button id="evidence" class="btn">查看 Lean 证据</button><button type="button" id="saveFinding" class="btn primary">保存发现</button></div></div>
+<p id="scope" class="hint"></p>
+<div class="row axisLine"><b>改变哪一项</b><select id="axis" aria-label="改变哪一项"></select><button id="highest" class="link">定位最大变化</button></div>
+<div id="fixed"></div>
+<div class="plotHead between"><div><small id="plotLabel"></small><h3 id="pair"></h3></div><div id="badge"></div></div>
+<div id="graph" aria-label="沿所选变量的输出曲线"></div>
+<div class="row sliderLine"><button id="minus" aria-label="前一对">‹</button><input type="range" min="0" value="0" id="focusEdge" aria-label="比较的相邻输入"><button id="plus" aria-label="后一对">›</button><span id="edge"></span></div>
+<p id="message" aria-live="polite"></p>
+</article>
+<article class="card" id="hypothesis">
+<div class="between"><h2>从结果归纳条件</h2><select id="target" aria-label="发现目标"><option value="change">相邻输出不同</option><option value="bend">前后增量不同</option></select></div>
+<p id="finding"></p><div id="terms"></div>
+<div id="actions" class="row"></div>
+<small id="methodNote" class="note"></small>
+</article>
+<article class="card"><div class="between"><h2>这次变化值得关注吗？</h2><button id="share" class="link">复制复现链接</button></div>
+<p class="hint">选择你对当前这组输入的判断。复核意见保存在此浏览器。点「保存发现」可另存一份到发现库。</p>
+<div id="votes" class="row"><button class="btn">正常门槛</button><button class="btn">假设需核实</button><button class="btn">值得深入研究</button></div>
+</article>
+</div></div>
+</div>
+<section id="challenge" class="single" hidden>
+<div class="card blind">
+<div class="kicker">对照实验　/　虚构政策</div>
+<h2>换一个隐藏门槛，算法还能找对吗？</h2>
+<p>想象一条虚构的费用化规则。期限不超过你指定的月数时，开启简化政策才可立即费用化。系统把规则转换为 80 个真假输出，再将匿名表交给扫描器。阈值和答案留在出题端。</p>
+<div class="row trial"><label>我设的门槛 <input id="cut" type="number" min="1" max="40" step="1" value="23"> 个月</label>
+<button class="btn primary" id="blindRun">交给算法</button><button class="btn" id="blindAll">盲测全部 40 题</button></div>
+<p class="hint">选择 40 时，扫描范围内不会跨过门槛，可以检验程序是否会硬猜一个答案。</p>
+<div id="blindResult" role="status" hidden></div>
+</div><div class="card">
+<div class="between"><div><div class="kicker">独立测试　/　不使用准则名称和公式</div><h2>你能找到变化最大的一步吗？</h2></div><button class="btn" id="shuffle">换一组模拟数据　↻</button></div>
+<p class="hint">观察曲线，点击你猜的区间，再让同一套算法计算。并列最大都算猜中。</p>
+<div id="challengeGraph"></div>
+<div class="between"><label>我的预测　<select id="guess" aria-label="猜测最大变化位置"></select></label><button class="btn primary" id="reveal">揭晓扫描结果　→</button></div>
+<div id="answer" role="status" hidden></div>
+<hr><h3>用自己的数列测试</h3>
+<p>输入 4 至 80 个整数，每一步间距相同。输入仅在本页处理，请使用模拟数据。也可以输入恒定序列，检查算法会不会强行报告跳变。</p>
+<textarea id="series" aria-label="自定义输出序列" rows="3" maxlength="1500"></textarea>
+<div class="row"><button class="btn primary" id="testSeries">扫描我的数列</button><button class="btn" id="flat">恒定对照</button><button class="btn" id="linear">匀速对照</button></div>
+<p id="invalid" role="alert"></p></div>
+</section>
+<section id="reviews" hidden class="card single">
+<div class="between"><h2>我的复核</h2><button class="btn" id="export">导出复核记录</button></div>
+<p class="hint">点击记录重现当时的比较。你可以复制包含输入和模型结果的反馈，自己在 <a href="https://github.com/Pzlipzli/lean-gaap/issues/new/choose" target="_blank" rel="noopener">GitHub Issues ↗</a> 提交。不会自动上传。</p>
+<div id="reviewList"></div>
+</section>
+<noscript>此页需要 JavaScript 来完成扫描。</noscript>
+<footer class="between"><span>模型实验　·　只覆盖指定网格　·　变化不代表违规或操纵</span><button class="link" id="about">模型来源与局限</button></footer>
+</main>
+<dialog id="sheet"><div class="between sheetTitle"><h2 id="sheetT"></h2><button id="close" class="btn">关闭 ×</button></div><div class="column" id="sheetB"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script type="application/json" id="dataset">@@DATA@@</script>
+<script>@@SCAN@@</script>
+<script>@@UI@@</script>
+@@SHELF@@</body></html>

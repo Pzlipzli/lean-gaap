@@ -2,6 +2,7 @@
 import argparse, hashlib, json, os, re, secrets, shutil, subprocess, sys, time, webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+import lab_build, lab_proof, findings, sqlite3
 
 ROOT=Path(__file__).resolve().parent
 BUILD=ROOT/'.build'
@@ -47,6 +48,9 @@ def build():
     bundle=compact(dict(schema=S,terms=terms,bindings=bindings,rules=rules,defs=defs,portable=portable))
     scripts=read('app/logic.js')+'\n'+read('app/ui.js')
     html=read('app/template.html').replace('@@CSS@@',read('app/style.css')).replace('@@BUNDLE@@',bundle.replace('<',r'\u003c')).replace('@@JS@@',scripts)
+    lab_build.build()
+    model=findings.data(read('lab.html'))['model']
+    html=lab_build.layout(html,model,False)
     (ROOT/'index.html').write_text(html,encoding='utf-8')
     return html
 
@@ -110,35 +114,48 @@ class Local(BaseHTTPRequestHandler):
         self.wfile.write(payload)
     def do_GET(self):
         if self.headers.get('Host')!=self.server.host:return self.reply(403,{})
+        if self.path=='/api/findings':
+            if self.headers.get('X-Workbench')!=self.server.key:return self.reply(403,{})
+            try:return self.reply(200,dict(model=self.server.table['model'],rows=findings.fetch(self.server.table['model'])))
+            except sqlite3.Error:return self.reply(503,dict(error='读取发现库失败'))
         if self.path in ['/','/index.html']:return self.reply(200,self.server.html,'text/html')
+        if self.path=='/lab.html':return self.reply(200,read('lab.html').replace('content="standalone"','content="'+self.server.key+'"'),'text/html')
         if self.path=='/docs/review.html':return self.reply(200,read('docs/review.html'),'text/html')
         self.reply(404,{})
     def do_POST(self):
-        if (self.path!='/api/check' or self.headers.get('Host')!=self.server.host or
+        if (self.path not in ('/api/check','/api/prove','/api/findings') or self.headers.get('Host')!=self.server.host or
             self.headers.get('Origin')!='http://'+self.server.host or
             self.headers.get('Content-Type')!='application/json' or
             self.headers.get('X-Workbench')!=self.server.key):return self.reply(403,{})
         try:
             n=int(self.headers.get('Content-Length','0'))
-            if not 0<n<=4096:raise ValueError('请求大小无效')
-            result=run_case(json.loads(self.rfile.read(n)),self.server.version)
+            if not 0<n<=(12288 if self.path=='/api/findings' else 4096):raise ValueError('请求大小无效')
+            payload=json.loads(self.rfile.read(n))
+            if self.path=='/api/findings':
+                return self.reply(200,findings.save(self.server.table,payload))
+            result=(lab_proof.prove(payload,lean,self.server.version) if self.path=='/api/prove'
+                    else run_case(payload,self.server.version))
             self.reply(200,result)
+        except sqlite3.Error:self.reply(503,dict(error='写入发现库失败'))
         except (ValueError,RecursionError):self.reply(400,dict(error='字段、取值范围或案例目录无效'))
         except (RuntimeError,subprocess.TimeoutExpired,OSError) as e:
             self.reply(422,dict(error='Lean 未验证此断言，未写入项目。',log=str(e)[:950]))
 
-def serve(port,launch):
+def serve(port,launch,lab=False):
     html=build()
     version=prepare()
     try:http=HTTPServer(('127.0.0.1',port),Local)
     except OSError:http=HTTPServer(('127.0.0.1',0),Local)
+    http.table=findings.data(read('lab.html'))
+    model=http.table['model']
+    findings.install(model,findings.snapshot(model))
     http.key=secrets.token_hex(20)
     http.version=version
     http.host='127.0.0.1:'+str(http.server_port)
     http.html=html.replace('content="standalone"','content="'+http.key+'"')
     url='http://'+http.host+'/'
     print(version+'\n'+url,flush=True)
-    if launch:webbrowser.open(url)
+    if launch or lab:webbrowser.open(url+('lab.html' if lab else ''))
     try:http.serve_forever()
     except KeyboardInterrupt:pass
     finally:http.server_close()
@@ -147,11 +164,13 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--port',type=int,default=8796)
     parser.add_argument('--open',action='store_true')
+    parser.add_argument('--lab',action='store_true',help='Open the discovery lab on localhost')
     parser.add_argument('--build',action='store_true')
     parser.add_argument('--check',action='store_true')
     opt=parser.parse_args()
     if opt.check:
         print(prepare(True))
+        lab_build.check()
         for test in ['Gaap/Audit.lean','Gaap/FieldTest.lean','Gaap/Semantic.lean','tests/Properties.lean']:
             print(lean(test))
         for f in sorted((ROOT/'Cases').rglob('*.lean')):
@@ -159,4 +178,4 @@ if __name__=='__main__':
             print(f.name,lean(str(f)))
         print('All project checks passed.')
     elif opt.build:build()
-    else:serve(opt.port,opt.open)
+    else:serve(opt.port,opt.open,opt.lab)

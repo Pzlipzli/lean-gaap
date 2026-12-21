@@ -1,0 +1,83 @@
+/* Navigation and the discovery archive are shared by both workspaces. */
+.bar{gap:clamp(18px,3.8vw,65px);height:auto;padding-block:14px}
+.bar .brand{color:var(--ink);gap:8px}
+.bar .brand:hover,.routes a:hover{text-decoration:none}
+.routes{height:auto;gap:9px}
+.routes a{height:auto;gap:11px;padding:9px 19px;border:1px solid #e6cbb3;background:#fff7ec;border-radius:11px;color:#873f20;line-height:1.45;font-size:15px;font-weight:650}
+.routes a:hover,.shelfOpen:hover{background:#fbe9d8;border-color:#c18157}
+.routes .on,.routes .on:hover{color:#fff;background:var(--accent);border-color:var(--accent)}
+.routes .on:after{display:none}
+.routes small{display:block;font-weight:400;color:#865c46;font-size:11px;margin-top:1px}
+.routes .on small{color:#ffe3cc}
+.routes svg,.shelfOpen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.bar .menu{gap:clamp(10px,1.5vw,22px);flex-wrap:nowrap;white-space:nowrap}
+.menu .aux,.menu .github{color:var(--soft)}
+.menu .aux:hover,.menu .github:hover{color:var(--accent)}
+.shelfOpen{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;color:var(--accent);font-weight:600}
+.shelfOpen svg{width:17px;height:17px}
+.foundCount{padding:2px 5px;font:600 11px/1.35 var(--mono);border-radius:5px;background:var(--tint)}
+.libraryPreview{background:#fffefa;border-radius:15px;padding:15px 19px 6px;border:1px solid var(--line);min-width:0}
+.libraryPreview h2{font-size:16px}
+.libraryPreview .between{padding-bottom:10px}
+.allFindings,.shelfBack{color:var(--accent);font-size:13px;font-weight:550}
+.shelfEntry{display:block;width:100%;text-align:left;padding:14px 20px 14px 0;position:relative;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.shelfEntry:after{content:"›";font-size:19px;color:#b78868;position:absolute;right:1px;top:50%;transform:translateY(-50%)}
+.shelfEntry strong{display:block;font-size:14px;font-weight:600;line-height:1.55;margin-top:6px}
+.libraryPreview .shelfEntry{padding-block:11px}
+.libraryPreview strong{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:4px}
+.shelfMeta{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:12px}
+.shelfTag{display:inline-block;color:#764727;background:#f5e6d6;border-radius:5px;font:550 11px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:1px 6px}
+.shelfTag.ok{color:#596023;background:#f1f0da}
+.shelfTag.counter{color:#943620;background:#ffe5db}
+.shelfTag.open{color:#7d5204;background:#fff0cc}
+#archiveDrawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(455px,100vw);max-width:100%;height:100vh;height:100dvh;max-height:100%;padding:0;border:0;border-radius:0;background:#fffefa;color:var(--ink);box-shadow:-8px 0 55px #3c200e1c}
+#archiveDrawer[open]{display:flex;flex-direction:column}
+.shelfHead{padding:19px 24px 15px;border-bottom:1px solid var(--line)}
+#archiveDrawer h2{font-size:20px;line-height:1.5;display:block}
+.shelfClose{font:24px/34px sans-serif;width:34px;background:#f7efe5;color:var(--soft);border-radius:50%;text-align:center}
+.shelfClose:hover{background:var(--tint);color:var(--accent)}
+#shelfBody{padding:22px 24px 30px;overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.shelfTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+.shelfSummary{padding-block:13px}
+.shelfEmpty{padding:25px 0;color:var(--soft)}
+.shelfBack{margin-bottom:22px}
+#shelfBody .shelfMeta+h2{margin-top:10px}
+.shelfText{margin-top:12px;white-space:pre-wrap}
+.shelfFacts{border-radius:11px;background:#fbf2e7;padding:15px 18px;margin:18px 0 5px;line-height:1.95}
+.shelfFacts strong{color:var(--accent)}
+#shelfBody h3{font-size:15px;margin-bottom:8px}
+.shelfOutput{border-top:1px solid #ead7c4;margin-top:9px;padding-top:8px}
+.shelfOutput b{color:var(--accent);font-size:17px}
+.shelfActions{margin-block:20px}
+.shelfStats{border-top:1px solid var(--line);padding-top:16px}
+.shelfStats p{margin-bottom:8px;font-size:13px}
+#shelfBody details{margin-top:15px}
+#shelfBody summary{cursor:pointer;font-weight:600;color:var(--accent)}
+#shelfBody pre{padding:14px;white-space:pre-wrap;line-height:1.7;border-radius:9px;background:#3c2a21;color:#fff3df}
+#findingForm label{display:grid;gap:5px;margin-block:18px;font-weight:600}
+#findingForm input,#findingForm textarea{width:100%;font-weight:400}
+#findingForm textarea{resize:vertical}
+#shelfError{color:var(--rust);margin-block:14px}
+.savedNotice{background:#f1f0da;color:#555d20;padding:9px 13px;border-radius:8px;margin-bottom:16px}
+@media(max-width:1150px){
+ .bar{gap:18px}.bar .menu{gap:12px}.routes a{padding-inline:13px;gap:8px}.bar .github{display:none}
+}
+@media(max-width:1010px){.bar .aux{display:none}}
+@media(max-width:940px){
+ .bar{flex-wrap:wrap;gap:11px;padding-block:12px}.routes{order:3;width:100%}.routes a{flex:1;justify-content:center}
+ .bar .github,.bar .aux{display:block}.menu .shelfOpen{padding:6px 8px}
+}
+@media(max-width:890px){.libraryPreview{display:none}.bar .github,.bar .aux{display:none}}
+@media(max-width:610px){
+ .routes a{padding:8px 3px;gap:7px;font-size:14px}.routes svg{width:19px;height:19px}
+ .bar .menu{gap:9px}.bar .brand{font-size:17px;gap:6px}.shelfOpen{gap:4px}
+ .bar{gap:9px}.routes{gap:7px}
+ #shelfBody,.shelfHead{padding:17px}.shelfTools input,#findingForm input,#findingForm textarea{font-size:16px}
+}
+@media(max-width:470px){.menu button[data-act=guide]{display:none}.bar .brand em{display:none}}
+@media(max-width:375px){.bar .brand{font-size:16px}.bar .brand svg{width:26px;height:26px}.shelfOpen svg{display:none}.routes small{font-size:10px}.routes svg{display:none}.shelfTools{grid-template-columns:1fr}}
+
+
+.shelfHypothesis{font-size:13px;margin-bottom:12px}
+.shelfHypothesis ul{padding-left:20px;margin:7px 0;color:var(--accent);font-weight:550}
+.shelfHypothesis li+li{margin-top:4px}

@@ -1,8 +1,10 @@
-# Lean GAAP · 会计操作检验
+# Lean GAAP · 会计操作检验与发现实验室
 
-**v0.1.0-alpha**　[打开交互演示](https://pzlipzli.github.io/lean-gaap/) · [下载完整项目](https://github.com/Pzlipzli/lean-gaap/archive/refs/heads/main.zip) · [试用反馈](https://github.com/Pzlipzli/lean-gaap/issues/new/choose)
+**研究测试版**　[会计操作检验](https://pzlipzli.github.io/lean-gaap/) · [发现实验室](https://pzlipzli.github.io/lean-gaap/lab.html) · [下载完整项目](https://github.com/Pzlipzli/lean-gaap/archive/refs/heads/main.zip) · [试用反馈](https://github.com/Pzlipzli/lean-gaap/issues/new/choose)
 
-Search US GAAP terms, turn a short Chinese transaction description into Lean 4 code, and check the result against five limited accounting models. Research prototype. Use synthetic data only.
+Search US GAAP terms, translate short Chinese scenarios into Lean 4, or explore thresholds in ten rule models. Research prototype. Use synthetic data only.
+
+## 入口一 · 检验一笔会计操作
 
 **如果收到 120 万预付款，能否在本期全部确认为收入？** 试着只改一句话，观察同一笔收款的结论如何改变。
 
@@ -21,6 +23,14 @@ Search US GAAP terms, turn a short Chinese transaction description into Lean 4 c
 依据可追溯至 FASB 历史更新文件中的 [控制权与履约](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33)、[合同负债](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48)和[开票后代管](https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72)。实际判断须核对适用报告期的 [FASB ASC](https://asc.fasb.org/)、合同与证据。
 
 ![本机运行示例，Lean 验证了全额确认与模型冲突的断言](docs/preview.png)
+
+## 入口二 · 发现临界点与反例
+
+打开[发现实验室](https://pzlipzli.github.io/lean-gaap/lab.html)，点「发现库」里的长期资产减值案例，再点「在实验室复现」。账面金额固定为 30、公允价值固定为 20，未折现现金流由 29 增至 30 时，模型计算的减值损失由 10 降至 0。试着把公允价值也调到 30，看看这个跳变是否仍然存在。
+
+- 当前 10 个规则模型共扫描 33 个输入方向。21 个方向的归纳条件已通过 Lean 一般证明，3 个尚未证明，9 个存在反例。反例针对自动归纳的假设，不能据此认定会计准则矛盾或企业操纵利润。
+- 公开网页使用 Lean 预先计算的结果，访客可调整参数、重扫、查看证据、下载证明。「保存发现」仅写入当前浏览器，清除站点数据会丢失笔记。公开网页不会将记录同步到其他设备。
+- 本机运行 `python3 run.py --lab` 可重新试证，并把发现保存到本机 SQLite。直接打开 HTML 文件可离线浏览和扫描。详见[方法、边界和复现实验](lab/README.md)。
 
 ## 哪一步真的运行了 Lean？
 
@@ -64,7 +74,7 @@ python3 run.py --check
 node tests/parser.cjs --lean
 ```
 
-- `--build` 直接从 `app/`、`data/` 和 Lean 定义生成单文件页面，无需安装 Lean。
+- `--build` 生成 `index.html` 和 `lab.html`。已有结果表与模型一致时可直接复用，缺失或模型发生变化时需要本机 Lean 重新计算。
 - `--check` 编译项目、证明和 `Cases/` 下的案例，含本地保存的案例。只在可信代码上运行。
 - 最后一条命令需 Node.js 18+。它检查 27 个输入、5 份固定案例、5 个独立文件和一条应失败的断言。
 - 可选的 `node tests/browser.cjs` 需要 Node 可加载 Playwright 和 Chromium，并另开终端启动 `python3 run.py --port 8796`。测试会重建预览图并保存一笔虚构案例。若端口不同，设置 `APP_URL` 为终端显示的地址，不带末尾斜杠。
