@@ -19,7 +19,11 @@ const base=process.env.PAGES_URL||'https://example.test/lean-gaap/';
    if(process.env.PAGES_URL)return route.continue();
    return route.fulfill({path:path.join(root,file),contentType:'text/html; charset=utf-8'})
   });
-  const has=async(sel,txt)=>assert((await p.innerText(sel)).includes(txt),sel+' missing '+txt);
+  // On the live site the DOM can appear before the embedded Lean tables finish loading.
+  const has=async(sel,txt)=>{
+   await p.locator(sel).filter({hasText:txt}).first().waitFor({state:'attached'});
+   assert((await p.innerText(sel)).includes(txt),sel+' missing '+txt)
+  };
   const page=await p.goto(base);
   assert.equal(page.status(),200);await has('.routes','发现实验室');
   assert.equal(await p.getAttribute('meta[name=engine]','content'),'standalone');
