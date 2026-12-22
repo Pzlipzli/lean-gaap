@@ -5,8 +5,8 @@
 <style>@@STYLE@@</style></head><body>
 @@HEADER@@
 <main class="wrap">
-<div class="between top"><div><h1>发现实验室</h1><p class="hint">只改一个输入，看看模型的输出在哪里变化。</p></div>
-<div class="tabs" id="tabs"><button>扫描规则</button><button>我来出题</button><button id="reviewTab">我的复核</button></div></div>
+<div class="between top"><div><h1>发现实验室</h1><p class="hint">寻找单条规则的临界点，检查多条规则能否同时成立。</p></div>
+<div class="tabs" id="tabs"><button>边界扫描</button><button>我来出题</button><button id="reviewTab">我的复核</button><button data-pairs id="pairsTab">跨规则检验</button></div></div>
 <div id="explorer">
 <div class="stripe between">
 <div class="row scopeLine"><b>全表扫描</b><label>整数范围 <select id="cap" aria-label="整数扫描范围"></select></label><span>布尔值取真和假</span></div>
@@ -38,6 +38,7 @@
 </article>
 </div></div>
 </div>
+@@PAIRS@@
 <section id="challenge" class="single" hidden>
 <div class="card blind">
 <div class="kicker">对照实验　/　虚构政策</div>
@@ -72,4 +73,5 @@
 <script type="application/json" id="dataset">@@DATA@@</script>
 <script>@@SCAN@@</script>
 <script>@@UI@@</script>
+<script>@@CROSS@@</script>
 @@SHELF@@</body></html>

@@ -39,6 +39,6 @@ try{
  await act('load:advance');await act('explain');await expected('#sheetB','by decide');await act('close');
  await page.goto(pathToFileURL(root+'/index.html').href);await expected('#env','离线预览');await act('online');await expected('#sheetB','live.lean-lang.org');await act('close');
  for(const width of [390,768,1152]){await page.setViewportSize({width,height:855});await check();for(const k of Object.keys(data.scenes)){await act('load:'+k);await check()}}
- assert.deepEqual(errors,[]);console.log('PASS desktop, mobile, search, five compiled scenarios, edits, unknowns, conflicts, export modes, project save')
+ assert.deepEqual(errors,[]);console.log('PASS desktop, mobile, search, six compiled scenarios, edits, unknowns, conflicts, export modes, project save')
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

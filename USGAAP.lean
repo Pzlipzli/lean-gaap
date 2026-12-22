@@ -1,6 +1,6 @@
 import Std
 
-/- 美国企业会计准则十个局部模型。输入为已查明的事实，未知不能填 false。
+/- 美国企业会计准则局部模型。输入为已查明的事实，未知不能填 false。
    R01–R06 假定存在 ASC 606 范围内的有效客户合同。R07–R09 只处理取得合同的成本。
    R10 为已触发测试的持有并使用的长期资产。详见同目录逐条说明。 -/
 namespace USGAAP
@@ -49,7 +49,24 @@ def amortNum (c n m : Int) : Int :=
 def loss (book flows fair : Int) : Int :=
   if book > flows ∧ book > fair then book - fair else 0
 
+-- R11  ASC 606-10-45-3：一项商品、同一笔全额对价。转移后有对价权，
+-- 未收到的款项若仍附有时间以外的条件，列为合同资产。排除部分结算。
+def contractAsset (transferred paid unconditional : Bool) : Bool :=
+  transferred && !paid && !unconditional
+
+-- R12  ASC 606-10-45-4：只判别该笔未结清款项的列报，不计算减值。
+def openReceivable (paid unconditional : Bool) : Bool :=
+  !paid && unconditional
+
+-- R13  ASC 340-40-25-3：是否由这一款要求发生时费用化。
+-- 例外只排除该要求，不能据此推导资本化。
+def expenseRegardless (incurredWithoutWin chargeRegardless : Bool) : Bool :=
+  incurredWithoutWin && !chargeRegardless
+
 -- 每条至少一组正反或边界检验。
+example : contractAsset true false false = true ∧ contractAsset true false true = false := by decide
+example : openReceivable false true = true ∧ openReceivable true true = false := by decide
+example : expenseRegardless true false = true ∧ expenseRegardless true true = false := by decide
 example : combine true true false true false = true ∧
     combine false true false true false = false := by decide
 example : distinct false true true = true ∧ distinct true true false = false := by decide

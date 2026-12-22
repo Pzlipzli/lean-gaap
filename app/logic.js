@@ -18,11 +18,14 @@ function createEngine(schema){
   const fee=/佣金|取得合同的增量成本|合同取得成本|受益期|简化处理/.test(src);
   const loss=/减值|未折现|账面价值|公允价值/.test(src);
   const sale=/预付|预收|收[到取款]|收入|合同负债|控制权|递延|发货|交付|履约/.test(src);
-  let scene=manual||(multiple?'splitSale':hold?'hold':fee?'commission':loss?'impairment':sale?'advance':'');
+  const rights=/合同资产|应收账款|应收款项|收款权|对价权/.test(src);
+  let scene=manual||(multiple?'splitSale':hold?'hold':fee?'commission':loss?'impairment':rights?'classifyRight':sale?'advance':'');
   if(!scene||!scenes[scene])return {scene:'',errors:['暂未识别到支持的业务。请使用下方示例，或选择业务类型。'],values:{},reason,unmatched};
   const keys=scenes[scene].keys;
   if(!src)errors.push('请先填写操作描述。');
-  if(Number(fee)+Number(loss)+Number(multiple||hold||/合同负债|预收款|确认收入/.test(src))>1)errors.push('识别到多类交易，请分开检验。');
+  if(Number(rights)+Number(fee)+Number(loss)+Number(multiple||hold||/合同负债|预收款|确认收入/.test(src))>1)errors.push('识别到多类交易，请分开检验。');
+  if(rights&&scene!=='classifyRight')errors.push('请单独核对应收款与合同资产。');
+  if(scene==='classifyRight'&&/部分(?:收款|结算|支付)|未收齐|收取部分|尚未全额|未形成对价权|没有对价权/.test(src))errors.push('当前只处理整笔未收款且已产生对价权的情形。');
   if(/分期|部分履约|尚未完成履约|已履约部分|部分交付|已完成部分|按进度|跨期分摊|多项履约|按时段|时段履约|随时间|按月确认|退款|退货权|部分预[收付]|仅付|首付款|部分收款|分次交付|多笔|以旧换新|合同变更|可变对价|有融资成分|商誉|持有待售|待售资产/.test(src))errors.push('含有当前简化模型未覆盖的条件，请转人工复核。');
   if((hold&&scene!=='hold'&&!multiple)||(multiple&&scene!=='splitSale')||(fee&&scene!=='commission')||(loss&&scene!=='impairment'))errors.push('类型与描述不一致，建议使用自动识别或分开录入。');
   if(/欧元|港元|英镑|日元|人民币/.test(src)&&/美元/.test(src)||/欧元|英镑|日元|港元/.test(src))errors.push('暂不处理混合币种及其他货币。');
@@ -60,6 +63,12 @@ function createEngine(schema){
     else set(k,n,phrase);
     touched=true
    };
+   if(scene==='classifyRight'){
+    fact('control',/控制权(?:已|已经)?转移|客户已取得.{0,6}控制权/,/控制权(?:未|尚未|没有)转移|客户尚未取得.{0,6}控制权/,/控制权/);
+    fact('settled',/已(?:经)?(?:全额)?收款(?!权)|客户已(?:全额)?付款|款项已结清/,/(?:尚未|未|没有|尚无)(?:收到货款|收款(?!权)|付款)|款项未结清/,/收款(?!权)|付款|结清/);
+    fact('unconditional',/(?:收款权|对价权)(?:已|已经|为)?无条件|仅需等待时间|只需等待时间|无条件收款权/,/(?:收款权|对价权)(?:仍然|仍|尚|还)?(?:附有条件|附条件|有条件|不是无条件|并非无条件)/,/收款权|对价权|条件/);
+    fact('planReceivable',/(?:拟|计划|准备|打算)(?:列为|确认为|计入|列作|确认)(?:应收账款|应收款项)/,/(?:拟|计划|准备|打算)(?:列为|确认为|计入|列作|确认)合同资产/,/应收|合同资产/);
+   }
    if(scene==='advance'||scene==='hold'){
     if(/未(?:全额)?(?:收到|收取|收款|付款|支付|预付)|尚未预收|没有收款|未付清|未付全款|尚未收到|没有收到|并未收到|尚未收款|尚未付款/.test(q))errors.push('本模板限已全额收款的单项交易。');
     if(/(?:预付|预收|收[到取]|已付清|已全额(?:付|支付)|收款|货款已付|全款|收了|合同负债(?:余额|为))/.test(q) && !/拟|准备|打算|计划|转为|转成|确认为|想把|想将/.test(q)){
@@ -122,6 +131,10 @@ function createEngine(schema){
  function evaluate(scene,x){
   const report=(status,amount=null)=>({status,amount}),missing=report('missing'),outside=report('outside');
   const compare=(n,p)=>report(p==null?'missing':+p===n?'consistent':'conflict',n);
+  if(scene==='classifyRight'){
+   if(x.control===false||x.settled===true)return outside;
+   return [x.control,x.settled,x.unconditional].includes(null)?missing:compare(+x.unconditional,x.planReceivable)
+  }
   if(scene==='advance'||scene==='hold'){
    let control=x.control;
    if(scene==='hold'){

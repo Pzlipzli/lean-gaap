@@ -81,3 +81,19 @@
 .shelfHypothesis{font-size:13px;margin-bottom:12px}
 .shelfHypothesis ul{padding-left:20px;margin:7px 0;color:var(--accent);font-weight:550}
 .shelfHypothesis li+li{margin-top:4px}
+
+/* Four workspaces */
+.bar{gap:clamp(16px,2vw,36px)}
+.routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:7px;max-width:725px}
+.routes a{padding:9px 12px;gap:10px;justify-content:flex-start;min-width:0}
+.stepNum{font:600 13px var(--mono);color:#a56441}
+.on .stepNum{color:#ffdbb3}
+.bar .menu{gap:14px}
+@media(max-width:1250px){.bar .github{display:none}.routes a{padding-inline:10px;gap:7px}}
+@media(max-width:1130px){.bar .aux{display:none}.routes a{font-size:14px}.bar .menu{gap:9px}}
+@media(min-width:941px) and (max-width:1050px){.bar .brand em,.stepNum{display:none}.routes a{justify-content:center}}
+@media(max-width:940px){.bar{gap:10px}.routes{flex-basis:100%;max-width:none}.routes a{justify-content:center}}
+@media(max-width:640px){.routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.routes a{padding:8px 6px;gap:8px}.routes a small{display:none}.stepNum{font-size:11px}}
+@media(max-width:375px){.routes a{font-size:13px;padding-inline:2px}.bar .menu{gap:5px}.bar .brand{gap:4px}}
+@media(max-width:890px){.layout>.leftRail{order:2}}
+@media(max-width:600px){.box textarea{min-height:144px}}

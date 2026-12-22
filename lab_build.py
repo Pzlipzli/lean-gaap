@@ -12,7 +12,7 @@ def packed(x):
 
 def schema():
     core=read('USGAAP.lean').split('-- 每条至少')[0]
-    bindings={z['pos']:z['zh'] for z in json.loads(read('data/bindings.json'))}
+    bindings={z['pos']:z for z in json.loads(read('data/bindings.json'))}
     info={r['name']:r for r in json.loads(read('data/rules.json'))}
     defs=re.findall(r'^(def \w+ .*?)(?=\n\n|\Z)',core,re.M|re.S)
     items=[]
@@ -26,9 +26,10 @@ def schema():
         for names,typ in re.findall(r'\(([\w ]+) : (Bool|Int)\)',params):
             for key in names.split():
                 size*=2 if typ=='Bool' else TOP
-                fields.append(dict(name=key,label=bindings[rid+'.'+key],type=typ))
+                b=bindings[rid+'.'+key]
+                fields.append(dict(name=key,label=b['zh'],key=b['key'],scope=b['scope'],type=typ))
         if not fields or size>500000:raise ValueError('Unsupported table size for '+name)
-        items.append(dict(id=rid,name=name,asc=meta['asc'],title=meta['title'],link=meta['link'],
+        items.append(dict(id=rid,name=name,short=meta['short'],asc=meta['asc'],title=meta['title'],link=meta['link'],
                           limit=meta['limit'],fields=fields,out=out,code=block.strip(),size=size))
     if len(items)!=len(info) or len(set(x['id'] for x in items))!=len(items):
         raise ValueError('Source and rule catalog differ')
@@ -62,19 +63,20 @@ def page(refresh=False):
                                      (a['out']=='Bool' and y not in [0,1]) for y in ys):
             raise RuntimeError('Invalid outputs for '+a['name'])
     stamp=hashlib.sha256(packed(tables).encode()).hexdigest()
-    bundle=dict(model=model,stamp=stamp,top=TOP,rules=items,tables=tables)
+    bundle=dict(model=model,stamp=stamp,top=TOP,rules=items,tables=tables,
+                relations=json.loads(read('data/relations.json')))
     html=(read('lab/template.html').replace('@@STYLE@@',read('app/style.css')+'\n'+read('lab/style.css'))
+         .replace('@@PAIRS@@',read('lab/pairs.html')).replace('@@CROSS@@',read('lab/cross.js')+'\n'+read('lab/pairs.js'))
         .replace('@@DATA@@',packed(bundle)).replace('@@SCAN@@',read('lab/scan.js')).replace('@@UI@@',read('lab/ui.js')))
 
-    return layout(html,model,True)
+    return layout(html,model,'lab')
 
-def layout(html,model,lab):
-    active='aria-current="page" class="on"'
-    header=(read('app/header.html').replace('@@HOME@@','' if lab else active)
-            .replace('@@LAB@@',active if lab else '')
-            .replace('@@CATALOG@@','' if lab else '<button data-act="catalog">准则目录</button>')
-            .replace('@@HELP@@','id="help"' if lab else 'data-act="guide"')
-            .replace('@@LABEL@@','扫描原理' if lab else '使用说明'))
+def layout(html,model,page):
+    header=read('app/header.html')
+    for key in ('dictionary','rules','index','lab'):
+        header=header.replace('@@'+key.upper()+'@@','aria-current="page" class="on"' if key==page else '')
+    helpBtn={'lab':'扫描原理','index':'使用说明','rules':'覆盖说明','dictionary':'收录说明'}
+    header=header.replace('@@HELP@@','data-act="guide"' if page=='index' else 'id="help"').replace('@@LABEL@@',helpBtn[page])
     # Personal SQLite rows never go into the static HTML.
     catalog=packed(dict(model=model,rows=findings.snapshot(model)))
     shelf=('<script type="application/json" id="baseCatalog">'+catalog+'</script>'

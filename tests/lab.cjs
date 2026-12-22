@@ -32,7 +32,7 @@ for(const {dims,ys,axes} of grid){
   })
  }
 }
-assert.equal(checked,374762);assert.equal(claims,24);
+assert.equal(checked,374782);assert.equal(claims,31);
 console.log('PASS',checked,'pairs,',claims,'exact fits, all dropped-term counterexamples');
 // Mutation fixture, deliberately outside the scanner. Replace the existing literal
 // and swap arguments and/or complement the response without passing the key.

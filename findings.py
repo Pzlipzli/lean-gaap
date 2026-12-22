@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 DB=ROOT/'.local'/'findings.sqlite3'
 SNAPSHOT=ROOT/'lab'/'catalog.json'
-TITLES=['合同合并','可明确区分','时段履约','时点履约','开票后代管','合同负债','合同取得成本','佣金简化选择','累计摊销分子','长期资产减值']
+
 LABELS={'flows':'未折现现金流','book':'账面金额','fair':'公允价值','c':'资本化成本','m':'经过月数','n':'原摊销月数','elected':'选用简化政策'}
 FEATURED={
  'R10_flows':('现金流跨过账面金额，减值如何变化？','公允价值低于账面金额时，预计未折现现金流从略低于账面金额变为恰好相等，模型中的减值损失降至零。'),
@@ -58,7 +58,7 @@ def describe(d,q):
     first=index-step if mode=='bend' and x[axis]>0 else index
     outputs=[d['tables'][i][k] for k in range(first,index+step+1,step)]
     output=' → '.join(('不成立','成立')[v] if r['out']=='Bool' else str(v) for v in outputs)
-    return dict(q=q,subject=TITLES[i],ref=r['asc'],rule=r['id'],axis=facts[axis],facts=facts,
+    return dict(q=q,subject=r['short'],ref=r['asc'],rule=r['id'],axis=facts[axis],facts=facts,
                 output=output,label=LABELS.get(fs[axis]['name'],fs[axis]['label']))
 
 def conditions(fields,terms):

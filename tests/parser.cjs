@@ -18,7 +18,7 @@ const check=(text,status,amount=null)=>{
  }
  count++;return x
 };
-const defaults={advance:['conflict',0],hold:['conflict',0],splitSale:['conflict',1000000],commission:['conflict',0],impairment:['consistent',3000000]};
+const defaults={classifyRight:['conflict',0],advance:['conflict',0],hold:['conflict',0],splitSale:['conflict',1000000],commission:['conflict',0],impairment:['consistent',3000000]};
 function lean(code,expected){
  const r=spawnSync(process.env.LEAN||'lean',['-DwarningAsError=true','--stdin'],{input:code,encoding:'utf8',cwd:root});
  if(r.error)throw r.error;
@@ -58,4 +58,11 @@ check(commission.sample.replace('13个月','12个月').replace('采用简化处�
 check(commission.sample.replace('预计可收回','不可收回'),'outside');
 check(impairment.sample.replace('999万','1000万'),'conflict',0);
 check(impairment.sample.replace('999万','-5万'),'consistent',3000000);
-console.log('PASS', count, 'Chinese inputs and 5 matching Lean fixtures',process.argv.includes('--lean')?'including 5 portable compilations and a rejected false assertion':'');
+const right=schema.scenes.classifyRight;
+check(right.alts[0],'consistent',1);
+check(right.alts[1],'missing');
+check(right.sample.replace('尚未收款','已全额收款'),'outside');
+check(right.sample.replace('应收账款','合同资产'),'consistent',0);
+check(right.sample.replace('尚未收款','部分收款'),'reject');
+check(right.sample.replace('尚未收款','收款状态未知'),'missing');
+console.log('PASS', count, 'Chinese inputs and 6 matching Lean fixtures',process.argv.includes('--lean')?'including 6 portable compilations and a rejected false assertion':'');

@@ -8,7 +8,7 @@ const local=location.hostname==='127.0.0.1'&&key!=='standalone';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fmt=x=>x.toLocaleString('zh-CN');
 const total=(xs,f)=>xs.reduce((n,x)=>n+f(x),0);
-const names=['合同合并','可明确区分','时段履约','时点履约','开票后代管','合同负债','取得成本','佣金简化选择','累计摊销分子','长期资产减值'];
+const names=D.rules.map(r=>r.short);
 const short={book:'账面金额',flows:'未折现现金流',fair:'公允价值',c:'资本化成本',n:'期限（月）',m:'已过月数',elected:'采用简化政策'};
 const field=f=>short[f.name]||f.label;
 const outputs=r=>r.out==='Bool'?['不成立','成立']:null;
@@ -32,7 +32,7 @@ async function copy(s){try{await navigator.clipboard.writeText(s);toast('已复�
 function setTab(t){
  tab=t;
  [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(t===i)));
- ['explorer','challenge','reviews'].forEach((id,i)=>$(id).hidden=i!==t);
+ ['explorer','challenge','reviews','pairView'].forEach((id,i)=>$(id).hidden=i!==t);
  if(tab===1)gamePlot();
  if(tab===2)showRecords();
  if(tab===0){plot();scrollRule()}
@@ -71,6 +71,11 @@ const sign=()=>JSON.stringify(state());
 const snapshot=()=>D.model.slice(0,12);
 function getLink(){return location.href.split('#')[0]+'#state='+snapshot()+'-'+encodeURIComponent(sign())}
 function loadLink(){
+ if(location.hash.startsWith('#pairs'))return;
+ if(/^#rule=R[0-9]+$/.test(location.hash)){
+  const idx=D.rules.findIndex(r=>r.id===location.hash.slice(6));
+  if(idx>=0)return [D.top,idx,undefined,undefined,'change']
+ }
  const m=location.hash.match(/^#state=([a-f0-9]+)-(.+)$/);
  if(m&&m[1]===snapshot())try{const q=JSON.parse(decodeURIComponent(m[2]));if(ready(q))return q}catch{}
  if(location.hash)toast('复现信息或模型版本不匹配，已打开默认扫描。')
@@ -258,7 +263,7 @@ function methods(){
  <h3>2　逐对比较</h3><p>每次只增加一个输入，比较输出是否改变，再比较前后两步增量是否不同。曲线连线仅帮助读图，未插值。打开时优先展示能精确描述、变化比例最低的非恒定整数轴。最大变化按绝对值计算，并列时定位首项。</p>
  <h3>3　从命中样本归纳</h3><p>先找命中样本共享的相等、大小、固定值、差一关系，再去掉对排除反例没有帮助的条件。条件用输入的网格顺序比较，金额与月份等不同单位间的关系可能没有经济含义。尝试移除条件，就能找到一组原本被该条件排除的反例。</p>
  <h3>4　检查能否推广</h3><p>有限网格上的精确描述可能过拟合。本机版会将能精确描述的相邻变化写为双向命题，尝试用 Lean 在全体正整数和布尔值上验证。自动证明可能失败。范围不含零和负整数、分数或未建模的规则组合。</p>
- <p>规则彼此独立。未检查输入组合在真实合同中是否可能，也未自动发现所有会计操纵。复核记录保存在当前浏览器，自定义数列不会上传。</p>
+ <p>边界扫描按单条规则运行。跨规则检验按语义键连接同一事实，并检查已登记的互斥或并存假设。未检查输入组合在真实合同中是否可能，也未自动发现所有会计操纵。复核记录保存在当前浏览器，自定义数列不会上传。</p>
  <small>模型标识　${snapshot()}　·　生成与扫描代码见项目内 lab/</small>`)
 }
 $('help').onclick=$('about').onclick=methods;
@@ -309,7 +314,7 @@ $('export').onclick=()=>download('reviews.txt',records.map(feedback).join('\n\n'
 $('share').onclick=()=>{if(location.protocol==='file:')copy(feedback({key:sign(),vote:'待复核'}));else copy(getLink())};
 if(location.protocol==='file:')$('share').textContent='复制复现信息';
 else $('share').textContent=local?'复制本机复现链接':'复制复现链接';
-window.addEventListener('hashchange',()=>{const q=loadLink();if(q){rescan(q);setTab(0)}});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#pairs')){setTab(3);return}const q=loadLink();if(q){rescan(q);setTab(0)}});
 
 
 let series=[],guessed=[];
@@ -425,6 +430,6 @@ window.labReplay=q=>{
  history.replaceState(null,'',getLink());
  $('detail').scrollIntoView({block:'start'});
 };
-shuffle();rescan(loadLink());
+shuffle();rescan(loadLink());if(location.hash.startsWith('#pairs'))setTab(3);
 
 })();

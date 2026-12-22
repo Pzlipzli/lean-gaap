@@ -8,3 +8,26 @@ body{background:#fbf6ef}main.wrap{max-width:1330px}.tabs{display:flex;gap:2px;ba
 @media(max-width:620px){.top{gap:14px}.tabs{width:100%}.tabs button{flex:1;padding:6px 0;text-align:center}.scopeLine span,.stripe select{font-size:12px}.stripe select{margin:0;padding:4px}.scopeLine{gap:5px}.go{padding:6px 9px;font-size:13px}.card h2{font-size:16px}#fixed{padding:9px 12px;gap:8px}#fixed label{flex:1 1 125px;font-size:12px}.axisLine{gap:8px}.axisLine select{flex:1;max-width:100%;width:120px;font-size:13px}.axisLine button{font-size:12px}.single{padding:14px}.sliderLine{gap:6px}.sliderLine span{font-size:12px}#votes{gap:6px}#votes button{padding:6px 8px;font-size:12px}.plotHead h3{font-size:20px}.delta{font-size:12px}.stripe span#totals{font-size:11px}.stripe b{font-size:13px}.top h1{font-size:25px}.bar .menu{margin-left:auto}#target,#challenge select{font-size:13px}#graph svg text,#challengeGraph svg text{font-size:10px}}
 #challenge{padding:0}#challenge .card{margin-bottom:15px}.trial{margin:16px 0}.trial input{width:77px;margin:0 6px}.stripe #batch{border:1px solid #deae88;background:transparent;color:#f4e6da}.stripe #batch:hover{background:#74402b}#blindResult,.batchInfo{padding:13px 16px;border-radius:8px;background:#fdf2e6;color:#74402b;margin-top:10px}.batchRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}.batchRow span{font-weight:550}.batchRow:hover{background:#fff7ee}.batchInfo{position:sticky;top:76px;z-index:1;margin:0;background:#fdf2e6}.batchInfo progress{width:100%;display:block;margin-top:9px;accent-color:var(--accent)}
 @media(max-width:620px){.stripe span#totals{width:100%}.stripe .row .row{width:100%;gap:8px}.stripe .row .row button{flex:1;text-align:center}.stripe .scopeLine{gap:8px}.single .trial label{width:100%}.trial{gap:6px}}
+
+#pairList{display:grid;gap:3px}
+#pairList button b{line-height:1.5;margin-top:5px}
+#pairRules{margin:7px 0 13px;font-size:13px;gap:18px}
+.pairSummary,#pairOut{margin:16px 0;padding:15px 18px;border-radius:11px;background:#fcf0e2;color:#753b20}
+.pairSummary p{margin-bottom:0}
+#pairFacts,#pairOut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+#pairFacts{padding:15px 0 0}
+#pairFacts label,.togglePair{display:flex;align-items:center;gap:8px;font-size:13px}
+#pairFacts label{justify-content:space-between}
+#pairFacts select{min-width:60px}
+.togglePair{margin:16px 0 20px;padding:11px 12px;border:1px dashed #dbb49b;border-radius:9px;cursor:pointer}
+.togglePair input{accent-color:var(--accent)}
+#pairProof{margin-top:19px;font-size:13px}
+#pairProof summary{font-weight:600;cursor:pointer;color:var(--accent)}
+#pairCode{white-space:pre-wrap;background:#352821;color:#fff7ec;padding:15px;border-radius:10px}
+#pairStatus{color:var(--accent);font-size:13px}
+#tabs button[data-pairs]{order:1}
+#tabs button:nth-child(2){order:2}
+#tabs button:nth-child(3){order:3}
+#tabs{max-width:100%}
+@media(max-width:880px){#pairList{display:flex;overflow:auto}#pairList .rule{min-width:205px;flex:0 0 205px}#pairView #skipInfo{display:block}}
+@media(max-width:650px){#pairFacts{grid-template-columns:1fr}#tabs{display:grid;grid-template-columns:repeat(2,1fr)}#tabs button{font-size:13px;padding:6px 4px;text-align:center}}

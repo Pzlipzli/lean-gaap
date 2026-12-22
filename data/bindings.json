@@ -309,7 +309,8 @@
   "ref": "606-10-45-2",
   "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
   "links": [
-   "S08"
+   "S08",
+   "S27"
   ],
   "note": "即使未收款仍可能成立"
  },
@@ -338,7 +339,8 @@
   "ref": "340-40-25-1、2",
   "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
   "links": [
-   "S12"
+   "S12",
+   "S26"
   ],
   "note": "判断增量成本时取反"
  },
@@ -467,5 +469,109 @@
    "G056"
   ],
   "note": "同一资产组、日期、币种和单位"
+ },
+ {
+  "pos": "R11.transferred",
+  "en": "Asset transferred to customer",
+  "zh": "客户已取得该商品控制权",
+  "key": "customerControl",
+  "type": "Bool",
+  "scope": "单一时点商品、同一报告日",
+  "ref": "606-10-45-3",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "S09",
+   "G022"
+  ],
+  "note": "本例与 R04.controlPassed 同一事实，不可直接改用 R04 结果"
+ },
+ {
+  "pos": "R11.paid",
+  "en": "Customer paid in full",
+  "zh": "客户已全额支付",
+  "key": "paidInFull",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-3",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "G022",
+   "S08"
+  ],
+  "note": "收款与到期分别记录"
+ },
+ {
+  "pos": "R11.unconditional",
+  "en": "Unconditional right to consideration",
+  "zh": "无条件收款权",
+  "key": "unconditionalRight",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-3",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "G022",
+   "S08",
+   "S27",
+   "S28"
+  ],
+  "note": "即使未收款仍可能成立"
+ },
+ {
+  "pos": "R12.paid",
+  "en": "Customer paid in full",
+  "zh": "客户已全额支付",
+  "key": "paidInFull",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-4",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "S08"
+  ],
+  "note": "收款与到期分别记录"
+ },
+ {
+  "pos": "R12.unconditional",
+  "en": "Unconditional right to consideration",
+  "zh": "无条件收款权",
+  "key": "unconditionalRight",
+  "type": "Bool",
+  "scope": "单笔全额对价",
+  "ref": "606-10-45-4",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "links": [
+   "S08",
+   "S27"
+  ],
+  "note": "即使未收款仍可能成立"
+ },
+ {
+  "pos": "R13.incurredWithoutWin",
+  "en": "Cost incurred even without contract",
+  "zh": "未取得合同也会发生该成本",
+  "key": "wouldIncurWithoutWin",
+  "type": "Bool",
+  "scope": "合同取得成本",
+  "ref": "340-40-25-3",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S26"
+  ],
+  "note": "判断增量成本时取反"
+ },
+ {
+  "pos": "R13.chargeRegardless",
+  "en": "Explicitly chargeable regardless of outcome",
+  "zh": "未签约也明确可向客户收取",
+  "key": "chargeRegardless",
+  "type": "Bool",
+  "scope": "合同取得成本",
+  "ref": "340-40-25-3",
+  "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "links": [
+   "S29"
+  ],
+  "note": "需核验无论签约与否都能向客户收取的明文约定。"
  }
 ]

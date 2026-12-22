@@ -56,3 +56,14 @@ def prove(request,lean,version):
     except RuntimeError:
         return dict(code=src,verified=False,version=version)
     return dict(code=src,verified=True,log=out,version=version)
+
+def pair(request,table,lean):
+    """The client selects a pair and an experiment. Code is built from the server's table only."""
+    import json, subprocess
+    require(type(request)==dict and set(request)=={'pair','split'})
+    require(type(request['pair'])==int and 0<=request['pair']<len(table['relations']))
+    require(type(request['split'])==bool)
+    result=subprocess.run(['node','lab/cross.js'],cwd=lab_build.ROOT,text=True,
+                          input=json.dumps(dict(table=table,**request)),capture_output=True,timeout=8)
+    if result.returncode:raise RuntimeError('无法生成跨规则证明')
+    return dict(code=result.stdout,log=lean('--stdin',stdin=result.stdout))

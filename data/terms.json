@@ -6489,5 +6489,80 @@
    }
   ],
   "variant": false
+ },
+ "S26": {
+  "id": "S26",
+  "en": "Nonincremental costs of obtaining a contract",
+  "zh": "非增量合同取得成本",
+  "note": "即使最终没有取得该合同也会发生的取得成本。应另查是否有明确向客户收费的例外。",
+  "hints": [
+   "未签约也发生的成本",
+   "未中标也会发生",
+   "非增量成本"
+  ],
+  "refs": [
+   {
+    "cite": "340-40-25-3",
+    "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+    "flag": "研究补充，单独核对准则依据"
+   }
+  ],
+  "variant": false
+ },
+ "S27": {
+  "id": "S27",
+  "en": "Unconditional right to consideration",
+  "zh": "无条件对价权",
+  "note": "就取得对价的权利而言，收款到期只需等待时间，不代表已收款。",
+  "hints": [
+   "无条件收款权",
+   "收款权已无条件",
+   "无条件的收款权"
+  ],
+  "refs": [
+   {
+    "cite": "606-10-45-4",
+    "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+    "flag": "研究补充，单独核对准则依据"
+   }
+  ],
+  "variant": false
+ },
+ "S28": {
+  "id": "S28",
+  "en": "Conditional right to consideration",
+  "zh": "附条件的对价权",
+  "note": "就已向客户转移的商品或服务取得的权利，收款还要满足时间以外的条件。需确认该权利确已产生。",
+  "hints": [
+   "有条件收款权",
+   "收款权仍附条件",
+   "附条件收款权"
+  ],
+  "refs": [
+   {
+    "cite": "606-10-45-3",
+    "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+    "flag": "研究补充，单独核对准则依据"
+   }
+  ],
+  "variant": false
+ },
+ "S29": {
+  "id": "S29",
+  "en": "Explicit reimbursement regardless of contract award",
+  "zh": "不取决于签约结果的收费约定",
+  "note": "无论是否取得合同，都有明确约定可向客户收取相关取得成本。仅有回收预期不能证明存在这项约定。",
+  "hints": [
+   "未签约也可收费",
+   "未中标也能收回"
+  ],
+  "refs": [
+   {
+    "cite": "340-40-25-3",
+    "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+    "flag": "研究补充，单独核对准则依据"
+   }
+  ],
+  "variant": false
  }
 }

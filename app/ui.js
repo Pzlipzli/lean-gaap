@@ -11,7 +11,7 @@ const ext=(url,t)=>`<a href="${esc(url)}" rel="noreferrer noopener" target="_bla
 const statement=(t,s)=>`<div class="stack"><h3>${t}</h3>${s}</div>`;
 const format=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:4});
 const rule=i=>D.rules.find(x=>x.i===+i);
-const labels=['合同合并','可明确区分的承诺','时段履约条件','时点确认与控制权','开票后代管的附加条件','合同负债的列报','合同取得成本','一年期简化选择','合同取得成本的摊销','长期资产减值测试'];
+const labels=D.rules.map(r=>r.short);
 const ruleList=ids=>ids.map(i=>btn('rule:'+i,`<div class="between"><span class="mono">${rule(i).asc}</span><span class="hint">›</span></div><strong>${labels[i-1]}</strong>`,'rbtn')).join('');
 const source=(ref)=>ext(ref.url,'ASC '+ref.cite)+(ref.asu?' · ASU '+ref.asu:'');
 const related=z=>[...new Set([...(D.schema.context[z.id]||[]),...D.bindings.filter(b=>b.links.includes(z.id)).map(b=>+b.pos.slice(1,3))])];
@@ -30,7 +30,7 @@ function showRule(k){
  const r=rule(k), bindings=D.bindings.filter(b=>+b.pos.slice(1,3)===r.i);
  sheet(r.asc,`<h3>${r.title}</h3><p>${esc(r.summary)}</p><div class="explain">${esc(r.limit)}</div><pre>${codeStyle(D.defs[r.name])}</pre>
  ${statement('字段映射',bindings.map(b=>`<div class="divider stack"><div><b>${b.zh}</b>　<code>${b.pos}</code></div><small>${esc(b.note)}</small><div class="row">${b.links.map(t=>btn('term:'+t,esc(D.terms[t].zh),'minor')).join('')}</div></div>`).join(''))}
- <div class="row">${ext(r.link,'历史段落出处')} ${r.extra?ext(r.extra,'补充材料'):''}</div>
+ <div class="row"><a class="btn" href="rules.html#R${String(r.i).padStart(2,'0')}">打开准则库 →</a>${ext(r.link,'历史段落出处')} ${r.extra?ext(r.extra,'补充材料'):''}</div>
  <div class="row">${Object.entries(scenes).filter(([n,v])=>v.rules.includes(r.i)).map(([n,v])=>btn('load:'+n,'试用 · '+v.label,'btn')).join('')}</div>`)
 }
 function normal(s){return String(s).normalize('NFKC').trim().toLowerCase().replace(/^asc\s*/,'').replace(/[\s‐‑–—-]/g,'')}
@@ -53,7 +53,7 @@ function chooseTerm(k){
  $('search').value=z.zh;$('results').hidden=true;$('term').hidden=false;
  for(const el of document.querySelectorAll('.quick button'))el.classList.toggle('selected',el.dataset.act==='term:'+k);
  $('term').innerHTML=`<div class="entry stack"><div><div class="between"><h3 class="termname">${esc(z.zh)}</h3><span class="mono">${k}</span></div><small>${esc(z.en)}</small></div><p>${esc(z.note)}</p>
- <div class="between small">${ext(z.refs[0].url,'ASC '+z.refs[0].cite)}${btn('termDetail','查看出处 · '+z.refs.length)}</div>${z.variant?tag('不同版本的定义有差异','warn'):''}</div>
+ <div class="between small">${ext(z.refs[0].url,'ASC '+z.refs[0].cite)}<a href="dictionary.html#${k}">进入词典 ›</a>${btn('termDetail','查看出处 · '+z.refs.length)}</div>${z.variant?tag('不同版本的定义有差异','warn'):''}</div>
  <div><div class="between"><h4>相关准则</h4><small>${rs.length} 条已建模</small></div>${rs.length?ruleList(rs):'<p class="hint small">此词已登记出处，暂未关联可执行模型。</p>'}</div>
  ${opts.length?btn('load:'+opts[0][0],'载入「'+opts[0][1].label+'」示例 →','btn wide'):''}
  <p class="compact">出处来自历史更新文件与研究资料。检索命中只提供候选，请确认适用范围和有效版本。</p>`
@@ -70,7 +70,7 @@ function loadCase(n,alt){
 function counter(){$('count').textContent=$('text').value.length+' / 1200　·　原文仅在浏览器中解析'}
 function invalidate(){
  counter();current=null;checked=null;rev++;
- $('work').innerHTML=title('03','核对事实与代码')+'<p class="hint">描述已修改，请点击「转写为 Lean」。未识别的条件会保留为未知。</p>';
+ $('work').innerHTML=title('02','核对事实与代码')+'<p class="hint">描述已修改，请点击「转写为 Lean」。未识别的条件会保留为未知。</p>';
  document.querySelectorAll('.samples button').forEach(b=>b.classList.remove('selected'))
 }
 function parse(){
@@ -78,12 +78,12 @@ function parse(){
  const s=scenes[current.scene];current.original={...current.values};
  document.querySelectorAll('.samples button').forEach(b=>b.classList.toggle('selected',b.dataset.act==='load:'+current.scene));
  if(!s||current.errors.length){
-  $('work').innerHTML=title('03','未生成断言')+`<div class="status outside">${current.errors.map(e=>'<p>'+esc(e)+'</p>').join('')}</div><p>目前支持五类中文操作。每句尽量表达一个事实，金额需注明单位。多笔业务请分别检验。</p>`;current=null;return
+  $('work').innerHTML=title('02','未生成断言')+`<div class="status outside">${current.errors.map(e=>'<p>'+esc(e)+'</p>').join('')}</div><p>目前支持六类中文操作。每句尽量表达一个事实，金额需注明单位。多笔业务请分别检验。</p>`;current=null;return
  }
  if(!related(D.terms[term]).some(i=>s.rules.includes(i)))chooseTerm(s.term);
- $('work').innerHTML=`<div class="between">${title('03','核对事实与代码')}<div class="row">${tag(s.label,'good')}${btn('parse','还原提取值')}</div></div>
+ $('work').innerHTML=`<div class="between">${title('02','核对事实与代码')}<div class="row">${tag(s.label,'good')}${btn('parse','还原提取值')}</div></div>
  <div class="scope">适用假设　${s.scope}</div>
- <div class="split"><div class="stack"><div class="between"><h4>提取的事实</h4><small>可修正 · ${current.scene==='commission'?'月数与选择':current.usd?'美元':'元'}</small></div><div>
+ <div class="split"><div class="stack"><div class="between"><h4>提取的事实</h4><small>可修正 · ${current.scene==='classifyRight'?'款项列报':current.scene==='commission'?'月数与选择':current.usd?'美元':'元'}</small></div><div>
  ${s.keys.map(k=>{
   const [label,kind]=fields[k],x=current.values[k];
   return `<div class="evidence"><div><label for="f-${k}">${label}</label><small id="why-${k}">${esc(current.reason[k]||'没有识别到依据')}</small></div>
@@ -115,15 +115,16 @@ function update(){
  }
  current.code=engine.render(n,x);$('code').innerHTML=codeStyle(current.code);
  const result=engine.evaluate(n,x),amount=result.amount,status=result.status;
- const isFee=n==='commission',planned=x[sc.keys.at(-1)],what=isFee?'成本处理':n==='impairment'?'减值损失':'累计收入';
+ const right=n==='classifyRight',isFee=n==='commission',planned=x[sc.keys.at(-1)],what=right?'对价权列报':isFee?'成本处理':n==='impairment'?'减值损失':'累计收入';
  let outcome={consistent:'与模型一致',conflict:'与模型冲突',missing:'证据或方案不足',outside:'超出适用范围'}[status];
  let msg='',clue='';
- const show=b=>isFee?(b==null?'未知':b?'立即费用化':'先资本化'):monetary(b);
+ const show=b=>right?(b==null?'未知':b?'应收款项':'合同资产'):isFee?(b==null?'未知':b?'立即费用化':'先资本化'):monetary(b);
  if(amount!=null){
   msg=`${what}　拟处理 ${show(planned)}　·　模型要求 ${show(amount)}`;
-  if(planned!=null&&!isFee&&amount!==planned)msg+=`　·　${planned>amount?'多计':'少计'} ${monetary(Math.abs(amount-planned))}`;
+  if(planned!=null&&!isFee&&!right&&amount!==planned)msg+=`　·　${planned>amount?'多计':'少计'} ${monetary(Math.abs(amount-planned))}`;
   if(n==='advance'||n==='hold')clue='应保留合同负债 '+monetary(x.paid-amount)+'。'+(n==='hold'?'代管的额外条件和一般控制条件必须同时满足。':'收款本身不足以证明控制权转移。');
   if(n==='splitSale')clue='尚未履行的保管部分为 '+monetary(x.service-x.earned)+'，应列合同负债。';
+  if(right)clue=amount?'该笔对价权已无条件，只需等待时间。':'该笔对价权仍附有时间以外的条件。';
   if(isFee)clue='只有原受益期不超过 12 个月且同类合同已选简化时，才按本路径立即费用化。';
   if(n==='impairment')clue=x.book>x.flows?'未通过可收回性测试，再用账面额与公允价值的差额计量，损失最低为零。':'预计未折现现金流达到或超过账面金额。'
  }else if(status==='outside')msg='该组事实不满足当前模型的范围要求，需另查其他条款。';
@@ -154,7 +155,7 @@ async function run(save){
 }
 function guide(){
  sheet('如何试用 Lean GAAP',`<p>先搜索术语并查看来源，载入示例或输入一笔业务。点击「转写为 Lean」后，逐项对照白话依据、数字和真假值。修正任一字段会撤销上一次的验证状态。</p>
- ${statement('1　当前覆盖','<p>219 个词条来自项目维护的 194 个历史词头和 25 个补充概念。可搜索中英文、提示词和段落号。10 条基础规则中部分用于五种交易模板。术语命中不代表确认条件成立。</p>')}
+ ${statement('1　当前覆盖','<p>已登记 '+Object.keys(D.terms).length+' 个词条，包含历史词头和补充概念。可搜索中英文、提示词和段落号。'+D.rules.length+' 条基础规则中部分用于六种交易模板。术语命中不代表确认条件成立。</p>')}
  ${statement('2　描述方式','<p>使用中文短句，每句话一个事实。金额注明单位，如 120 万元，整元入模。同一笔交易使用同一币种。不提供规则中需要的事实时，字段保留未知。只识别有限句式，务必核对提取结果。</p>')}
  ${statement('3　在哪里计算','<p>离线网页通过 JavaScript 预览。要执行项目内核验，安装 Lean 4.19.0 与 Python 3.9+，从项目根目录启动。</p><pre>python3 run.py --open</pre><p>本机只接收结构化变量，Lean 运行固定模板。点击「检验并存入项目」可在 Cases/generated 保存去掉原文的案例。保存的数字也可能敏感，请使用模拟数据。</p>')}
  ${statement('4　范围与隐私','<p>「下载独立 .lean」包含基础定义，可用 lean Transaction.lean 复核。在线编译会在另一个网站打开含数值的代码，只有明确点击继续后才会跳转。请勿使用真实机密数据。</p>')}
@@ -188,7 +189,7 @@ document.addEventListener('click',async e=>{
  case 'home':close();window.scrollTo(0,0);break;
  case 'close':close();break;
  case 'guide':guide();break;
- case 'catalog':sheet('已建模的 10 条基础规则','<p>覆盖 ASC 606、340 和 360 的局部条件。点击段落可查看输入、代码及历史出处。</p><div>'+ruleList(D.rules.map(r=>r.i))+'</div>');break;
+ case 'catalog':sheet('已建模的 '+D.rules.length+' 条基础规则','<p>覆盖 ASC 606、340 和 360 的局部条件。点击段落可查看输入、代码及历史出处。</p><div>'+ruleList(D.rules.map(r=>r.i))+'</div>');break;
  case 'rule':showRule(t);break;
  case 'term':chooseTerm(t);break;
  case 'termDetail':showTerm();break;
@@ -205,5 +206,6 @@ document.addEventListener('click',async e=>{
  case 'online':sheet('在外部 Lean 编辑器运行',`<p>继续后，Lean 代码及其中的金额和条件会交给 live.lean-lang.org 处理。不会包含原始描述。请只使用可公开的示例。</p><p class="hint">网页版本可能不同。请查看底部的 #eval 输出及是否出现编译错误。也可下载独立文件，在本机执行。</p><div class="row"><a class="btn primary" rel="noreferrer noopener" href="https://live.lean-lang.org/#code=${encodeURIComponent(portable())}" target="_blank">继续打开 Lean ↗</a>${btn('download','下载 .lean','btn')}</div>`);break
  }
 });
-loadCase('advance')
+const sceneLink=()=>{const k=location.hash.slice(7);loadCase(location.hash.startsWith('#scene=')&&Object.hasOwn(scenes,k)?k:'advance')};
+sceneLink();window.addEventListener('hashchange',sceneLink)
 })();

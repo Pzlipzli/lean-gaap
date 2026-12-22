@@ -2,7 +2,7 @@
 import argparse, hashlib, json, os, re, secrets, shutil, subprocess, sys, time, webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-import lab_build, lab_proof, findings, sqlite3
+import lab_build, lab_proof, findings, sqlite3, catalog
 
 ROOT=Path(__file__).resolve().parent
 BUILD=ROOT/'.build'
@@ -41,7 +41,7 @@ def build():
         if not found:raise ValueError(r['name'])
         defs[r['name']]=found[0]
     assert all(k in terms for b in bindings for k in b['links'])
-    assert len(terms)==219 and len(bindings)==33 and len(rules)==10
+    assert len(bindings)==sum(len(r['fields']) for r in lab_build.schema()[0])
     for k,v in S['scenes'].items():
         assert 'def '+k+' ' in portable and v['term'] in terms
         assert all(t in S['fields'] for t in v['keys'])
@@ -50,7 +50,8 @@ def build():
     html=read('app/template.html').replace('@@CSS@@',read('app/style.css')).replace('@@BUNDLE@@',bundle.replace('<',r'\u003c')).replace('@@JS@@',scripts)
     lab_build.build()
     model=findings.data(read('lab.html'))['model']
-    html=lab_build.layout(html,model,False)
+    catalog.build(model,terms,bindings,rules,S,defs)
+    html=lab_build.layout(html,model,'index')
     (ROOT/'index.html').write_text(html,encoding='utf-8')
     return html
 
@@ -118,12 +119,15 @@ class Local(BaseHTTPRequestHandler):
             if self.headers.get('X-Workbench')!=self.server.key:return self.reply(403,{})
             try:return self.reply(200,dict(model=self.server.table['model'],rows=findings.fetch(self.server.table['model'])))
             except sqlite3.Error:return self.reply(503,dict(error='读取发现库失败'))
-        if self.path in ['/','/index.html']:return self.reply(200,self.server.html,'text/html')
-        if self.path=='/lab.html':return self.reply(200,read('lab.html').replace('content="standalone"','content="'+self.server.key+'"'),'text/html')
+        if self.path in ['/','/index.html']:return self.reply(200,read('index.html').replace('content="standalone"','content="'+self.server.key+'"'),'text/html')
+        if self.path=='/api/references':
+            if self.headers.get('X-Workbench')!=self.server.key:return self.reply(403,{})
+            return self.reply(200,self.server.refs)
+        if self.path in ('/lab.html','/dictionary.html','/rules.html'):return self.reply(200,read(self.path[1:]).replace('content="standalone"','content="'+self.server.key+'"'),'text/html')
         if self.path=='/docs/review.html':return self.reply(200,read('docs/review.html'),'text/html')
         self.reply(404,{})
     def do_POST(self):
-        if (self.path not in ('/api/check','/api/prove','/api/findings') or self.headers.get('Host')!=self.server.host or
+        if (self.path not in ('/api/check','/api/prove','/api/findings','/api/pair') or self.headers.get('Host')!=self.server.host or
             self.headers.get('Origin')!='http://'+self.server.host or
             self.headers.get('Content-Type')!='application/json' or
             self.headers.get('X-Workbench')!=self.server.key):return self.reply(403,{})
@@ -131,6 +135,8 @@ class Local(BaseHTTPRequestHandler):
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=(12288 if self.path=='/api/findings' else 4096):raise ValueError('请求大小无效')
             payload=json.loads(self.rfile.read(n))
+            if self.path=='/api/pair':
+                return self.reply(200,lab_proof.pair(payload,self.server.table,lean))
             if self.path=='/api/findings':
                 return self.reply(200,findings.save(self.server.table,payload))
             result=(lab_proof.prove(payload,lean,self.server.version) if self.path=='/api/prove'
@@ -142,17 +148,17 @@ class Local(BaseHTTPRequestHandler):
             self.reply(422,dict(error='Lean 未验证此断言，未写入项目。',log=str(e)[:950]))
 
 def serve(port,launch,lab=False):
-    html=build()
+    build()
     version=prepare()
     try:http=HTTPServer(('127.0.0.1',port),Local)
     except OSError:http=HTTPServer(('127.0.0.1',0),Local)
+    http.refs=catalog.references()
     http.table=findings.data(read('lab.html'))
     model=http.table['model']
     findings.install(model,findings.snapshot(model))
     http.key=secrets.token_hex(20)
     http.version=version
     http.host='127.0.0.1:'+str(http.server_port)
-    http.html=html.replace('content="standalone"','content="'+http.key+'"')
     url='http://'+http.host+'/'
     print(version+'\n'+url,flush=True)
     if launch or lab:webbrowser.open(url+('lab.html' if lab else ''))
@@ -171,6 +177,7 @@ if __name__=='__main__':
     if opt.check:
         print(prepare(True))
         lab_build.check()
+        catalog.check(data('terms'),data('bindings'),data('rules'),S)
         for test in ['Gaap/Audit.lean','Gaap/FieldTest.lean','Gaap/Semantic.lean','tests/Properties.lean']:
             print(lean(test))
         for f in sorted((ROOT/'Cases').rglob('*.lean')):

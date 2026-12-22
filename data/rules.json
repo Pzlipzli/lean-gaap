@@ -7,7 +7,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
   "name": "combine",
   "limit": "只比较两份合同。“相近”没有写死为几天。关联关系、商业目标和履约义务须先查证。",
-  "extra": null
+  "extra": null,
+  "short": "合同合并"
  },
  {
   "i": 2,
@@ -17,7 +18,8 @@
   "link": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
   "name": "distinct",
   "limit": "是否需要重大整合、定制或存在高度依赖，要结合 25-20 至 25-22。可区分后还需考虑系列规则。",
-  "extra": null
+  "extra": null,
+  "short": "可明确区分"
  },
  {
   "i": 3,
@@ -27,7 +29,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
   "name": "overTime",
   "limit": "在合同开始时判断。25-28 至 25-29 涉及实际用途及可执行权利。时段法进度和具体金额另算。",
-  "extra": null
+  "extra": null,
+  "short": "时段履约"
  },
  {
   "i": 4,
@@ -37,7 +40,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
   "name": "pointOK",
   "limit": "只看截至报告日能否累计确认，假设期初未确认。控制权来自证据综合判断，25-30 的指标不能机械地全部相与，也不能把收款当成控制权。",
-  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35"
+  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35",
+  "short": "时点履约"
  },
  {
   "i": 5,
@@ -47,7 +51,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
   "name": "holdChecks",
   "limit": "只测试代管附加门槛。还要检查 25-30 的控制权和 55-84 的剩余保管服务及对价分摊。实物留在仓库本身不决定结果。",
-  "extra": "https://www.sec.gov/files/rules/interp/2017/33-10402.pdf"
+  "extra": "https://www.sec.gov/files/rules/interp/2017/33-10402.pdf",
+  "short": "开票后代管"
  },
  {
   "i": 6,
@@ -57,7 +62,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
   "name": "liability",
   "limit": "限有效的单项合同、单笔全价、无部分履约、退款、解约、重大融资和其他余额。未收款且已到期还可能同时有应收款。真实多项合同要看净头寸。",
-  "extra": null
+  "extra": null,
+  "short": "合同负债"
  },
  {
   "i": 7,
@@ -67,7 +73,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
   "name": "baseAsset",
   "limit": "限为取得合同而发生的成本。不满足时还要看 25-3 等规定，例如无论成败都可明确向客户收取的成本。此处不推断所有替代处理。",
-  "extra": null
+  "extra": null,
+  "short": "合同取得成本"
  },
  {
   "i": 8,
@@ -77,7 +84,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
   "name": "expenseNow",
   "limit": "仅对 R07 合格成本，假设按整月。受益期可能包含预期续约，不能直接读合同期限。公共企业还要注意 ASC 606-10-50-22 的简化选择披露。",
-  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=54"
+  "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=54",
+  "short": "佣金简化选择"
  },
  {
   "i": 9,
@@ -87,7 +95,8 @@
   "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
   "name": "amortNum",
   "limit": "均匀转移是场景假设。准则没有要求一律直线摊销。这里排除减值、预计转移时间变化、跨合同受益等情形。",
-  "extra": null
+  "extra": null,
+  "short": "累计摊销分子"
  },
  {
   "i": 10,
@@ -97,6 +106,40 @@
   "link": "https://www.grantthornton.com/content/dam/grantthornton/website/assets/content-page-files/audit/pdfs/viewpoint-2020/applying-ASC-360-right-use-assets/applying-asc-360-right-use-assets.pdf#page=12",
   "name": "loss",
   "limit": "适用于持有并使用、已触发测试的合适资产组。35-21、35-23、35-29 至 35-30 等另有限制。估计须有证据，考虑其他行动方案及可能性。排除商誉、待售资产及其他计量模型。",
-  "extra": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24"
+  "extra": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+  "short": "长期资产减值"
+ },
+ {
+  "i": 11,
+  "asc": "ASC 606-10-45-3",
+  "title": "何时列为合同资产？",
+  "summary": "商品已转移，企业已取得对价权。款项未收且收款权仍附有时间以外的条件时，这一笔属于合同资产。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "name": "contractAsset",
+  "limit": "有效客户合同、单项时点履约、全额口径。假设转移后已有对价权，排除部分收款、已结清及减值计量。",
+  "extra": null,
+  "short": "合同资产"
+ },
+ {
+  "i": 12,
+  "asc": "ASC 606-10-45-4",
+  "title": "何时单列应收款项？",
+  "summary": "对价权已无条件且未收款时，列为应收款项。无条件指到付款日只需等待时间。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+  "name": "openReceivable",
+  "limit": "同一笔全额对价。收款权性质作为已核实的输入，只判定未结清应收款，不处理退款、计量和减值。",
+  "extra": null,
+  "short": "应收款项"
+ },
+ {
+  "i": 13,
+  "asc": "ASC 340-40-25-3",
+  "title": "未签约也会发生的成本要费用化吗？",
+  "summary": "未签约仍会发生的合同取得成本，在发生时费用化。若明确约定无论签约与否都能向客户收取，则本款有例外。",
+  "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+  "name": "expenseRegardless",
+  "limit": "仅限取得合同的成本。例外只排除本款的费用化要求，后续处理需要其他依据。",
+  "extra": null,
+  "short": "非增量成本费用化"
  }
 ]

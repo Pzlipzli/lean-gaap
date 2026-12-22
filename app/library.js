@@ -58,10 +58,12 @@ function wire(container){
 }
 function renderRail(){
  document.querySelector('.foundCount').textContent=rows.length;
+ if(preview){
  preview.innerHTML=`<div class="between"><h2>发现库</h2><button type="button" class="allFindings">查看全部 ${rows.length} ›</button></div>`+
   rows.slice(0,3).map(r=>entry(r,true)).join('');
  preview.querySelector('button').onclick=openList;
  wire(preview);
+ }
  el('archiveSource').textContent=(web?'公开扫描结果与本浏览器记录':online?'本机数据库':local?'暂未连接数据库 · 离线快照':'离线快照')+'  ·  '+rows.length+' 条记录';
 }
 async function api(data){

@@ -28,7 +28,7 @@ const env={...process.env,LEAN_GAAP_DB:path.join(scratch,'test.sqlite3')};
     await p.setViewportSize({width,height:900});
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
      [...document.querySelectorAll('.routes a')].every(a=>a.getBoundingClientRect().right<=innerWidth)&&
-     [...document.querySelectorAll('.routes a')].length===2),'overflow at '+width+' '+p.url());
+     [...document.querySelectorAll('.routes a')].length===4),'overflow at '+width+' '+p.url());
    }
   };
   const has=async(sel,s)=>assert((await p.innerText(sel)).includes(s),sel+' should contain '+s);
@@ -39,11 +39,11 @@ const env={...process.env,LEAN_GAAP_DB:path.join(scratch,'test.sqlite3')};
   await home();
   assert.equal((await p.request.get(origin+'api/findings')).status(),403);
   await check([320,360,390,768,926,941,1011,1151,1300]);
-  await p.click('.shelfOpen');await has('#shelfTotal','33 条');
+  await p.click('.shelfOpen');await has('#shelfTotal','40 条');
   await p.selectOption('#shelfFilter','归纳有反例');await has('#shelfTotal','9 条');
   await p.click('#shelfResults [data-entry="R01_near"]');await has('.shelfStats','但输出没有改变');
   await p.click('.shelfBack');await has('#shelfTotal','9 条');
-  await p.selectOption('#shelfFilter','已证明');await has('#shelfTotal','21 条');
+  await p.selectOption('#shelfFilter','已证明');await has('#shelfTotal','28 条');
   await p.fill('#shelfSearch','ASC 360');await p.click('#shelfResults [data-entry="R10_flows"]');
   await has('.shelfOutput','10 → 0');await has('.shelfStats','公允价值 < 账面金额');
   await shot('archive');await p.click('#shelfBody summary');await has('#shelfBody pre','theorem');
@@ -61,13 +61,13 @@ const env={...process.env,LEAN_GAAP_DB:path.join(scratch,'test.sqlite3')};
   await p.locator('.libraryPreview button[data-entry]').first().click();
   await has('#shelfBody','重读减值阈值');await p.click('#shelfReplay');await has('#edge','29 → 30');
   await check([320,360,390,768,926,941,1011,1151,1300]);
-  await home();await has('.foundCount','34');
+  await home();await has('.foundCount','41');
   await p.setViewportSize({width:390,height:850});await p.click('.shelfOpen');await p.selectOption('#shelfFilter','手动记录');
   await has('#shelfTotal','1 条');await p.fill('#shelfSearch','测试笔记');await p.click('#shelfResults button');
   await has('#shelfBody','重读减值阈值');await p.click('#shelfReplay');await p.waitForSelector('#edge');await has('#edge','29 → 30');
   await p.click('.shelfOpen');await shot('archiveMobile');await p.keyboard.press('Escape');
   await p.goto(pathToFileURL(path.join(root,'lab.html')).href);await p.click('.shelfOpen');
-  await has('#archiveSource','离线快照');await has('#shelfTotal','33 条');await p.keyboard.press('Escape');
+  await has('#archiveSource','离线快照');await has('#shelfTotal','40 条');await p.keyboard.press('Escape');
   await p.click('#saveFinding');await has('#shelfBody','启动发现实验室');
   assert(!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('重读减值阈值'));
   assert.deepEqual(errors,[]);console.log('PASS SQLite save/edit/reload, escaped notes, filters, cross-page replay, offline privacy, mobile & desktop');

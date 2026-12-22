@@ -1,7 +1,7 @@
 import USGAAP
 
-/- 五个有范围限制的交易检查器。输入金额是整元，none 代表资料未提供。
-   返回的 amount 为按模型应确认的收入、减值金额或立即费用化的选择（1/0）。
+/- 有范围限制的交易检查器。输入金额是整元，none 代表资料未提供。
+   返回的 amount 为收入、减值金额或分类编码（1/0）。
    判断只在界面列明的口径成立时适用，控制权及政策等输入由使用者核实。 -/
 namespace Workbench
 open USGAAP
@@ -67,6 +67,18 @@ def impairment (book flows fair plan : Option Int) : Report :=
   match book, flows, fair with
   | some b, some u, some f =>
     if b < 0 ∨ f < 0 then outside else comparePlan (loss b u f) plan
+  | _, _, _ => unknown
+
+-- 已转移的一项商品，已产生对价权，整笔尚未结清。
+-- 1 表示应收款项，0 表示合同资产。未知不等于有条件。
+def classifyRight (control settled unconditional planReceivable : Option Bool) : Report :=
+  match control, settled, unconditional with
+  | some true, some false, some u =>
+    let a := contractAsset true false u
+    let r := openReceivable false u
+    if a == r then outside
+    else comparePlan (if r then 1 else 0) (planReceivable.map fun b => if b then 1 else 0)
+  | some false, _, _ | _, some true, _ => outside
   | _, _, _ => unknown
 
 end Workbench

@@ -25,19 +25,17 @@ theorem receivableBridge (p u : Bool) :
 theorem costBridge (w c : Bool) :
     expenseRegardless w c = (w && !c) := by cases w <;> cases c <;> rfl
 
-open Workbench
+-- 验证网页演示采用的三个独立定义在适用域内与段落库一致。
+theorem contractAssetDemo (t p u : Bool) :
+    contractAsset t p u = USGAAP.contractAsset t p u := contractAssetBridge t p u
+theorem receivableDemo (p u : Bool) :
+    openReceivable p u = USGAAP.openReceivable p u := receivableBridge p u
+theorem costDemo (w c : Bool) :
+    expenseRegardless w c = USGAAP.expenseRegardless w c := costBridge w c
 
--- 已转移的一项商品，已产生对价权，整笔尚未结清。
--- 1 表示应收款项，0 表示合同资产。未知不等于有条件。
-def classifyRight (control settled unconditional planReceivable : Option Bool) : Report :=
-  match control, settled, unconditional with
-  | some true, some false, some u =>
-    let a := contractAsset true false u
-    let r := openReceivable false u
-    if a == r then outside
-    else comparePlan (if r then 1 else 0) (planReceivable.map fun b => if b then 1 else 0)
-  | some false, _, _ | _, some true, _ => outside
-  | _, _, _ => unknown
+-- 本机与公开下载的案例共用同一分类函数。
+abbrev classifyRight := Workbench.classifyRight
+open Workbench
 
 def transaction : Report :=
   classifyRight

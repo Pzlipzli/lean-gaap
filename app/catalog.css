@@ -1,0 +1,42 @@
+.referenceDesk{display:grid;grid-template-columns:minmax(306px,32%) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:32px}
+.book{position:sticky;top:15px;padding:0;overflow:hidden;min-width:0}
+.bookHead{padding:18px 17px 10px;display:grid;gap:11px;border-bottom:1px solid var(--line)}
+.bookHead .search{background:white}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#choices{max-height:clamp(330px,calc(100dvh - 389px),720px);overflow-y:auto;overscroll-behavior:contain;position:relative;padding:6px 9px 12px;scrollbar-width:thin}
+.chooseItem{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;border-radius:9px;padding:12px}
+.chooseItem span:last-child{font:12px var(--mono);color:var(--soft)}
+.chooseItem:hover,.ruleLine:hover{background:#fff5ea;text-decoration:none}
+.chooseItem[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.chooseItem:focus-visible{outline-offset:-2px}
+.chooseItem strong,.ruleLine strong{font-weight:600}.chooseItem small,.ruleLine small,.mapRow small{display:block;overflow-wrap:anywhere;margin-top:2px;line-height:1.5}
+.more{width:100%;margin-top:8px}
+#entry{padding:26px 28px;overflow-wrap:anywhere}
+#entry h2{display:block;font-size:24px;margin:10px 0 1px;line-height:1.5}
+#entry h3{font-size:16px;margin-bottom:10px}
+#entry .meaning{font-size:15px;margin:16px 0;line-height:1.85}
+.smallCode{font:600 13px var(--mono);color:var(--accent)}
+.metaLine{gap:7px}
+.bookChip,.termChip{display:inline-block;color:#7b452a;background:#faecdb;font-size:12px;border-radius:6px;padding:3px 8px;font-weight:500}
+.termChip{border:1px solid #ead6c5;background:#fffbf5;color:var(--accent)}
+.termChip small{font:11px var(--mono);margin-left:3px}
+.bookChip.warn{color:#934123;background:#ffe3d2}
+.wordBank{gap:7px;margin:10px 0 6px}
+.bookNote{background:#f9f0e4;padding:13px 16px;border-radius:8px;color:#68442f;font-size:13px}
+.bookPart{border-top:1px solid var(--line);padding-top:17px;margin-top:19px}
+.ruleLine,.mapRow,.citation{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 4px}
+.ruleLine+.ruleLine,.mapRow+.mapRow,.citation+.citation,.distinction+.distinction,.argCard+.argCard{border-top:1px solid #f1e5d9}
+.ruleLine,.mapRow{color:var(--ink);font-size:14px}
+.ruleLine>span:last-child,.mapRow b{font-size:12px;color:var(--accent);white-space:nowrap}
+.mapRow b{font-family:var(--mono)}.mapRow code{display:block;color:var(--soft)}
+.citation,.refs{font-size:13px}.refs{margin:15px 0}
+.argCard,.distinction{padding:11px 0}
+.argCard p,.distinction p{margin:5px 0 7px;color:var(--soft);font-size:13px}
+.bookPart .row{gap:7px}
+.nextSteps{margin-top:18px}
+.tagList{max-height:260px;overflow:auto;margin-top:10px}
+.tagList code{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+.footNote{font-size:12px;color:var(--soft);padding-inline:4px}
+#entry .panel pre{margin:0;font-size:13px;line-height:1.75;white-space:pre-wrap}
+@media(max-width:980px){.referenceDesk{gap:13px}.book{padding:0}#entry{padding:20px}.bookHead{padding:13px}.mapRow{flex-wrap:wrap}}
+@media(max-width:810px){.referenceDesk{grid-template-columns:minmax(0,1fr)}.book{position:static}#choices{max-height:210px}.chooseItem{padding:8px}.catalog .top{gap:12px}#entry{padding:17px}#entry h2{font-size:20px}.citation,.mapRow{display:grid;gap:6px}.mapRow b{white-space:normal}.bookHead{gap:7px}.metaLine{gap:4px}.metaLine .bookChip{font-size:11px;padding:3px 6px}.filters select{font-size:14px}}

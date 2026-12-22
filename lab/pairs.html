@@ -1,0 +1,18 @@
+<section id="pairView" hidden>
+<div class="stripe between"><b id="pairStats"></b><button class="go" id="scanPairs">重新检验全部 ↻</button></div>
+<div class="desk">
+<aside class="card"><div class="between"><h2>规则组合</h2></div><div id="pairList"></div>
+<small id="skipInfo" class="note"></small></aside>
+<article class="card">
+<div id="pairKind" class="kicker"></div><h2 id="pairTitle"></h2><div class="row" id="pairRules"></div>
+<p id="pairScope"></p><p class="hint" id="pairShared"></p>
+<div class="pairSummary"><b id="pairNumbers"></b><p id="pairResult"></p></div>
+<div class="between"><h3>试一组事实</h3><select id="pairCase" aria-label="选择事实组合"></select></div>
+<div id="pairFacts"></div><div id="pairOut"></div>
+<p id="pairMessage"></p>
+<label class="togglePair"><input type="checkbox" id="splitFact"><span id="splitLabel"></span></label>
+<div class="row"><button id="verifyPair" class="btn primary">用 Lean 验证</button><button id="pairDownload" class="btn">下载 .lean</button><span role="status" id="pairStatus"></span></div>
+<details id="pairProof"><summary>查看 Lean 命题与证明</summary>
+<p class="hint">枚举全部布尔输入。若有重叠，代码验证第一组同时成立的示例。若无重叠，代码对所有组合证明互斥。</p><pre id="pairCode"></pre></details>
+<small class="note">程序根据共享语义键配对，互斥或并存假设由项目登记。对照实验逐个拆开共享字段，展示同时成立次数最多的一种错误映射。这里检验模型是否满足假设，未核实真实交易与完整准则。</small>
+</article></div></section>
