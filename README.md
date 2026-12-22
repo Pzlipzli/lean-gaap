@@ -4,6 +4,17 @@
 
 Search US GAAP terms, translate short Chinese scenarios into Lean 4, or explore thresholds in ten rule models. Research prototype. Use synthetic data only.
 
+## [ASC 逐段形式化清单](coverage/README.md)
+
+[✅ 已形式化与 ⬜ 待办](coverage/README.md) · [100 段 Lean 代码及出处](Pilot100/README.md) · [合作者查重与认领](coverage/GUIDE.md) · [给 AI 的说明](AGENTS.md)
+
+研究目录包含 23,898 个不同的 ASC 编号。每个段落只登记一次，已建模段落可直接跳到代码。段落模型与在线演示分别维护，下面的两个网页入口继续使用原有演示规则。
+
+```sh
+python3 coverage/progress.py status 606-10-25-9
+python3 coverage/progress.py next 606-10-32 --limit 5
+```
+
 ## 入口一 · 检验一笔会计操作
 
 **如果收到 120 万预付款，能否在本期全部确认为收入？** 试着只改一句话，观察同一笔收款的结论如何改变。
@@ -75,7 +86,7 @@ node tests/parser.cjs --lean
 ```
 
 - `--build` 生成 `index.html` 和 `lab.html`。已有结果表与模型一致时可直接复用，缺失或模型发生变化时需要本机 Lean 重新计算。
-- `--check` 编译项目、证明和 `Cases/` 下的案例，含本地保存的案例。只在可信代码上运行。
+- `--check` 编译项目、证明和 `Cases/` 下的案例，含本地保存的案例，并检查段落清单和扩展模型。只在可信代码上运行。
 - 最后一条命令需 Node.js 18+。它检查 27 个输入、5 份固定案例、5 个独立文件和一条应失败的断言。
 - 可选的 `node tests/browser.cjs` 需要 Node 可加载 Playwright 和 Chromium，并另开终端启动 `python3 run.py --port 8796`。测试会重建预览图并保存一笔虚构案例。若端口不同，设置 `APP_URL` 为终端显示的地址，不带末尾斜杠。
 

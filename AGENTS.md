@@ -1,0 +1,16 @@
+# Lean GAAP 协作规则 / Instructions for coding agents
+
+Scope: repository-wide. Follow the contributor’s publication instructions and preserve unrelated work.
+
+## Before formalizing any ASC paragraph
+
+1. Start from current GitHub `main`. Refresh refs if available. In an old or dirty checkout compare with `origin/main` and keep local experiments separate. Do not reset the working tree. Without current remote access, disclose that your selection may be stale.
+2. Read [coverage/GUIDE.md](coverage/GUIDE.md). Run `python3 coverage/progress.py verify` and `python3 coverage/progress.py status 606-10-25-9` with the requested ID(s). For a new batch use `python3 coverage/progress.py next 606-10-32 --limit 5`. Check active GitHub pull requests and issues for overlapping claims.
+3. **done** → follow the Lean link and reuse or extend the existing definition, even for a different language or synonym. **claimed** → skip another contributor’s work. **todo** → eligible for a new model. Missing from inventory → verify the edition before expanding the inventory. Subclauses belong to the parent paragraph. A pending flag requires checking the applicable version.
+4. For parallel work, register the IDs via `claim` using a public GitHub login and share the reservation through GitHub before starting. A local reservation is invisible to others. Check again against main before submission. Do not publish, open issues, or push on another person's behalf without authorization.
+
+## When adding or changing a model
+
+- Keep the original 100 in `Pilot100/Rules.lean`. Put new paragraphs in `Formalization/Rules/Name.lean` following the guide. Use one canonical ASC marker, a public source locator, reporting scope and exclusions, one executable function and at least two distinct tests (positive and negative or boundary). Keep evidence, unknown inputs, and accounting judgments separate. Do not upload restricted text, raw private data, credentials or personal account usage.
+- Remove completed reservations from `coverage/claims.tsv` in the same change. Run `python3 coverage/progress.py build`, `python3 coverage/progress.py check` and `python3 coverage/test_progress.py`. Include the affected CSV and progress README. Do not edit generated statuses by hand. Use a trusted checkout when executing Lean or Python.
+- Keep publication of the executable demo separate unless requested. At handoff include the GitHub commit or PR, counts, tests and the limits of the model. A passing compilation does not validate accounting interpretation.

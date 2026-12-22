@@ -176,6 +176,7 @@ if __name__=='__main__':
         for f in sorted((ROOT/'Cases').rglob('*.lean')):
             if f.is_symlink():continue
             print(f.name,lean(str(f)))
+        subprocess.run([sys.executable, str(ROOT/'coverage/progress.py'), 'check'], cwd=ROOT, check=True)
         print('All project checks passed.')
     elif opt.build:build()
     else:serve(opt.port,opt.open,opt.lab)

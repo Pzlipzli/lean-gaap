@@ -58,10 +58,20 @@ def check_lean():
         if (ROOT / "lean-toolchain").is_file():
             shutil.copyfile(ROOT / "lean-toolchain", dest / "lean-toolchain")
         env = dict(os.environ, LEAN_PATH=tmp)
-        for stem in ["USGAAP", "Pilot100/Rules", "Pilot100/Examples"]:
+        extensions = sorted((ROOT / "Formalization/Rules").rglob("*.lean"))
+        modules = []
+        for path in extensions:
+            stem = path.relative_to(ROOT).with_suffix("").as_posix()
+            require(re.fullmatch(r"Formalization/Rules/[A-Z][A-Za-z0-9_]*", stem),
+                    "Use Formalization/Rules/Name.lean for each extension")
+            modules.append(stem)
+        stems = ["USGAAP", "Workbench", "Pilot100/Rules", "Pilot100/Examples",
+                 "Formalization/Adapters"] + modules
+        for stem in stems:
             file = stem + ".lean"
             content = (ROOT / file).read_text(encoding="utf-8")
             require(not re.search(r"\b(sorry|admit|axiom|unsafe)\b", content), file)
+            (dest / file).parent.mkdir(parents=True, exist_ok=True)
             (dest / file).write_text(content, encoding="utf-8")
             result = subprocess.run([LEAN, "-o", stem + ".olean", file],
                                     cwd=tmp, env=env, text=True,
@@ -71,6 +81,10 @@ def check_lean():
             print(f"PASS {file}", flush=True)
             if stem.endswith("Examples"):
                 print(result.stdout, end="")
+        if modules:
+            imports = "".join("import " + stem.replace("/", ".") + "\n" for stem in stems)
+            subprocess.run([LEAN, "-DwarningAsError=true", "--stdin"], input=imports,
+                           text=True, cwd=tmp, env=env, check=True)
 
 
 if __name__ == "__main__":

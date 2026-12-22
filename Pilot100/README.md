@@ -1,5 +1,7 @@
 # Lean GAAP · 100 段转写实验
 
+[查看全部段落的形式化进度](../coverage/README.md) · [查重与协作](../coverage/GUIDE.md)
+
 **100 个不同的 ASC 段落编号 · 100 个可执行函数 · 261 个逐段测试 · 6 个组合与衔接定理**
 
 从下方索引点击段落编号，直接查看对应的中文假设、Lean 定义与测试。点击最右侧的页码可核对来源。也可以先看 [四个组合场景](Examples.lean) 或 [全部规则](Rules.lean)。
@@ -27,7 +29,7 @@
 python3 Pilot100/check.py
 ```
 
-脚本核对编号和链接位置，在临时目录中编译根目录的 USGAAP、Rules 和 Examples，打印案例和定理依赖，结束后清理编译产物。若 lean 不在 PATH 中，可用环境变量 `LEAN` 指定可执行文件绝对路径。修改 [Examples.lean](Examples.lean) 中的 `#eval` 后重跑，就能观察输出。
+脚本核对编号和链接位置，在临时目录中编译 USGAAP、Workbench、段落模型、组合示例和兼容接口，打印案例和定理依赖，结束后清理编译产物。若 lean 不在 PATH 中，可用环境变量 `LEAN` 指定可执行文件绝对路径。修改 [Examples.lean](Examples.lean) 中的 `#eval` 后重跑，就能观察输出。
 
 ## 计数与适用范围
 

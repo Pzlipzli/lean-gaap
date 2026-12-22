@@ -8,3 +8,7 @@
 - 改动页面源文件后运行 `python3 run.py --build` 并一起提交重建的 `index.html`。运行 `python3 run.py --check` 与 `node tests/parser.cjs --lean`。请勿提交 `Cases/generated/` 或本机缓存。
 
 单条反馈会先作为待复核问题。编译成功只能验证模型内的结论。
+
+## 参与 Lean 形式化
+
+请先读[按段落查重和认领](coverage/GUIDE.md)及 [AGENTS.md](AGENTS.md)。先查最新 main 和未合并的认领，再按 ASC 编号选题。提交新模型时提供出处、适用期、适用范围、例外和可复现的正反例。局部模型也算已登记，扩展现有条款请直接改原模型。只修改段落模型时可独立运行 `python3 coverage/progress.py check` 验证。
