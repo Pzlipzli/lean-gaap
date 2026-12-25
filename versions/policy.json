@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "protocol": "versions/AI.md",
+  "history": "versions/ledger",
+  "termId": "[GS][0-9]{2,}",
+  "paragraphId": "[0-9]{3}-[0-9]{2,3}-S?[0-9]{2}-[0-9]+[A-Z]*",
+  "extension": "Formalization/Rules/([A-Z][A-Za-z0-9]*)\\.lean",
+  "namespace": "Formalization.",
+  "identifier": "[a-z][A-Za-z0-9]*",
+  "requiredHeaders": ["Source", "Scope", "Terms", "Mapping"],
+  "minExamples": 2,
+  "changeKinds": ["new", "amendment", "interpretation", "correction", "translation", "dependency", "review", "retirement"],
+  "reviewStates": ["unreviewed", "reviewed"],
+  "actors": ["ai", "human", "mixed"],
+  "commands": {
+    "lookup": "python3 versions/records.py show G023",
+    "impact": "python3 versions/records.py impact G023",
+    "draft": "python3 versions/records.py draft",
+    "record": "python3 versions/records.py record .build/revision.json",
+    "check": "python3 versions/records.py check --base origin/main",
+    "compile": "python3 coverage/progress.py check"
+  }
+}

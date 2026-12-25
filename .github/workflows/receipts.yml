@@ -1,0 +1,33 @@
+name: Validate revision receipts
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare history with the published base and replay the original snapshots
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            python3 versions/records.py check --origins
+          else
+            python3 versions/records.py check --base "$BASE_SHA" --origins
+          fi
+      - name: Check style, evidence and registry offline
+        run: |
+          python3 versions/test_records.py
+          python3 coverage/progress.py verify
+          python3 coverage/test_progress.py

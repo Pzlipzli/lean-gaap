@@ -208,6 +208,7 @@ def main():
             result = [r for r in subset if r['status'] == 'todo'][:args.limit]
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
+    subprocess.run([sys.executable, str(ROOT / 'versions/records.py'), 'check'], cwd=ROOT, check=True)
     if args.op != 'build':
         sync(rows)
     if args.op != 'verify':

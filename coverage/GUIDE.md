@@ -34,7 +34,7 @@ python3 coverage/progress.py verify
 
 ## 3. 转写并交付
 
-新文件使用 `Formalization/Rules/Name.lean`，文件名以大写英文字母开头，只用字母、数字或下划线。可导入 Std、USGAAP 或 Pilot100.Rules。每段用以下结构，替换所有占位符。适用期间、子项及例外写进 Scope。已有段落在原位置扩充，其他场景通过调用和定理复用。若改变首批样本的行数，同时更新 [Pilot100 索引](../Pilot100/README.md) 的代码锚点。
+新文件使用 `Formalization/Rules/Name.lean`，文件名以大写英文字母开头，使用 UpperCamelCase，只用字母和数字。可导入 Std、USGAAP 或 Pilot100.Rules。每段用以下结构，替换所有占位符。适用期间、子项及例外写进 Scope。已有段落在原位置扩充，其他场景通过调用和定理复用。若改变首批样本的行数，同时更新 [Pilot100 索引](../Pilot100/README.md) 的代码锚点。
 
 ```lean
 import Pilot100.Rules
@@ -43,7 +43,10 @@ namespace Formalization.Name
 -- ASC <段落编号> · <简短名称>
 -- Source: https://<公开来源及页码>
 -- Scope: <适用版本、事实前提、忽略的条件与判断边界>
-def <函数名> <形参> : <类型> := <可执行规则>
+-- Terms: <逗号分隔的术语 ID 或 none (原因)>
+-- Mapping: <条件与变量对应关系>
+def <函数名> <形参> : <类型> :=
+  <可执行规则>
 example : <函数名> <输入一> = <预期一> := by decide
 example : <函数名> <输入二> = <预期二> := by decide
 
@@ -51,6 +54,8 @@ end Formalization.Name
 ```
 
 定义、测试和标记均顶格书写。测试按一行一条写。不要在规则文件里给辅助函数增加段落计数。用其他模块保存组合试验。不要提交非公开准则全文、客户数据或本机数据库。
+
+按[AI 转写流程](../versions/AI.md)先核对[版本索引](../versions/INDEX.md)，修改后在 build 之前完成 draft 和 record。参考[可编译样本](../versions/examples/ContractLiability.lean)。核对每个受影响的依赖，提交新增凭证和更新的索引。
 
 用仓库指定的 Lean 4.19.0 编译。仅在可信代码上运行。
 
@@ -60,7 +65,7 @@ python3 coverage/progress.py check
 python3 coverage/test_progress.py
 ```
 
-build 根据 Lean 源码与认领记录重算状态，检查编号、测试、来源格式并编译后生成清单。check 复核清单和编译。verify 只检查登记完整性和生成文件，适合没有 Lean 的环境。查重按规范段落号进行，同一段的不同语言、不同子项不另计。语义相似但编号不同的规则仍需人工判断。验证通过后提交模型、来源、测试及变化的清单。合入前重新对照最新 main 并重跑检查。
+build 根据 Lean 源码与认领记录重算状态，检查编号、测试、来源格式并编译后生成清单。check 复核清单和编译。verify 检查登记完整性、转写格式、版本凭证和生成文件，适合没有 Lean 的环境。查重按规范段落号进行，同一段的不同语言、不同子项不另计。语义相似但编号不同的规则仍需人工判断。验证通过后提交模型、来源、测试及变化的清单。合入前重新对照最新 main 并重跑检查。
 
 <a id="snapshot"></a>
 ## 4. 快照与范围

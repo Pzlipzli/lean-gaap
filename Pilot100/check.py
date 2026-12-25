@@ -42,9 +42,10 @@ def check_index():
         link = f"[{asc}](Rules.lean#L{first+1}-L{first+len(part)-1})"
         entries = [line for line in readme.splitlines() if link in line]
         require(len(entries) == 1 and f"`{name}`" in entries[0] and
-                "#page=" in entries[0] and "https://" in entries[0],
+                f"| {len(cases)} |" in entries[0] and "#page=" in entries[0] and "https://" in entries[0],
                 f"Broken index entry for {asc}")
-    require(tests == 261 and readme.count("](Rules.lean#L") == 100, "Count mismatch")
+    require(tests >= 261 and f"{tests} 个逐段测试" in readme
+            and readme.count("](Rules.lean#L") == 100, "Count mismatch")
     print(f"{len(ids)} ASC IDs / {len(names)} definitions / {tests} examples", flush=True)
 
 
@@ -66,7 +67,7 @@ def check_lean():
                     "Use Formalization/Rules/Name.lean for each extension")
             modules.append(stem)
         stems = ["USGAAP", "Workbench", "Pilot100/Rules", "Pilot100/Examples",
-                 "Formalization/Adapters"] + modules
+                 "Formalization/Adapters", "versions/examples/ContractLiability"] + modules
         for stem in stems:
             file = stem + ".lean"
             content = (ROOT / file).read_text(encoding="utf-8")

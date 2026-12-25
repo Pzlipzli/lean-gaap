@@ -1,0 +1,2374 @@
+{
+  "actor": "unknown",
+  "committedAt": "2026-12-22T21:37:54+08:00",
+  "entries": {
+    "340-40-25-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-1",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-1 · 取得成本资本化\n-- 拆自 R07。已判定的增量取得成本预计可收回时，满足简化选择前的资本化条件。\ndef costAsset (incremental recoverable : Bool) : Bool :=\n  incremental && recoverable\nexample : costAsset true true = true := by decide\nexample : costAsset false true = false := by decide\nexample : costAsset true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "costAsset",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.150",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+        },
+        "title": "取得成本资本化"
+      }
+    },
+    "340-40-25-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-2",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-2 · 增量取得成本\n-- 拆自 R07。取得合同而发生且若未取得就不会发生，才属于增量。\ndef incrementalCost (toObtain withoutWin : Bool) : Bool :=\n  toObtain && !withoutWin\nexample : incrementalCost true false = true := by decide\nexample : incrementalCost true true = false := by decide\nexample : incrementalCost false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "incrementalCost",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.150",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+        },
+        "title": "增量取得成本"
+      }
+    },
+    "340-40-25-3": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-3",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-3 · 取得合同与否均发生的成本\n-- 无论是否取得都发生，且未明确约定无论成败都可向客户收取，触发当期费用化。例外不自动资本化。\ndef unavoidableExpense (withoutWin chargeRegardless : Bool) : Bool :=\n  withoutWin && !chargeRegardless\nexample : unavoidableExpense true false = true := by decide\nexample : unavoidableExpense true true = false := by decide\nexample : unavoidableExpense false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "unavoidableExpense",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.150",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+        },
+        "title": "取得合同与否均发生的成本"
+      }
+    },
+    "340-40-25-4": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-4",
+      "previous": null,
+      "requires": {
+        "R08": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-4 · 取得成本的一年简化\n-- 沿用 R08。原可确认资产且已选择简化，按原摊销期的正整月计。零月退回核实。\ndef expenseElection (eligible elected : Bool) (months : Nat) : Option Bool :=\n  if months = 0 then none else some (eligible && USGAAP.expenseNow elected months)\nexample : expenseElection true true 12 = some true := by decide\nexample : expenseElection true true 13 = some false := by decide\nexample : expenseElection true false 12 = some false := by decide\nexample : expenseElection true true 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R08"
+        ],
+        "name": "expenseElection",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.150",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+        },
+        "title": "取得成本的一年简化"
+      }
+    },
+    "340-40-25-5": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-5",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-5 · 履约成本资本化门槛\n-- 限不归其他专题且无强制费用化的项目。直接相关、形成或增强未来履约资源、预计可收回三者都要满足。\ndef fulfillGate (direct futureResource recoverable : Bool) : Bool :=\n  direct && futureResource && recoverable\nexample : fulfillGate true true true = true := by decide\nexample : fulfillGate true false true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "fulfillGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.151",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=151"
+        },
+        "title": "履约成本资本化门槛"
+      }
+    },
+    "340-40-25-6": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-6",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-6 · 其他专题优先\n-- 履约成本已归属于存货或其他专门规定时，转交相应专题。\ndef routeElsewhere (fulfillment inventory otherGuidance : Bool) : Bool :=\n  fulfillment && (inventory || otherGuidance)\nexample : routeElsewhere true true false = true := by decide\nexample : routeElsewhere true false false = false := by decide\nexample : routeElsewhere true false true = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "routeElsewhere",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.151",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=151"
+        },
+        "title": "其他专题优先"
+      }
+    },
+    "340-40-25-7": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-7",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-7 · 直接相关成本类型\n-- 限可识别合同。直接人工、材料、直接相关分摊、约定可收取或仅因签约发生任一项命中，仍需检查资本化条件。\ndef directCost (labor material allocation chargeable onlyBecause : Bool) : Bool :=\n  labor || material || allocation || chargeable || onlyBecause\nexample : directCost false false true false false = true := by decide\nexample : directCost false false false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "directCost",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.151",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=151"
+        },
+        "title": "直接相关成本类型"
+      }
+    },
+    "340-40-25-8": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-8",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-8 · 应立即费用化的履约成本\n-- 未明定可收取的管理费、未计入定价的浪费、过去履约成本或无法区分过去与未来的成本。\ndef fulfillExpense (admin chargeable unpricedWaste past unclear : Bool) : Bool :=\n  (admin && !chargeable) || unpricedWaste || past || unclear\nexample : fulfillExpense true false false false false = true := by decide\nexample : fulfillExpense true true false false false = false := by decide\nexample : fulfillExpense false false false false true = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "fulfillExpense",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.151",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=151"
+        },
+        "title": "应立即费用化的履约成本"
+      }
+    },
+    "340-40-35-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-1",
+      "previous": null,
+      "requires": {
+        "R09": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-1 · 合同成本摊销\n-- 沿用 R09。单一均匀转移服务且估计不变。返回累计摊销额的分子、分母，期满封顶，零期限退出。\ndef linearCost (cost months elapsed : Nat) : Option (Int × Nat) :=\n  if months = 0 then none else some (USGAAP.amortNum cost months elapsed, months)\nexample : linearCost 120 12 3 = some (360, 12) := by decide\nexample : linearCost 120 12 15 = some (1440, 12) := by decide\nexample : linearCost 120 0 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R09"
+        ],
+        "name": "linearCost",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.152",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152"
+        },
+        "title": "合同成本摊销"
+      }
+    },
+    "340-40-35-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-2",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-2 · 摊销估计变更\n-- 预计转移时间重大变化时，若未更新摊销或未按估计变更处理则标记。\ndef amortizationGap (timingShift updated estimateTreatment : Bool) : Bool :=\n  timingShift && (!updated || !estimateTreatment)\nexample : amortizationGap true true false = true := by decide\nexample : amortizationGap true true true = false := by decide\nexample : amortizationGap false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "amortizationGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.152",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152"
+        },
+        "title": "摊销估计变更"
+      }
+    },
+    "340-40-35-3": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-3",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-3 · 合同成本减值\n-- 剩余对价包括预计将收与已收未确认部分，均按 35-4 预处理。扣除未费用化相关直接成本，净额为负时退出，其他情况确认账面超额。\ndef contractLoss (book future unearned directCosts : Nat) : Option Nat :=\n  if future + unearned < directCosts then none else some (book - (future + unearned - directCosts))\nexample : contractLoss 70 90 20 50 = some 10 := by decide\nexample : contractLoss 60 90 20 50 = some 0 := by decide\nexample : contractLoss 60 10 0 50 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "contractLoss",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-20 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-20.pdf#page=17"
+        },
+        "title": "合同成本减值"
+      }
+    },
+    "340-40-35-5": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-5",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-5 · 减值测试顺序\n-- 三层均适用时，先测其他相关资产，再测合同成本，最后将调整后的账面额纳入资产组或报告单位。参数是步骤序号。\ndef testingOrder (otherStep contractStep groupStep : Nat) (updatedIncluded : Bool) : Bool :=\n  decide (otherStep < contractStep ∧ contractStep < groupStep) && updatedIncluded\nexample : testingOrder 1 2 3 true = true := by decide\nexample : testingOrder 2 1 3 true = false := by decide\nexample : testingOrder 1 2 3 false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "testingOrder",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-20 p.18",
+          "url": "https://storage.fasb.org/ASU%202016-20.pdf#page=18"
+        },
+        "title": "减值测试顺序"
+      }
+    },
+    "340-40-35-6": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-6",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-6 · 已确认减值不得转回\n-- 已确认的合同成本减值存在时，拟转回正金额触发违规标记。\ndef reversalViolation (priorLoss proposed : Nat) : Bool :=\n  decide (0 < priorLoss ∧ 0 < proposed)\nexample : reversalViolation 5 1 = true := by decide\nexample : reversalViolation 5 0 = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "reversalViolation",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.153",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=153"
+        },
+        "title": "已确认减值不得转回"
+      }
+    },
+    "360-10-35-17": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "360-10-35-17",
+      "previous": null,
+      "requires": {
+        "R10": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 360-10-35-17 · 长期资产可收回性\n-- 沿用 R10。持有使用且已触发测试的资产组。账面额同时超过未折现使用及处置净现金流和公允价值时，损失为账面额减公允价值。\ndef longLivedLoss (book flows fair : Int) : Int :=\n  USGAAP.loss book flows fair\nexample : longLivedLoss 1000 999 700 = 300 := by decide\nexample : longLivedLoss 1000 1000 700 = 0 := by decide\nexample : longLivedLoss 1000 999 1001 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R10"
+        ],
+        "name": "longLivedLoss",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "Grant Thornton p.12",
+          "url": "https://www.grantthornton.com/content/dam/grantthornton/website/assets/content-page-files/audit/pdfs/viewpoint-2020/applying-ASC-360-right-use-assets/applying-asc-360-right-use-assets.pdf#page=12"
+        },
+        "title": "长期资产可收回性"
+      }
+    },
+    "606-10-25-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-1",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-1 · 合同成立的五项条件\n-- 范围内的客户合同须经批准且承诺履行，权利和付款条件可识别，有商业实质，且很可能收回几乎全部应得对价。收款判断由外部给出。\ndef contractGate (approved committed rights terms substance probable : Bool) : Bool :=\n  approved && committed && rights && terms && substance && probable\nexample : contractGate true true true true true true = true := by decide\nexample : contractGate true true true true true false = false := by decide\nexample : contractGate true false true true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "contractGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.15",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=15"
+        },
+        "title": "合同成立的五项条件"
+      }
+    },
+    "606-10-25-10": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-10",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-10 · 合同变更成立\n-- 经批准并改变可执行权利义务的范围或价格变动才作为变更。\ndef modification (approved changesRights scope price : Bool) : Bool :=\n  approved && changesRights && (scope || price)\nexample : modification true true true false = true := by decide\nexample : modification false true true false = false := by decide\nexample : modification true true false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "modification",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.29",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29"
+        },
+        "title": "合同变更成立"
+      }
+    },
+    "606-10-25-11": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-11",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-11 · 变更价格待定\n-- 范围变更已获批准但对应价格未定，触发受可变对价约束的估计程序。\ndef estimateChange (scopeApproved priceAgreed : Bool) : Bool :=\n  scopeApproved && !priceAgreed\nexample : estimateChange true false = true := by decide\nexample : estimateChange true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "estimateChange",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.29",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29"
+        },
+        "title": "变更价格待定"
+      }
+    },
+    "606-10-25-12": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-12",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-12 · 变更单独成约\n-- 新增可区分标的且价格增幅反映适当调整后的单独售价。限已批准变更。\ndef separateChange (added distinctGoods priceReflectsSSP : Bool) : Bool :=\n  added && distinctGoods && priceReflectsSSP\nexample : separateChange true true true = true := by decide\nexample : separateChange true true false = false := by decide\nexample : separateChange true false true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "separateChange",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.29",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29"
+        },
+        "title": "变更单独成约"
+      }
+    },
+    "606-10-25-13": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-13",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-13 · 变更后剩余对价\n-- 仅处理非单独成约且剩余标的可区分的 a 项。尚未确认的原估计加变更对价，其他路径返回 none。\ndef prospectivePool (separate remainingDistinct : Bool) (unrecognized change : Int) : Option Int :=\n  if !separate && remainingDistinct then some (unrecognized + change) else none\nexample : prospectivePool false true 90 (-10) = some 80 := by decide\nexample : prospectivePool false false 90 10 = none := by decide\nexample : prospectivePool true true 90 10 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "prospectivePool",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.30",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=30"
+        },
+        "title": "变更后剩余对价"
+      }
+    },
+    "606-10-25-14": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-14",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-14 · 识别履约义务\n-- 在单项或组合以及系列两类候选层级判定。系列内各项须可区分、实质相同且转移模式相同。\ndef obligationUnit (distinctUnit seriesDistinct similar samePattern : Bool) : Bool :=\n  distinctUnit || (seriesDistinct && similar && samePattern)\nexample : obligationUnit true false false false = true := by decide\nexample : obligationUnit false true true true = true := by decide\nexample : obligationUnit false true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "obligationUnit",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.13",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=13"
+        },
+        "title": "识别履约义务"
+      }
+    },
+    "606-10-25-15": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-15",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-15 · 系列转移模式\n-- 系列内每项都符合时段法且采用相同的进度衡量方法。\ndef seriesPattern (eachOverTime sameMethod : Bool) : Bool :=\n  eachOverTime && sameMethod\nexample : seriesPattern true true = true := by decide\nexample : seriesPattern true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "seriesPattern",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.13",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=13"
+        },
+        "title": "系列转移模式"
+      }
+    },
+    "606-10-25-16": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-16",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-16 · 明示和默示承诺\n-- 明示承诺或惯例、政策、声明在订约时形成合理预期。只识别承诺，尚未划分履约义务。\ndef promised (express practice policy statement expectation : Bool) : Bool :=\n  express || ((practice || policy || statement) && expectation)\nexample : promised false true false false true = true := by decide\nexample : promised false true false false false = false := by decide\nexample : promised true false false false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "promised",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.14",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=14"
+        },
+        "title": "明示和默示承诺"
+      }
+    },
+    "606-10-25-16A": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-16A",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-16A · 不重大项目的成本\n-- 以合同为尺度，相关履约义务收入先于不重大项目转移确认时预提其成本。限可适用本项的情形。\ndef minorAccrual (immaterial revenueFirst : Bool) (cost : Nat) : Nat :=\n  if immaterial && revenueFirst then cost else 0\nexample : minorAccrual true true 30 = 30 := by decide\nexample : minorAccrual true false 30 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "minorAccrual",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.14",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=14"
+        },
+        "title": "不重大项目的成本"
+      }
+    },
+    "606-10-25-16B": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-16B",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-16B · 重大权利例外\n-- 有重大权利的客户购买选择权排除在不重大项目的简化评估之外。\ndef blockedRelief (purchaseOption materialRight : Bool) : Bool :=\n  purchaseOption && materialRight\nexample : blockedRelief true true = true := by decide\nexample : blockedRelief true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "blockedRelief",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.14",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=14"
+        },
+        "title": "重大权利例外"
+      }
+    },
+    "606-10-25-17": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-17",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-17 · 履约准备活动\n-- 必须执行的活动若没有向客户转移商品或服务，则从承诺项目中排除。\ndef excludeSetup (required transfers : Bool) : Bool :=\n  required && !transfers\nexample : excludeSetup true false = true := by decide\nexample : excludeSetup true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "excludeSetup",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.14",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=14"
+        },
+        "title": "履约准备活动"
+      }
+    },
+    "606-10-25-18": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-18",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-18 · 承诺类型举例\n-- 只识别 e、f、j 项例示的待命服务、安排他人转让服务和附重大权利的购买选择权。未命中仍可能有其他承诺。\ndef listedPromise (standby arranging optionOffered materialRight : Bool) : Bool :=\n  standby || arranging || (optionOffered && materialRight)\nexample : listedPromise false false true true = true := by decide\nexample : listedPromise false false true false = false := by decide\nexample : listedPromise true false false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "listedPromise",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.14",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=14"
+        },
+        "title": "承诺类型举例"
+      }
+    },
+    "606-10-25-18A": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-18A",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-18A · 控制转移前运输\n-- 与承诺商品相关的运输装卸若在控制转移前完成，按履约活动处理。\ndef preControlFulfillment (shipping beforeControl : Bool) : Bool :=\n  shipping && beforeControl\nexample : preControlFulfillment true true = true := by decide\nexample : preControlFulfillment true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "preControlFulfillment",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.15",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15"
+        },
+        "title": "控制转移前运输"
+      }
+    },
+    "606-10-25-18B": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-18B",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-18B · 控制转移后运输\n-- 已一致选择履约活动政策时，商品收入先于后续运输确认则计提运费。未核查政策披露。\ndef shippingAccrual (afterControl elected revenueFirst : Bool) (cost : Nat) : Nat :=\n  if afterControl && elected && revenueFirst then cost else 0\nexample : shippingAccrual true true true 8 = 8 := by decide\nexample : shippingAccrual true false true 8 = 0 := by decide\nexample : shippingAccrual true true false 8 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "shippingAccrual",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.15",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15"
+        },
+        "title": "控制转移后运输"
+      }
+    },
+    "606-10-25-19": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-19",
+      "previous": null,
+      "requires": {
+        "R02": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-19 · 可区分的商品或服务\n-- 沿用 R02。可独自获益或与可用资源共同获益，且合同中的承诺可单独识别。\ndef distinctItem (alone withResources separate : Bool) : Bool :=\n  USGAAP.distinct alone withResources separate\nexample : distinctItem false true true = true := by decide\nexample : distinctItem true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R02"
+        ],
+        "name": "distinctItem",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.15",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15"
+        },
+        "title": "可区分的商品或服务"
+      }
+    },
+    "606-10-25-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-2",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-2 · 协议的可执行性\n-- 给定协议及已核实的法律结论，至少两方并产生可执行权利和义务。书面形式并非必要条件。\ndef enforceableAgreement (parties : Nat) (rights obligations : Bool) : Bool :=\n  decide (parties ≥ 2) && rights && obligations\nexample : enforceableAgreement 2 true true = true := by decide\nexample : enforceableAgreement 1 true true = false := by decide\nexample : enforceableAgreement 2 false true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "enforceableAgreement",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.16",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=16"
+        },
+        "title": "协议的可执行性"
+      }
+    },
+    "606-10-25-20": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-20",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-20 · 可随时取得的资源\n-- 只判断配套资源是否符合列举情形。可从本企业或其他企业单独购买，或客户已经取得。\ndef availableResource (soldHere soldElsewhere alreadyHeld : Bool) : Bool :=\n  soldHere || soldElsewhere || alreadyHeld\nexample : availableResource false true false = true := by decide\nexample : availableResource false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "availableResource",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.16",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=16"
+        },
+        "title": "可随时取得的资源"
+      }
+    },
+    "606-10-25-21": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-21",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-21 · 不可单独识别的迹象\n-- 重大整合、重大定制或高度相互依赖中任一项均提示进一步判断。只标记迹象。\ndef integrationSignal (integrated customized interdependent : Bool) : Bool :=\n  integrated || customized || interdependent\nexample : integrationSignal false true false = true := by decide\nexample : integrationSignal false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "integrationSignal",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.16",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=16"
+        },
+        "title": "不可单独识别的迹象"
+      }
+    },
+    "606-10-25-22": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-22",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-22 · 组合至可区分\n-- 按预先给定的逐步组合顺序，返回首个可区分层级的下标，从零开始。没有可区分组合时返回 none。\ndef firstDistinctBundle (layers : List Bool) : Option Nat :=\n  layers.findIdx? (fun x => x)\nexample : firstDistinctBundle [false, false, true, true] = some 2 := by decide\nexample : firstDistinctBundle [false, false] = none := by decide\nexample : firstDistinctBundle [true] = some 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "firstDistinctBundle",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=17"
+        },
+        "title": "组合至可区分"
+      }
+    },
+    "606-10-25-23": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-23",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-23 · 控制权转移与确认\n-- 拆自 R04。限单项一次交付且金额已分配的情形，控制权转移后确认对应收入。\ndef transferredRevenue (controlPassed : Bool) (allocated : Nat) : Nat :=\n  if controlPassed then allocated else 0\nexample : transferredRevenue true 120 = 120 := by decide\nexample : transferredRevenue false 120 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "transferredRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.33",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33"
+        },
+        "title": "控制权转移与确认"
+      }
+    },
+    "606-10-25-24": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-24",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-24 · 履约时间分类\n-- 拆自 R04。在合同开始时判定，时段法不成立则适用时点法，未知则保留未知。some true 表示时点法。\ndef pointBasis (overTimeResult : Option Bool) : Option Bool :=\n  overTimeResult.map Bool.not\nexample : pointBasis (some true) = some false := by decide\nexample : pointBasis (some false) = some true := by decide\nexample : pointBasis none = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "pointBasis",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.33",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33"
+        },
+        "title": "履约时间分类"
+      }
+    },
+    "606-10-25-25": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-25",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-25 · 控制的两项能力\n-- 客户能主导使用且能获得几乎所有剩余利益。阻止他人使用等相关证据纳入这两个外部判断。\ndef controlAbilities (directUse getBenefits : Bool) : Bool :=\n  directUse && getBenefits\nexample : controlAbilities true true = true := by decide\nexample : controlAbilities true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "controlAbilities",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.34",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34"
+        },
+        "title": "控制的两项能力"
+      }
+    },
+    "606-10-25-26": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-26",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-26 · 回购安排复核\n-- 存在回购安排却未在控制权分析中考虑时标记遗漏。结果不决定资产是否转移。\ndef missingBuybackReview (agreement reviewed : Bool) : Bool :=\n  agreement && !reviewed\nexample : missingBuybackReview true false = true := by decide\nexample : missingBuybackReview true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "missingBuybackReview",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.34",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34"
+        },
+        "title": "回购安排复核"
+      }
+    },
+    "606-10-25-27": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-27",
+      "previous": null,
+      "requires": {
+        "R03": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-27 · 时段法三条路径\n-- 沿用 R03。同步取得并消耗利益、客户控制在建资产，或无替代用途且有迄今履约收款权。\ndef overTimeGate (consumes controlsWIP noAlternative rightToDate : Bool) : Bool :=\n  USGAAP.overTime consumes controlsWIP noAlternative rightToDate\nexample : overTimeGate false false true true = true := by decide\nexample : overTimeGate false false true false = false := by decide\nexample : overTimeGate true false false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R03"
+        ],
+        "name": "overTimeGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.34",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34"
+        },
+        "title": "时段法三条路径"
+      }
+    },
+    "606-10-25-28": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-28",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-28 · 无替代用途\n-- 初始判断，或经批准且实质改变履约义务后的重新判断。给定实质性合同限制或实际限制。\ndef noAlternativeUse (contractRestriction practicalLimit : Bool) : Bool :=\n  contractRestriction || practicalLimit\nexample : noAlternativeUse true false = true := by decide\nexample : noAlternativeUse false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "noAlternativeUse",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.34",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34"
+        },
+        "title": "无替代用途"
+      }
+    },
+    "606-10-25-29": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-29",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-29 · 迄今履约收款权\n-- 限非企业违约导致的终止。须有可执行权利，且整个期间都至少补偿已完成的履约。\ndef paymentRight (enforceable adequateThroughout : Bool) : Bool :=\n  enforceable && adequateThroughout\nexample : paymentRight true true = true := by decide\nexample : paymentRight true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "paymentRight",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.35",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35"
+        },
+        "title": "迄今履约收款权"
+      }
+    },
+    "606-10-25-3": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-3",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-3 · 合同期间\n-- 把已查明的现时可执行期间表示为连续的首末期间，判断报告期是否落在其中。未模拟可收回性子句。\ndef inContractPeriod (first last current : Nat) : Bool :=\n  decide (first ≤ current ∧ current ≤ last)\nexample : inContractPeriod 1 12 12 = true := by decide\nexample : inContractPeriod 1 12 13 = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "inContractPeriod",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.16",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=16"
+        },
+        "title": "合同期间"
+      }
+    },
+    "606-10-25-30": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-30",
+      "previous": null,
+      "requires": {
+        "R04": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-30 · 时点确认门槛\n-- 沿用 R04。排除时段法后，要求客户取得控制。控制为综合证据的结论，不能仅凭开票推断。\ndef pointTransfer (overTime controlPassed : Bool) : Bool :=\n  USGAAP.pointOK overTime controlPassed\nexample : pointTransfer false true = true := by decide\nexample : pointTransfer true true = false := by decide\nexample : pointTransfer false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R04"
+        ],
+        "name": "pointTransfer",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.35",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35"
+        },
+        "title": "时点确认门槛"
+      }
+    },
+    "606-10-25-31": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-31",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-31 · 时段法累计收入\n-- 进度可靠且能反映履约，金额固定。返回分子和正分母，非法进度返回 none。\ndef progressRevenue (amount done total : Nat) : Option (Nat × Nat) :=\n  if total = 0 ∨ done > total then none else some (amount * done, total)\nexample : progressRevenue 100 1 3 = some (100, 3) := by decide\nexample : progressRevenue 100 0 0 = none := by decide\nexample : progressRevenue 100 4 3 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "progressRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.36",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=36"
+        },
+        "title": "时段法累计收入"
+      }
+    },
+    "606-10-25-32": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-32",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-32 · 进度方法的一致性\n-- 时段法期末检查，一项义务只用一种方法，类似义务和环境保持一致，且期末重新计量。\ndef progressPolicy (methods : Nat) (consistent remeasured : Bool) : Bool :=\n  decide (methods = 1) && consistent && remeasured\nexample : progressPolicy 1 true true = true := by decide\nexample : progressPolicy 2 true true = false := by decide\nexample : progressPolicy 1 true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "progressPolicy",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.36",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=36"
+        },
+        "title": "进度方法的一致性"
+      }
+    },
+    "606-10-25-33": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-33",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-33 · 进度方法评估\n-- 选择投入法或产出法时，未考虑所承诺商品或服务的性质即标记复核。\ndef methodReviewGap (inputOrOutput natureConsidered : Bool) : Bool :=\n  inputOrOutput && !natureConsidered\nexample : methodReviewGap true false = true := by decide\nexample : methodReviewGap true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "methodReviewGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.36",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=36"
+        },
+        "title": "进度方法评估"
+      }
+    },
+    "606-10-25-34": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-34",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-34 · 排除未转移项目\n-- 限进度可按单位相加的情形，只累计控制已转移的工作量。每项为控制状态与单位数。\ndef controlledUnits (items : List (Bool × Nat)) : Nat :=\n  items.foldl (fun n it => if it.1 then n + it.2 else n) 0\nexample : controlledUnits [(true, 2), (false, 5)] = 2 := by decide\nexample : controlledUnits [(false, 2)] = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "controlledUnits",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.37",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=37"
+        },
+        "title": "排除未转移项目"
+      }
+    },
+    "606-10-25-35": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-35",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-35 · 履约进度估计变更\n-- 情形导致履约结果变化时，检查是否更新计量并按估计变更处理。true 表示有遗漏。\ndef estimateGap (outcomeChanged updated asEstimate : Bool) : Bool :=\n  outcomeChanged && !(updated && asEstimate)\nexample : estimateGap true true false = true := by decide\nexample : estimateGap true true true = false := by decide\nexample : estimateGap false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "estimateGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.37",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=37"
+        },
+        "title": "履约进度估计变更"
+      }
+    },
+    "606-10-25-36": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-36",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-36 · 进度信息可靠性\n-- 缺少必要可靠信息或无法合理计量时，停止按通常进度确认并检查下一段的成本路径。\ndef blockProgressMethod (reliable reasonable : Bool) : Bool :=\n  !reliable || !reasonable\nexample : blockProgressMethod false false = true := by decide\nexample : blockProgressMethod true true = false := by decide\nexample : blockProgressMethod true false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "blockProgressMethod",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.37",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=37"
+        },
+        "title": "进度信息可靠性"
+      }
+    },
+    "606-10-25-37": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-37",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-37 · 按可收回成本确认\n-- 时段义务的结果暂不能合理计量但预计能收回已发生成本时，以累计成本为收入。其他情形转交判断。\ndef costBasisRevenue (measurable recoverable : Bool) (incurred : Nat) : Option Nat :=\n  if !measurable && recoverable then some incurred else none\nexample : costBasisRevenue false true 70 = some 70 := by decide\nexample : costBasisRevenue true true 70 = none := by decide\nexample : costBasisRevenue false false 70 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "costBasisRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.37",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=37"
+        },
+        "title": "按可收回成本确认"
+      }
+    },
+    "606-10-25-4": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-4",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-4 · 双方可无偿终止\n-- 各方均有可执行的单方无偿终止权，尚无转移、收款或收款权时，触发无合同排除条款。\ndef excludedUnperformed (allMayExit transferred received entitled : Bool) : Bool :=\n  allMayExit && !transferred && !received && !entitled\nexample : excludedUnperformed true false false false = true := by decide\nexample : excludedUnperformed true false false true = false := by decide\nexample : excludedUnperformed false false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "excludedUnperformed",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.16",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=16"
+        },
+        "title": "双方可无偿终止"
+      }
+    },
+    "606-10-25-5": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-5",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-5 · 已合格合同的重评限制\n-- 初始满足条件且没有重大变化迹象时，禁止重新评估成立条件。结果只表示禁止是否生效。\ndef noReassessment (passedInitially significantSignal : Bool) : Bool :=\n  passedInitially && !significantSignal\nexample : noReassessment true false = true := by decide\nexample : noReassessment true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "noReassessment",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=17"
+        },
+        "title": "已合格合同的重评限制"
+      }
+    },
+    "606-10-25-6": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-6",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-6 · 未合格合同的持续评估\n-- 合同仍在评估范围内且原先未通过时，只要尚未满足条件就继续评估。\ndef keepAssessing (failedPreviously qualifiesNow : Bool) : Bool :=\n  failedPreviously && !qualifiesNow\nexample : keepAssessing true false = true := by decide\nexample : keepAssessing true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "keepAssessing",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=17"
+        },
+        "title": "未合格合同的持续评估"
+      }
+    },
+    "606-10-25-7": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-7",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-7 · 未合格合同的收款转收入\n-- 仅限未通过成立条件且已经收款。不可退还，另须满足无剩余转移义务且已收几乎全部款项、合同终止、或对应标的已转移控制且已停止转移并无进一步转移义务之一。\ndef failedContractRevenue (nonrefundable noMore nearlyAll terminated control stopped : Bool) : Bool :=\n  nonrefundable && ((noMore && nearlyAll) || terminated || (control && stopped && noMore))\nexample : failedContractRevenue true true true false false false = true := by decide\nexample : failedContractRevenue true false false true false false = true := by decide\nexample : failedContractRevenue true true false false true true = true := by decide\nexample : failedContractRevenue false true true true true true = false := by decide\nexample : failedContractRevenue true false false false true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "failedContractRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=17"
+        },
+        "title": "未合格合同的收款转收入"
+      }
+    },
+    "606-10-25-8": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-8",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-8 · 未合格时收到的对价\n-- 未触发上一段且仍不合格时以收款额列负债。none 表示转交其他规则，不能直接推断已赚取收入。\ndef pendingLiability (received : Nat) (qualified exceptionMet : Bool) : Option Nat :=\n  if qualified || exceptionMet then none else some received\nexample : pendingLiability 120 false false = some 120 := by decide\nexample : pendingLiability 120 false true = none := by decide\nexample : pendingLiability 120 true false = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "pendingLiability",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.17",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=17"
+        },
+        "title": "未合格时收到的对价"
+      }
+    },
+    "606-10-25-9": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-9",
+      "previous": null,
+      "requires": {
+        "R01": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-9 · 合同合并\n-- 沿用 R01。相近时间、同一或关联客户，加上共同商业目标、价格联动或单一履约义务之一。\ndef combineContracts (near related package linked single : Bool) : Bool :=\n  USGAAP.combine near related package linked single\nexample : combineContracts true true false true false = true := by decide\nexample : combineContracts false true false true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R01"
+        ],
+        "name": "combineContracts",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.29",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29"
+        },
+        "title": "合同合并"
+      }
+    },
+    "606-10-32-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-1",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-1 · 履约时确认的金额\n-- 限单一已分配部分且一次履行。固定额加候选可变额，扣除其中受限制部分。受限额超出候选额时拒绝输入。\ndef allocatedRevenue (satisfied : Bool) (fixed variablePart constrained : Nat) : Option Nat :=\n  if constrained > variablePart then none else some (if satisfied then fixed + variablePart - constrained else 0)\nexample : allocatedRevenue true 100 20 8 = some 112 := by decide\nexample : allocatedRevenue false 100 20 8 = some 0 := by decide\nexample : allocatedRevenue true 100 20 21 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "allocatedRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.37",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=37"
+        },
+        "title": "履约时确认的金额"
+      }
+    },
+    "606-10-32-10": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-10",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-10 · 退款负债\n-- 已收全款，按当期预计无权收取部分计量。未涉及退货资产。\ndef refundDue (received entitled : Nat) : Option Nat :=\n  if entitled ≤ received then some (received - entitled) else none\nexample : refundDue 100 90 = some 10 := by decide\nexample : refundDue 100 100 = some 0 := by decide\nexample : refundDue 100 101 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "refundDue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.39",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=39"
+        },
+        "title": "退款负债"
+      }
+    },
+    "606-10-32-11": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-11",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-11 · 限制可变对价\n-- 对非负估计，外部确定很可能不会出现重大累计收入转回的最高可纳入金额。仅执行金额上限。\ndef constrainedAmount (estimate supportedCap : Nat) : Nat :=\n  min estimate supportedCap\nexample : constrainedAmount 80 50 = 50 := by decide\nexample : constrainedAmount 40 50 = 40 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "constrainedAmount",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.40",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=40"
+        },
+        "title": "限制可变对价"
+      }
+    },
+    "606-10-32-14": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-14",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-14 · 期末交易价格重估\n-- 涉及受限评估的合同，检查期末是否同时更新交易价格估计和可变对价的约束判断。true 表示遗漏。\ndef priceUpdateGap (periodEnd priceUpdated constraintUpdated : Bool) : Bool :=\n  periodEnd && !(priceUpdated && constraintUpdated)\nexample : priceUpdateGap true true false = true := by decide\nexample : priceUpdateGap true true true = false := by decide\nexample : priceUpdateGap false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "priceUpdateGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.40",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=40"
+        },
+        "title": "期末交易价格重估"
+      }
+    },
+    "606-10-32-17": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-17",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-17 · 重大融资成分排除\n-- 预付且客户决定时点，或重大变动取决于双方均不能实质控制的事件，或差价源自非融资且相称。\ndef financingExcluded (prepaid buyerTiming majorVariable outsideControl nonfinance proportionate : Bool) : Bool :=\n  (prepaid && buyerTiming) || (majorVariable && outsideControl) || (nonfinance && proportionate)\nexample : financingExcluded true true false false false false = true := by decide\nexample : financingExcluded false false true true false false = true := by decide\nexample : financingExcluded false false false false true true = true := by decide\nexample : financingExcluded true false true false true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "financingExcluded",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.41",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=41"
+        },
+        "title": "重大融资成分排除"
+      }
+    },
+    "606-10-32-18": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-18",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-18 · 一年内融资简化\n-- 合同开始时预计付款与转移相隔的完整月数，至多 12 个月且选择简化时可省略调整。零月表示同期。\ndef skipFinancing (elected : Bool) (gapMonths : Nat) : Bool :=\n  elected && decide (gapMonths ≤ 12)\nexample : skipFinancing true 12 = true := by decide\nexample : skipFinancing true 13 = false := by decide\nexample : skipFinancing false 12 = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "skipFinancing",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.42",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=42"
+        },
+        "title": "一年内融资简化"
+      }
+    },
+    "606-10-32-19": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-19",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-19 · 折现率锁定\n-- 原合同不变，既定独立融资利率与本期采用利率按基点比较，识别擅自更新。未检查签约利率的估值。\ndef rateDrift (initialBps appliedBps : Int) : Bool :=\n  initialBps != appliedBps\nexample : rateDrift 500 520 = true := by decide\nexample : rateDrift 500 500 = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "rateDrift",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.42",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=42"
+        },
+        "title": "折现率锁定"
+      }
+    },
+    "606-10-32-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-2",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-2 · 剔除代收款\n-- 限其余因素已调整，预计含代收款的总额减去第三方款项。防止自然数下溢。\ndef netPrice (gross forOthers : Nat) : Option Nat :=\n  if forOthers ≤ gross then some (gross - forOthers) else none\nexample : netPrice 108 8 = some 100 := by decide\nexample : netPrice 100 101 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "netPrice",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.38",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=38"
+        },
+        "title": "剔除代收款"
+      }
+    },
+    "606-10-32-20": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-20",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-20 · 融资影响的列报\n-- 就非零融资利息检查是否单列，且已有相关合同资产、应收款或合同负债。未判断可计入金额。\ndef interestGap (interest : Int) (separate asset receivable liability : Bool) : Bool :=\n  interest != 0 && (!separate || !(asset || receivable || liability))\nexample : interestGap 8 false true false false = true := by decide\nexample : interestGap 8 true false false false = true := by decide\nexample : interestGap (-8) true false false true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "interestGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.42",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=42"
+        },
+        "title": "融资影响的列报"
+      }
+    },
+    "606-10-32-21": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-21",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-21 · 非现金对价计量日\n-- 有合理公允价值估计时，计量日取首次满足合同条件之日。用同一时间轴上的日序号表示。\ndef noncashDateOK (qualifiedOn measuredOn : Nat) : Bool :=\n  qualifiedOn == measuredOn\nexample : noncashDateOK 3 3 = true := by decide\nexample : noncashDateOK 3 4 = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "noncashDateOK",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.25",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=25"
+        },
+        "title": "非现金对价计量日"
+      }
+    },
+    "606-10-32-22": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-22",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-22 · 无法估计非现金公允价值\n-- 公允价值估计缺失表示不能合理估计，改用交换标的单独售价。有效的零估值保留。\ndef noncashBasis (fair : Option Nat) (sellingPrice : Nat) : Nat :=\n  fair.getD sellingPrice\nexample : noncashBasis none 95 = 95 := by decide\nexample : noncashBasis (some 0) 95 = 0 := by decide\nexample : noncashBasis (some 70) 95 = 70 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "noncashBasis",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.25",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=25"
+        },
+        "title": "无法估计非现金公允价值"
+      }
+    },
+    "606-10-32-23": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-23",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-23 · 非现金对价变动\n-- 变动已拆分。交给可变对价规则的只是扣除形式本身所致变动后的余额，非直接入账额。\ndef nonformChange (totalDelta formDelta : Int) : Int :=\n  totalDelta - formDelta\nexample : nonformChange 20 20 = 0 := by decide\nexample : nonformChange 5 12 = -7 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "nonformChange",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.25",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=25"
+        },
+        "title": "非现金对价变动"
+      }
+    },
+    "606-10-32-24": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-24",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-24 · 客户提供的投入\n-- 客户为协助履约提供的商品或服务，企业取得控制后才作为非现金对价。\ndef contributedInput (facilitates controlled : Bool) : Bool :=\n  facilitates && controlled\nexample : contributedInput true true = true := by decide\nexample : contributedInput true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "contributedInput",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.25",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=25"
+        },
+        "title": "客户提供的投入"
+      }
+    },
+    "606-10-32-25": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-25",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-25 · 应付客户的对价\n-- 已计量的客户付款没有换取可区分标的时全额冲减交易价格。换取可区分标的则转下一段。\ndef customerReduction (amount : Nat) (distinctExchange : Bool) : Option Nat :=\n  if distinctExchange then none else some amount\nexample : customerReduction 40 false = some 40 := by decide\nexample : customerReduction 40 true = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "customerReduction",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.43",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=43"
+        },
+        "title": "应付客户的对价"
+      }
+    },
+    "606-10-32-26": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-26",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-26 · 超过取得标的公允价值\n-- 已换取可区分标的。超出公允价值部分冲减价格，无法合理估值时全额冲减。Nat 减法下限为零。\ndef excessPaid (payment : Nat) (fair : Option Nat) : Nat :=\n  payment - fair.getD 0\nexample : excessPaid 120 (some 80) = 40 := by decide\nexample : excessPaid 80 (some 120) = 0 := by decide\nexample : excessPaid 120 none = 120 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "excessPaid",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.43",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=43"
+        },
+        "title": "超过取得标的公允价值"
+      }
+    },
+    "606-10-32-27": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-27",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-27 · 冲减收入的时点\n-- 一次性相关收入已知，取确认收入与支付或承诺支付两事件中较晚的时点，第二个参数已取支付和承诺中较早者。\ndef reductionDate (revenueDate paidOrPromised : Nat) : Nat :=\n  max revenueDate paidOrPromised\nexample : reductionDate 3 9 = 9 := by decide\nexample : reductionDate 9 3 = 9 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "reductionDate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.43",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=43"
+        },
+        "title": "冲减收入的时点"
+      }
+    },
+    "606-10-32-2A": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-2A",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-2A · 交易税政策选择\n-- 选择统一排除政策时，政府针对特定创收交易同步征收且向客户收取的税才命中。排除总收入税和采购环节税。\ndef taxElection (elected government concurrentSpecific collected grossReceipts procurement : Bool) : Bool :=\n  elected && government && concurrentSpecific && collected && !grossReceipts && !procurement\nexample : taxElection true true true true false false = true := by decide\nexample : taxElection true true true true true false = false := by decide\nexample : taxElection false true true true false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "taxElection",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-12 p.24",
+          "url": "https://storage.fasb.org/ASU%202016-12.pdf#page=24"
+        },
+        "title": "交易税政策选择"
+      }
+    },
+    "606-10-32-30": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-30",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-30 · 单项系列的例外\n-- 合同只有一项履约义务，且为系列并含可变对价时，提示复核系列内部的分配。\ndef seriesReview (obligations : Nat) (isSeries variablePrice : Bool) : Bool :=\n  decide (obligations = 1) && isSeries && variablePrice\nexample : seriesReview 1 true true = true := by decide\nexample : seriesReview 1 true false = false := by decide\nexample : seriesReview 2 true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "seriesReview",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.44",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=44"
+        },
+        "title": "单项系列的例外"
+      }
+    },
+    "606-10-32-31": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-31",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-31 · 相对单独售价分摊\n-- 仅两项履约义务，按初始售价比例分给第一项，返回未约分的分子、分母。排除定向折扣与特定可变对价。\ndef relativeShare (price a b : Nat) : Option (Nat × Nat) :=\n  if a + b = 0 then none else some (price * a, a + b)\nexample : relativeShare 120 2 1 = some (240, 3) := by decide\nexample : relativeShare 120 0 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "relativeShare",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.44",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=44"
+        },
+        "title": "相对单独售价分摊"
+      }
+    },
+    "606-10-32-33": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-33",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-33 · 估计单独售价的复核\n-- 无直接可观察售价时，检查是否考虑可得信息、最大化可观察输入、保持一致且达到分配目标。true 表示有遗漏。\ndef sspGap (observable considered maximized consistent objective : Bool) : Bool :=\n  !observable && !(considered && maximized && consistent && objective)\nexample : sspGap false true false true true = true := by decide\nexample : sspGap false true true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "sspGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.44",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=44"
+        },
+        "title": "估计单独售价的复核"
+      }
+    },
+    "606-10-32-34": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-34",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-34 · 余值法资格\n-- 售价高度分散而无代表性，或尚未定价且从未单售，才通过余值法的必要门槛。\ndef residualEligible (highlyVariable noPrice neverSoldAlone : Bool) : Bool :=\n  highlyVariable || (noPrice && neverSoldAlone)\nexample : residualEligible false true true = true := by decide\nexample : residualEligible false true false = false := by decide\nexample : residualEligible true false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "residualEligible",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.45",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=45"
+        },
+        "title": "余值法资格"
+      }
+    },
+    "606-10-32-36": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-36",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-36 · 合同折扣\n-- 各项单独售价之和超过承诺对价的差额为折扣。只识别金额，分配须另查例外。\ndef bundleDiscount (prices : List Nat) (promisedTotal : Nat) : Nat :=\n  prices.sum - promisedTotal\nexample : bundleDiscount [60, 40] 90 = 10 := by decide\nexample : bundleDiscount [60, 40] 105 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "bundleDiscount",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.45",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=45"
+        },
+        "title": "合同折扣"
+      }
+    },
+    "606-10-32-37": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-37",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-37 · 折扣定向分配\n-- 须同时有经常单售、经常组合折售、折扣实质相同及归属可观察证据。\ndef targetDiscount (regularSingle regularBundle sameDiscount attributable : Bool) : Bool :=\n  regularSingle && regularBundle && sameDiscount && attributable\nexample : targetDiscount true true true true = true := by decide\nexample : targetDiscount true true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "targetDiscount",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.46",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=46"
+        },
+        "title": "折扣定向分配"
+      }
+    },
+    "606-10-32-4": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-4",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-4 · 交易价格的合同假设\n-- 检查估计是否以按约转移且不假设取消、续约或变更为基础。\ndef pricePremise (performs cancelled renewed modified : Bool) : Bool :=\n  performs && !cancelled && !renewed && !modified\nexample : pricePremise true false false false = true := by decide\nexample : pricePremise true false true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "pricePremise",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.38",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=38"
+        },
+        "title": "交易价格的合同假设"
+      }
+    },
+    "606-10-32-40": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-40",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-40 · 可变对价定向分配\n-- 条款具体关联某项履约努力或结果，且全额分配符合整体分配目标。\ndef targetVariable (specific consistentWithObjective : Bool) : Bool :=\n  specific && consistentWithObjective\nexample : targetVariable true true = true := by decide\nexample : targetVariable true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "targetVariable",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.46",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=46"
+        },
+        "title": "可变对价定向分配"
+      }
+    },
+    "606-10-32-43": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-43",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-43 · 交易价格变动的当期影响\n-- 按原分配基础算出分配额变动后，已全部履约则当期确认正负变动，完全未履约则当期不确认。排除部分履约。\ndef satisfiedDelta (fulfilled : Bool) (allocatedChange : Int) : Int :=\n  if fulfilled then allocatedChange else 0\nexample : satisfiedDelta true (-20) = -20 := by decide\nexample : satisfiedDelta false 20 = 0 := by decide\nexample : satisfiedDelta true 20 = 20 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "satisfiedDelta",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.47",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=47"
+        },
+        "title": "交易价格变动的当期影响"
+      }
+    },
+    "606-10-32-44": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-44",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-44 · 价格变化定向分配的限制\n-- 仅检查变动全额分给部分项目时是否违反第 40 段门槛。true 提示违反，未处理合同变更。\ndef targetingViolation (subsetOnly specific consistent : Bool) : Bool :=\n  subsetOnly && !targetVariable specific consistent\nexample : targetingViolation true true false = true := by decide\nexample : targetingViolation true true true = false := by decide\nexample : targetingViolation false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "targetingViolation",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.47",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=47"
+        },
+        "title": "价格变化定向分配的限制"
+      }
+    },
+    "606-10-32-7": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-7",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-7 · 隐含价格让步\n-- 客户有根据的降价预期或证据显示企业订约时即有让步意图，均提示可变对价。另含明示变动。\ndef variableSignal (explicitTerm expectation intent : Bool) : Bool :=\n  explicitTerm || expectation || intent\nexample : variableSignal false true false = true := by decide\nexample : variableSignal false false true = true := by decide\nexample : variableSignal false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "variableSignal",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.39",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=39"
+        },
+        "title": "隐含价格让步"
+      }
+    },
+    "606-10-32-8": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-32-8",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-32-8 · 期望值法\n-- 仅在期望值预测更合适时使用。二结果情形，p 为第一结果的整数百分比。返回加权金额乘以 100，避免舍入。\ndef expectedHundredths (a b : Int) (p : Nat) : Option Int :=\n  if p > 100 then none else some (a * (p : Int) + b * (100 - (p : Int)))\nexample : expectedHundredths 100 40 25 = some 5500 := by decide\nexample : expectedHundredths 100 40 100 = some 10000 := by decide\nexample : expectedHundredths 100 40 101 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "expectedHundredths",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.39",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=39"
+        },
+        "title": "期望值法"
+      }
+    },
+    "606-10-45-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-1",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-1 · 无条件收款权单列\n-- 已履约或客户已付款时，若未结清的无条件收款权混入合同资产或负债，则标记列报问题。\ndef presentationGap (eitherPerformed unconditionalOpen separate : Bool) : Bool :=\n  eitherPerformed && unconditionalOpen && !separate\nexample : presentationGap true true false = true := by decide\nexample : presentationGap true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "presentationGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.48",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+        },
+        "title": "无条件收款权单列"
+      }
+    },
+    "606-10-45-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-2",
+      "previous": null,
+      "requires": {
+        "R06": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-2 · 合同负债\n-- 沿用 R06。单一全额交易在商品转移前已付款或无条件款项已到期，触发合同负债列报。\ndef advanceLiability (transferred paid unconditional due : Bool) : Bool :=\n  USGAAP.liability transferred paid unconditional due\nexample : advanceLiability false true false false = true := by decide\nexample : advanceLiability false false true true = true := by decide\nexample : advanceLiability false false true false = false := by decide\nexample : advanceLiability true true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R06"
+        ],
+        "name": "advanceLiability",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.48",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+        },
+        "title": "合同负债"
+      }
+    },
+    "606-10-45-3": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-3",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-3 · 合同资产\n-- 商品已转移且享有对价权，未付款且付款未到期，剔除应列为应收款的部分。单一全额交易，不涉减值。\ndef conditionalAsset (transferred hasRight paid due receivable : Bool) : Bool :=\n  transferred && hasRight && !paid && !due && !receivable\nexample : conditionalAsset true true false false false = true := by decide\nexample : conditionalAsset true true false false true = false := by decide\nexample : conditionalAsset false true false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "conditionalAsset",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.48",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+        },
+        "title": "合同资产"
+      }
+    },
+    "606-10-45-4": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-4",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-4 · 应收款\n-- 有现时权利，距到期只剩时间流逝或已经到期，且尚未结清。仅判别列报类别。\ndef receivableRight (presentRight onlyTimeOrDue settled : Bool) : Bool :=\n  presentRight && onlyTimeOrDue && !settled\nexample : receivableRight true true false = true := by decide\nexample : receivableRight true false false = false := by decide\nexample : receivableRight true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "receivableRight",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.48",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+        },
+        "title": "应收款"
+      }
+    },
+    "606-10-45-5": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-5",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-5 · 合同资产使用其他名称\n-- 采用替代名称但读者无法与应收款区分时标记信息缺口。\ndef labelGap (alternative distinguishable : Bool) : Bool :=\n  alternative && !distinguishable\nexample : labelGap true false = true := by decide\nexample : labelGap true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "labelGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.49",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=49"
+        },
+        "title": "合同资产使用其他名称"
+      }
+    },
+    "606-10-55-18": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-18",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-18 · 按有权开票金额确认\n-- 简化方法已选，且有权开票额与迄今履约为客户提供的价值直接对应。其余情况转交常规进度法。\ndef invoiceRevenue (elected matchesValue : Bool) (rightToBill : Nat) : Option Nat :=\n  if elected && matchesValue then some rightToBill else none\nexample : invoiceRevenue true true 110 = some 110 := by decide\nexample : invoiceRevenue true false 110 = none := by decide\nexample : invoiceRevenue false true 110 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "invoiceRevenue",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.59",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=59"
+        },
+        "title": "按有权开票金额确认"
+      }
+    },
+    "606-10-55-23": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-23",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-23 · 附退货权销售\n-- 限商品已转移且已收全款，依次返回收入、退款负债、收回商品权资产。资产金额须按 55-27 另行计量。\ndef returnSale (gross entitled recovery : Nat) : Option (Nat × Nat × Nat) :=\n  (refundDue gross entitled).map (fun r => (entitled, r, recovery))\nexample : returnSale 100 80 12 = some (80, 20, 12) := by decide\nexample : returnSale 100 101 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "returnSale",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.60",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=60"
+        },
+        "title": "附退货权销售"
+      }
+    },
+    "606-10-55-26": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-26",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-26 · 期末退款估计调整\n-- 仅退款预期发生变化，负债增加时冲减收入，减少时增加收入。\ndef refundRevenueChange (oldRefund newRefund : Nat) : Int :=\n  (oldRefund : Int) - (newRefund : Int)\nexample : refundRevenueChange 15 22 = -7 := by decide\nexample : refundRevenueChange 22 15 = 7 := by decide\nexample : refundRevenueChange 15 15 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "refundRevenueChange",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.61",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=61"
+        },
+        "title": "期末退款估计调整"
+      }
+    },
+    "606-10-55-27": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-27",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-27 · 收回商品权资产\n-- 初始账面基础扣除预计收回成本和价值损失。超过原账面额的情形退出模型，未覆盖后续列报。\ndef recoveryAsset (carrying recoveryCost decline : Nat) : Option Nat :=\n  if recoveryCost + decline ≤ carrying then some (carrying - recoveryCost - decline) else none\nexample : recoveryAsset 15 2 1 = some 12 := by decide\nexample : recoveryAsset 10 8 4 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "recoveryAsset",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.61",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=61"
+        },
+        "title": "收回商品权资产"
+      }
+    },
+    "606-10-55-28": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-28",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-28 · 等同商品交换\n-- 品种、质量、状况和价格都相同时，交换不按退货处理。未满足时仍须判断。\ndef exchangeExclusion (sameType quality condition price : Bool) : Bool :=\n  sameType && quality && condition && price\nexample : exchangeExclusion true true true true = true := by decide\nexample : exchangeExclusion true true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "exchangeExclusion",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.61",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=61"
+        },
+        "title": "等同商品交换"
+      }
+    },
+    "606-10-55-31": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-31",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-31 · 单独购买的保修\n-- 已承诺保修且客户可单独购买，触发单独履约义务规则。不能单购时仍需检查其他条款。\ndef separateWarranty (promisedWarranty soldSeparately : Bool) : Bool :=\n  promisedWarranty && soldSeparately\nexample : separateWarranty true true = true := by decide\nexample : separateWarranty true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "separateWarranty",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.62",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=62"
+        },
+        "title": "单独购买的保修"
+      }
+    },
+    "606-10-55-79": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-79",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-79 · 寄售交货\n-- 交给第三方销售且已经判定为寄售时，阻断按本次交货确认收入。寄售认定另作判断。\ndef consignmentBlock (deliveredForResale consigned : Bool) : Bool :=\n  deliveredForResale && consigned\nexample : consignmentBlock true true = true := by decide\nexample : consignmentBlock true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "consignmentBlock",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.71",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=71"
+        },
+        "title": "寄售交货"
+      }
+    },
+    "606-10-55-83": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-83",
+      "previous": null,
+      "requires": {
+        "R05": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-83 · 售后代管附加门槛\n-- 沿用 R05。实质理由、单独识别、可立即交付、企业不能使用也不能改交他人。仍需一般控制判断。\ndef holdGate (substantive identified ready canUse redirect : Bool) : Bool :=\n  USGAAP.holdChecks substantive identified ready canUse redirect\nexample : holdGate true true true false false = true := by decide\nexample : holdGate true true true false true = false := by decide\nexample : holdGate true true false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R05"
+        ],
+        "name": "holdGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.72",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72"
+        },
+        "title": "售后代管附加门槛"
+      }
+    },
+    "606-10-55-84": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-84",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-84 · 代管服务的剩余义务\n-- 售后代管已确认商品收入，检查是否评估剩余义务并对存在的义务分配对价。true 表示遗漏。\ndef custodyGap (recognized assessed remaining allocated : Bool) : Bool :=\n  recognized && (!assessed || (remaining && !allocated))\nexample : custodyGap true true true false = true := by decide\nexample : custodyGap true true true true = false := by decide\nexample : custodyGap true false false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "custodyGap",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.73",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=73"
+        },
+        "title": "代管服务的剩余义务"
+      }
+    },
+    "606-10-55-87": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-87",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-87 · 无法客观核实验收条件\n-- 存在验收条款且无法客观确认符合约定时，在客户验收前阻断控制转移结论。\ndef acceptanceBlock (clause objective accepted : Bool) : Bool :=\n  clause && !objective && !accepted\nexample : acceptanceBlock true false false = true := by decide\nexample : acceptanceBlock true false true = false := by decide\nexample : acceptanceBlock true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "acceptanceBlock",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.73",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=73"
+        },
+        "title": "无法客观核实验收条件"
+      }
+    },
+    "606-10-55-88": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-88",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-88 · 试用期控制转移\n-- 试用期满前无付款承诺，客户未接受且试用未到期时阻断控制转移。解除阻断后仍需一般判断。\ndef trialBlock (trial uncommitted accepted expired : Bool) : Bool :=\n  trial && uncommitted && !accepted && !expired\nexample : trialBlock true true false false = true := by decide\nexample : trialBlock true true true false = false := by decide\nexample : trialBlock true true false true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [],
+        "name": "trialBlock",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.73",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=73"
+        },
+        "title": "试用期控制转移"
+      }
+    }
+  },
+  "files": {
+    "Cases/advance.lean": "750a1c3687146da97a119cb82ccb3928eb6140f20860a019f61d3ae25bd38e42",
+    "Cases/commission.lean": "6e74c56143f4c2ca8c1ed9cd7858162843d732256e535463a875e284d081029c",
+    "Cases/hold.lean": "3cf0e495ab3baf5ca41655f80a00741cd5a62835c5816238d9aa6bdac88d1916",
+    "Cases/impairment.lean": "77ab580eb5d9cb30f04fc1b5ad1e8579bb25c45d4166296d068179df01582d94",
+    "Cases/splitSale.lean": "00772de069a18670ec588330dad0e9d11d03e773d38b6ca8172959bf3d94d273",
+    "Gaap/Audit.lean": "e1302bfaddf5ef0c03a1030f673061a05730fc64cf9c5f591450eac7dc1a4cf4",
+    "Gaap/Export.lean": "9ca37430c20b4b38c86f48a6ff97f96d1bffc66cccf14bc0df615fc3b38cee11",
+    "Gaap/FieldTest.lean": "5bf358f5c7a30ae86c39f5c6630a57cdba1bd369f19b8291f900428500d3492f",
+    "Gaap/Findings.lean": "e4d3e1c531020fcf25310f2c7446b32ac278466af279366f48711ea59175d174",
+    "Gaap/Semantic.lean": "d04fcb9ffb222d3493c75f1a98212fc70aff6afdae4d672272e5b9c57bb67710",
+    "Gaap/Semantics.lean": "75f834312a3a9d4379824940c9e7df91aaab6ca36ca8b24759970fa903f91be1",
+    "Pilot100/Examples.lean": "8db8510c9024d4f78a3fe8f769bfee0ef5456becbfb66dba508721ade34e9e72",
+    "Pilot100/Rules.lean": "d88bc93b8f81c2de9482efbea2bf2be6df72ae65908e81c59e31f7a5064aa789",
+    "USGAAP.lean": "2628c25785624bb2a0776fabe2ac571673cf996fa74f85c405140b3363ae2bdc",
+    "Workbench.lean": "cb136167062d895e6124fe890e24b823d10d915e2a67fb5648c09b1e59ce1846",
+    "data/bindings.json": "e3ff84019796e8984d587d008e7ce0b3cfa9d5e241398126bb5594ee5d60eec0",
+    "data/rules.json": "abd11bc9f31fe177a2fefc47fd5a953c760ce7707fab9355685e81fb157af578",
+    "data/schema.json": "c0bc7a0e25edbec40f0c62451b796ed4c60c85768ffb507c687108c92300ace4",
+    "data/terms.json": "972c1889a18ed3822b773d89807d75124086f69bcf0945146cd1553be90ed964",
+    "lab/walk.lean": "f1e7b862c7f0937acbe22c1e31388fa30ab128e60d3edfc71f7ab4c10a066ff2",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "tests/Properties.lean": "27da783a8ba51e1bca8e409adfac4e0f4473e48675961d3b63dba98c0689d243"
+  },
+  "number": 3,
+  "parent": "bee75cd997260ad5e89a77b4f1b34984a850a8ce2f0747188cb46afa0bcb1a2f",
+  "recordedAt": "2026-12-25T20:19:21+00:00",
+  "schema": 1,
+  "sha256": "620479551a98e77cab925121a4b66f9070a18952a8b72c202e15f1a81d1c68d1",
+  "sourceCommit": "e868274c8ab8d43f079da8cb6b473c324cbd2938",
+  "summary": "Model 100 ASC paragraphs in Lean with linked sources and executable checks",
+  "toolchain": "leanprover/lean4:v4.19.0"
+}

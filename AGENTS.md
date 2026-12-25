@@ -2,6 +2,13 @@
 
 Scope: repository-wide. Follow the contributor’s publication instructions and preserve unrelated work.
 
+## Mandatory for terminology, Lean and source revisions
+
+1. Read [versions/AI.md](versions/AI.md), [policy.json](versions/policy.json) and [the compiling example](versions/examples/ContractLiability.lean). Start with `python3 versions/records.py check`. Use `show`, `history` and `impact` on the affected IDs. Search unregistered links manually.
+2. Preserve stable IDs. Separate ASU edition, project revision, verified applicability windows and accounting review. Never infer an effective date from a Git timestamp. Never invent reviewer sign-off. Document unresolved items as unreviewed.
+3. After edits, generate a draft with `python3 versions/records.py draft`, complete each affected entry, then run `python3 versions/records.py record .build/revision.json` **before** building coverage. Use `draft --also ID` for evidence-only revisions. Never edit published receipts. Check against a refreshed main with `python3 versions/records.py check --base origin/main`. Run `python3 versions/test_records.py`.
+4. Commit the new receipt and generated index with the relevant source and tests. Include the batch, affected IDs, assumptions, applicability, residual uncertainty and executed checks at handoff.
+
 ## Before formalizing any ASC paragraph
 
 1. Start from current GitHub `main`. Refresh refs if available. In an old or dirty checkout compare with `origin/main` and keep local experiments separate. Do not reset the working tree. Without current remote access, disclose that your selection may be stale.

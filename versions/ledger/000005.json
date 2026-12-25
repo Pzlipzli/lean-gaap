@@ -1,0 +1,1480 @@
+{
+  "actor": "unknown",
+  "committedAt": "2026-12-23T00:33:51+08:00",
+  "entries": {
+    "340-40-25-4": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-25-4",
+      "previous": "a69889e759528f97fbb3fa1ae33baae85dadad9da66b9ed2dfdd22782635c826",
+      "requires": {
+        "R08": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 340-40-25-4 · 取得成本的一年简化\n-- 沿用 R08。原可确认资产且已选择简化，按原摊销期的正整月计。零月退回核实。\ndef expenseElection (eligible elected : Bool) (months : Nat) : Option Bool :=\n  if months = 0 then none else some (eligible && USGAAP.expenseNow elected months)\nexample : expenseElection true true 12 = some true := by decide\nexample : expenseElection true true 13 = some false := by decide\nexample : expenseElection true false 12 = some false := by decide\nexample : expenseElection true true 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R08"
+        ],
+        "name": "expenseElection",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.150",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+        },
+        "title": "取得成本的一年简化"
+      }
+    },
+    "340-40-35-1": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "340-40-35-1",
+      "previous": "ac042205a96d5289344afe087abb035921435fff398d7377833d107dab990365",
+      "requires": {
+        "R09": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 340-40-35-1 · 合同成本摊销\n-- 沿用 R09。单一均匀转移服务且估计不变。返回累计摊销额的分子、分母，期满封顶，零期限退出。\ndef linearCost (cost months elapsed : Nat) : Option (Int × Nat) :=\n  if months = 0 then none else some (USGAAP.amortNum cost months elapsed, months)\nexample : linearCost 120 12 3 = some (360, 12) := by decide\nexample : linearCost 120 12 15 = some (1440, 12) := by decide\nexample : linearCost 120 0 0 = none := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R09"
+        ],
+        "name": "linearCost",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.152",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152"
+        },
+        "title": "合同成本摊销"
+      }
+    },
+    "360-10-35-17": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "360-10-35-17",
+      "previous": "b058c116608a9ae74657ee9f6ea9eddecf61fd84439196ea62fa6e6cc3d0399f",
+      "requires": {
+        "R10": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 360-10-35-17 · 长期资产可收回性\n-- 沿用 R10。持有使用且已触发测试的资产组。账面额同时超过未折现使用及处置净现金流和公允价值时，损失为账面额减公允价值。\ndef longLivedLoss (book flows fair : Int) : Int :=\n  USGAAP.loss book flows fair\nexample : longLivedLoss 1000 999 700 = 300 := by decide\nexample : longLivedLoss 1000 1000 700 = 0 := by decide\nexample : longLivedLoss 1000 999 1001 = 0 := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R10"
+        ],
+        "name": "longLivedLoss",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "Grant Thornton p.12",
+          "url": "https://www.grantthornton.com/content/dam/grantthornton/website/assets/content-page-files/audit/pdfs/viewpoint-2020/applying-ASC-360-right-use-assets/applying-asc-360-right-use-assets.pdf#page=12"
+        },
+        "title": "长期资产可收回性"
+      }
+    },
+    "606-10-25-19": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-19",
+      "previous": "a4345cf08a07e333816c7dd2b22a704d2ec1d366cf63ea719817857fd1f80b4b",
+      "requires": {
+        "R02": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-19 · 可区分的商品或服务\n-- 沿用 R02。可独自获益或与可用资源共同获益，且合同中的承诺可单独识别。\ndef distinctItem (alone withResources separate : Bool) : Bool :=\n  USGAAP.distinct alone withResources separate\nexample : distinctItem false true true = true := by decide\nexample : distinctItem true true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R02"
+        ],
+        "name": "distinctItem",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2016-10 p.15",
+          "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15"
+        },
+        "title": "可区分的商品或服务"
+      }
+    },
+    "606-10-25-27": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-27",
+      "previous": "d2df1580f63f686b237d1a7fe76641a78f0206535ab8e4c7826024fb9fc2809c",
+      "requires": {
+        "R03": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-27 · 时段法三条路径\n-- 沿用 R03。同步取得并消耗利益、客户控制在建资产，或无替代用途且有迄今履约收款权。\ndef overTimeGate (consumes controlsWIP noAlternative rightToDate : Bool) : Bool :=\n  USGAAP.overTime consumes controlsWIP noAlternative rightToDate\nexample : overTimeGate false false true true = true := by decide\nexample : overTimeGate false false true false = false := by decide\nexample : overTimeGate true false false false = true := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R03"
+        ],
+        "name": "overTimeGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.34",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34"
+        },
+        "title": "时段法三条路径"
+      }
+    },
+    "606-10-25-30": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-30",
+      "previous": "68c61bed6b190cad6e7f434d5ba84d1f52fbb8c52a395267fdff36ee7dd8a230",
+      "requires": {
+        "R04": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-30 · 时点确认门槛\n-- 沿用 R04。排除时段法后，要求客户取得控制。控制为综合证据的结论，不能仅凭开票推断。\ndef pointTransfer (overTime controlPassed : Bool) : Bool :=\n  USGAAP.pointOK overTime controlPassed\nexample : pointTransfer false true = true := by decide\nexample : pointTransfer true true = false := by decide\nexample : pointTransfer false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R04"
+        ],
+        "name": "pointTransfer",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.35",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35"
+        },
+        "title": "时点确认门槛"
+      }
+    },
+    "606-10-25-9": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-25-9",
+      "previous": "2abb85ff474d0ab04b50fd52fff37986d908b580dba11c8094971f59d397c616",
+      "requires": {
+        "R01": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-25-9 · 合同合并\n-- 沿用 R01。相近时间、同一或关联客户，加上共同商业目标、价格联动或单一履约义务之一。\ndef combineContracts (near related package linked single : Bool) : Bool :=\n  USGAAP.combine near related package linked single\nexample : combineContracts true true false true false = true := by decide\nexample : combineContracts false true false true false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R01"
+        ],
+        "name": "combineContracts",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.29",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29"
+        },
+        "title": "合同合并"
+      }
+    },
+    "606-10-45-2": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-45-2",
+      "previous": "94c03efc8dbc2edc79eb38b580bf7d0044a62db8d5a1f58995e743c5239b4487",
+      "requires": {
+        "R06": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-45-2 · 合同负债\n-- 沿用 R06。单一全额交易在商品转移前已付款或无条件款项已到期，触发合同负债列报。\ndef advanceLiability (transferred paid unconditional due : Bool) : Bool :=\n  USGAAP.liability transferred paid unconditional due\nexample : advanceLiability false true false false = true := by decide\nexample : advanceLiability false false true true = true := by decide\nexample : advanceLiability false false true false = false := by decide\nexample : advanceLiability true true true true = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R06"
+        ],
+        "name": "advanceLiability",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.48",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+        },
+        "title": "合同负债"
+      }
+    },
+    "606-10-55-83": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "606-10-55-83",
+      "previous": "3c5f67656ad9908c410224f8cb07961b6890ac84373230888f843f9c08aa845e",
+      "requires": {
+        "R05": 2
+      },
+      "rev": 2,
+      "snapshot": {
+        "code": "-- ASC 606-10-55-83 · 售后代管附加门槛\n-- 沿用 R05。实质理由、单独识别、可立即交付、企业不能使用也不能改交他人。仍需一般控制判断。\ndef holdGate (substantive identified ready canUse redirect : Bool) : Bool :=\n  USGAAP.holdChecks substantive identified ready canUse redirect\nexample : holdGate true true true false false = true := by decide\nexample : holdGate true true true false true = false := by decide\nexample : holdGate true true false false false = false := by decide\n",
+        "kind": "paragraph",
+        "links": [
+          "R05"
+        ],
+        "name": "holdGate",
+        "path": "Pilot100/Rules.lean",
+        "source": {
+          "label": "2014-09 A p.72",
+          "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72"
+        },
+        "title": "售后代管附加门槛"
+      }
+    },
+    "R01": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R01",
+      "previous": "f22c034e3809340fcd33114bd7cbfdba277372c3675065fa0d6edd5355c0af7f",
+      "requires": {
+        "G030": 1,
+        "G141": 1,
+        "G158": 1,
+        "G182": 1,
+        "S25": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Contracts signed near each other",
+            "key": "nearSigning",
+            "links": [
+              "S25"
+            ],
+            "note": "时间邻近须判断，不能自动设为同一天",
+            "pos": "R01.near",
+            "ref": "606-10-25-9",
+            "scope": "合同对",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+            "zh": "同时或相近时间签订"
+          },
+          {
+            "en": "Same customer or related party",
+            "key": "sameOrRelatedCustomer",
+            "links": [
+              "S25",
+              "G030",
+              "G158"
+            ],
+            "note": "先确定关联主体和时点",
+            "pos": "R01.sameOrRelated",
+            "ref": "606-10-25-9",
+            "scope": "合同对",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+            "zh": "同一客户或客户关联方"
+          },
+          {
+            "en": "Negotiated together for one objective",
+            "key": "packageDeal",
+            "links": [
+              "S25"
+            ],
+            "note": "两项事实合成的条件",
+            "pos": "R01.packageDeal",
+            "ref": "606-10-25-9",
+            "scope": "合同对",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+            "zh": "一揽子谈判且有单一商业目标"
+          },
+          {
+            "en": "Consideration depends on the other contract",
+            "key": "linkedConsideration",
+            "links": [
+              "S25",
+              "G182"
+            ],
+            "note": "经济联动不只指售价",
+            "pos": "R01.linkedPrice",
+            "ref": "606-10-25-9",
+            "scope": "合同对",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+            "zh": "合同对价相互依赖"
+          },
+          {
+            "en": "Single obligation across contracts",
+            "key": "singleObligation",
+            "links": [
+              "G141",
+              "S25"
+            ],
+            "note": "需先识别跨合同承诺",
+            "pos": "R01.singlePO",
+            "ref": "606-10-25-9",
+            "scope": "合同对",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+            "zh": "跨合同的相关承诺构成单一履约义务"
+          }
+        ],
+        "code": "-- R01  ASC 606-10-25-9：给定两份合同，是否必须按该段合并？\ndef combine (near sameOrRelated packageDeal linkedPrice singlePO : Bool) : Bool :=\n  near && sameOrRelated && (packageDeal || linkedPrice || singlePO)\n",
+        "kind": "demo",
+        "links": [
+          "G030",
+          "G141",
+          "G158",
+          "G182",
+          "S25"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-25-9",
+          "extra": null,
+          "i": 1,
+          "limit": "只比较两份合同。“相近”没有写死为几天。关联关系、商业目标和履约义务须先查证。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=29",
+          "name": "combine",
+          "short": "合同合并",
+          "summary": "先看签订时间和客户关系，两项必须同时成立。再看 (a) 至 (c)，任一项成立就触发合并。外侧两个 && 连接前提，括号内 || 连接三个独立理由。",
+          "title": "两份合同要合并吗？"
+        }
+      }
+    },
+    "R02": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R02",
+      "previous": "c21b784f5acd4ac6bfcd343dd510e9dbdef016059f0cf484830b194a3afe5c0d",
+      "requires": {
+        "S23": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Benefit on its own",
+            "key": "benefitAlone",
+            "links": [
+              "S23"
+            ],
+            "note": "区分单独和借助资源",
+            "pos": "R02.alone",
+            "ref": "606-10-25-19",
+            "scope": "承诺的商品或服务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+            "zh": "客户可单独获益"
+          },
+          {
+            "en": "Benefit with readily available resources",
+            "key": "benefitWithResources",
+            "links": [
+              "S23"
+            ],
+            "note": "与上一项相或",
+            "pos": "R02.withAvailable",
+            "ref": "606-10-25-19",
+            "scope": "承诺的商品或服务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+            "zh": "客户结合易取得的其他资源可获益"
+          },
+          {
+            "en": "Promise separately identifiable",
+            "key": "separatelyIdentifiable",
+            "links": [
+              "S23"
+            ],
+            "note": "与可获益条件同时满足",
+            "pos": "R02.separatePromise",
+            "ref": "606-10-25-19",
+            "scope": "承诺的商品或服务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+            "zh": "转让承诺可单独识别"
+          }
+        ],
+        "code": "-- R02  ASC 606-10-25-19：所承诺的商品或服务是否可明确区分？\ndef distinct (alone withAvailable separatePromise : Bool) : Bool :=\n  (alone || withAvailable) && separatePromise\n",
+        "kind": "demo",
+        "links": [
+          "S23"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-25-19",
+          "extra": null,
+          "i": 2,
+          "limit": "是否需要重大整合、定制或存在高度依赖，要结合 25-20 至 25-22。可区分后还需考虑系列规则。",
+          "link": "https://storage.fasb.org/ASU%202016-10.pdf#page=15",
+          "name": "distinct",
+          "short": "可明确区分",
+          "summary": "(a) 有两条获益途径，任选一条，故用 ||。(b) 要求合同中的转让承诺可单独识别，故再用 &&。第二项不能由产品可单卖直接代替。",
+          "title": "商品或服务可明确区分吗？"
+        }
+      }
+    },
+    "R03": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R03",
+      "previous": "dbce74026ed63c8813d34b2786c99f6ab31a84be6984b315cfe925e9b5073394",
+      "requires": {
+        "S09": 1,
+        "S10": 1,
+        "S24": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Receive and consume as performed",
+            "key": "consumeAsPerformed",
+            "links": [
+              "S24"
+            ],
+            "note": "同时获得并消耗",
+            "pos": "R03.simultaneous",
+            "ref": "606-10-25-27",
+            "scope": "履约义务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+            "zh": "同步取得并消耗利益"
+          },
+          {
+            "en": "Controls work in progress",
+            "key": "controlsWorkInProgress",
+            "links": [
+              "S24",
+              "S09"
+            ],
+            "note": "在建资产的控制权不等于取得成品",
+            "pos": "R03.controlsWIP",
+            "ref": "606-10-25-27",
+            "scope": "履约义务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+            "zh": "客户控制正在形成或改良的资产"
+          },
+          {
+            "en": "No alternative use",
+            "key": "noAlternativeUse",
+            "links": [
+              "S24"
+            ],
+            "note": "与可执行收款权同时使用",
+            "pos": "R03.noAlt",
+            "ref": "606-10-25-27",
+            "scope": "履约义务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+            "zh": "对企业无替代用途"
+          },
+          {
+            "en": "Enforceable payment for performance to date",
+            "key": "enforceableRightToDate",
+            "links": [
+              "S10"
+            ],
+            "note": "不得等同 R06.unconditional",
+            "pos": "R03.rightToDate",
+            "ref": "606-10-25-27",
+            "scope": "履约义务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+            "zh": "对迄今已履约部分有可执行收款权"
+          }
+        ],
+        "code": "-- R03  ASC 606-10-25-27：一项履约义务是否在一段时间内履行？\ndef overTime (simultaneous controlsWIP noAlt rightToDate : Bool) : Bool :=\n  simultaneous || controlsWIP || (noAlt && rightToDate)\n",
+        "kind": "demo",
+        "links": [
+          "S09",
+          "S10",
+          "S24"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-25-27",
+          "extra": null,
+          "i": 3,
+          "limit": "在合同开始时判断。25-28 至 25-29 涉及实际用途及可执行权利。时段法进度和具体金额另算。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=34",
+          "name": "overTime",
+          "short": "时段履约",
+          "summary": "(a) 客户同步取得并消耗利益，(b) 客户控制在建或改良中的资产，(c) 无其他用途且对迄今履约有可执行收款权。三条用 ||，只有 (c) 的两半用 &&。",
+          "title": "是否在一段时间内履约？"
+        }
+      }
+    },
+    "R04": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R04",
+      "previous": "3745d8c108c66860f75bf00657646ba589d4d0f4b9b941e55888b7203c94586a",
+      "requires": {
+        "S09": 1,
+        "S24": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Result of over-time assessment",
+            "key": "overTime",
+            "links": [
+              "S24"
+            ],
+            "note": "来自 R03 输出，不是同义词",
+            "pos": "R04.isOverTime",
+            "ref": "606-10-25-23、24、30",
+            "scope": "履约义务",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+            "zh": "时段履约判定结果"
+          },
+          {
+            "en": "Customer obtains control",
+            "key": "customerControl",
+            "links": [
+              "S09"
+            ],
+            "note": "共享需同一标的、时点及履约范围",
+            "pos": "R04.controlPassed",
+            "ref": "606-10-25-23、24、30",
+            "scope": "单一时点商品、同一报告日",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+            "zh": "客户已取得该商品控制权"
+          }
+        ],
+        "code": "-- R04  ASC 606-10-25-23,24,30：截至报告日，时点法商品的确认条件。\n-- 第一个参数来自 R03。false 结果不否定时段法收入。\ndef pointOK (isOverTime controlPassed : Bool) : Bool :=\n  !isOverTime && controlPassed\n",
+        "kind": "demo",
+        "links": [
+          "S09",
+          "S24"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-25-23、24、30",
+          "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=35",
+          "i": 4,
+          "limit": "只看截至报告日能否累计确认，假设期初未确认。控制权来自证据综合判断，25-30 的指标不能机械地全部相与，也不能把收款当成控制权。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=33",
+          "name": "pointOK",
+          "short": "时点履约",
+          "summary": "25-24 与 25-30 将未按时段履约的义务交给时点法，所以先取反。25-23 把履约与客户取得控制权相连，所以还要同时满足 controlPassed。",
+          "title": "时点法商品能在本期确认吗？"
+        }
+      }
+    },
+    "R05": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R05",
+      "previous": "31497e533907a7742fc05c57d648ed66f4ff7e8678531ad87f45efed92e1ce70",
+      "requires": {
+        "S11": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Substantive reason for holding",
+            "key": "substantiveReason",
+            "links": [
+              "S11"
+            ],
+            "note": "不是开票即满足",
+            "pos": "R05.substantive",
+            "ref": "606-10-55-83",
+            "scope": "代管商品",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+            "zh": "代管理由实质性"
+          },
+          {
+            "en": "Product earmarked for this customer",
+            "key": "separatelyIdentified",
+            "links": [
+              "S11"
+            ],
+            "note": "产品标识不是 R02 的承诺识别",
+            "pos": "R05.identified",
+            "ref": "606-10-55-83",
+            "scope": "代管商品",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+            "zh": "已单独标识为属于客户"
+          },
+          {
+            "en": "Ready for physical delivery",
+            "key": "readyForTransfer",
+            "links": [
+              "S11"
+            ],
+            "note": "尚未实际交付仍可能满足",
+            "pos": "R05.ready",
+            "ref": "606-10-55-83",
+            "scope": "代管商品",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+            "zh": "可立即实际交付"
+          },
+          {
+            "en": "Seller can use product",
+            "key": "sellerCanUse",
+            "links": [
+              "S11"
+            ],
+            "note": "准则条件须取反",
+            "pos": "R05.canUse",
+            "ref": "606-10-55-83",
+            "scope": "代管商品",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+            "zh": "卖方可自用"
+          },
+          {
+            "en": "Seller can redirect to another buyer",
+            "key": "sellerCanRedirect",
+            "links": [
+              "S11"
+            ],
+            "note": "准则条件须取反",
+            "pos": "R05.canRedirect",
+            "ref": "606-10-55-83",
+            "scope": "代管商品",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+            "zh": "卖方可改供其他客户"
+          }
+        ],
+        "code": "-- R05  ASC 606-10-55-83：售后代管的四项额外必要条件，不能单独推出控制权。\ndef holdChecks (substantive identified ready canUse canRedirect : Bool) : Bool :=\n  substantive && identified && ready && !canUse && !canRedirect\n",
+        "kind": "demo",
+        "links": [
+          "S11"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-55-83",
+          "extra": "https://www.sec.gov/files/rules/interp/2017/33-10402.pdf",
+          "i": 5,
+          "limit": "只测试代管附加门槛。还要检查 25-30 的控制权和 55-84 的剩余保管服务及对价分摊。实物留在仓库本身不决定结果。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=72",
+          "name": "holdChecks",
+          "short": "开票后代管",
+          "summary": "(a) 理由实质、(b) 单独标识、(c) 随时可实际交付、(d) 卖方不能自用也不能改供他人。四项须齐备。最后一项拆成两个取反条件，缺一个都不行。",
+          "title": "开票后由卖方代管，可以确认吗？"
+        }
+      }
+    },
+    "R06": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R06",
+      "previous": "1eb7e5810a04287be36fb115c877b085f767f1832f0462922e28438d17b0dfc3",
+      "requires": {
+        "G023": 1,
+        "S08": 1,
+        "S09": 1,
+        "S27": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Asset transferred to customer",
+            "key": "customerControl",
+            "links": [
+              "S09",
+              "G023"
+            ],
+            "note": "本例与 R04.controlPassed 同一事实，不可直接改用 R04 结果",
+            "pos": "R06.transferred",
+            "ref": "606-10-45-2",
+            "scope": "单一时点商品、同一报告日",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "客户已取得该商品控制权"
+          },
+          {
+            "en": "Customer paid in full",
+            "key": "paidInFull",
+            "links": [
+              "G023"
+            ],
+            "note": "收款与到期分别记录",
+            "pos": "R06.paid",
+            "ref": "606-10-45-2",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "客户已全额支付"
+          },
+          {
+            "en": "Unconditional right to consideration",
+            "key": "unconditionalRight",
+            "links": [
+              "S08",
+              "S27"
+            ],
+            "note": "即使未收款仍可能成立",
+            "pos": "R06.unconditional",
+            "ref": "606-10-45-2",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "无条件收款权"
+          },
+          {
+            "en": "Payment due",
+            "key": "paymentDue",
+            "links": [
+              "G023",
+              "S08"
+            ],
+            "note": "到期与收款不等价",
+            "pos": "R06.due",
+            "ref": "606-10-45-2",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "付款已到期"
+          }
+        ],
+        "code": "-- R06  ASC 606-10-45-2：单一、全额、无部分履约的合同，测试报告日状态。\ndef liability (transferred paid unconditional due : Bool) : Bool :=\n  !transferred && (paid || (unconditional && due))\n",
+        "kind": "demo",
+        "links": [
+          "G023",
+          "S08",
+          "S09",
+          "S27"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-45-2",
+          "extra": null,
+          "i": 6,
+          "limit": "限有效的单项合同、单笔全价、无部分履约、退款、解约、重大融资和其他余额。未收款且已到期还可能同时有应收款。真实多项合同要看净头寸。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+          "name": "liability",
+          "short": "合同负债",
+          "summary": "单笔全额对价下，先要求尚未转移。再判断是否已付款，或已经有无条件收款权且到期。用截至当日的两个状态相或，就能表达付款和到期孰早。",
+          "title": "未收现金也有合同负债吗？"
+        }
+      }
+    },
+    "R07": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R07",
+      "previous": "5a350abe4d12e7758688541772ffbc7889d0a867ae28295b0f2684da6ac8228b",
+      "requires": {
+        "S12": 1,
+        "S26": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Cost incurred even without contract",
+            "key": "wouldIncurWithoutWin",
+            "links": [
+              "S12",
+              "S26"
+            ],
+            "note": "判断增量成本时取反",
+            "pos": "R07.incurredWithoutWin",
+            "ref": "340-40-25-1、2",
+            "scope": "合同取得成本",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "未取得合同也会发生该成本"
+          },
+          {
+            "en": "Recovery of acquisition costs expected",
+            "key": "expectRecovery",
+            "links": [
+              "S12"
+            ],
+            "note": "与长期资产可收回性测试不同",
+            "pos": "R07.expectRecovery",
+            "ref": "340-40-25-1、2",
+            "scope": "合同取得成本",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "预计成本可收回"
+          }
+        ],
+        "code": "-- R07  ASC 340-40-25-1,2：简化前的资产确认门槛，仅限为取得该合同而发生的成本。\ndef baseAsset (incurredWithoutWin expectRecovery : Bool) : Bool :=\n  !incurredWithoutWin && expectRecovery\n",
+        "kind": "demo",
+        "links": [
+          "S12",
+          "S26"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 340-40-25-1、2",
+          "extra": null,
+          "i": 7,
+          "limit": "限为取得合同而发生的成本。不满足时还要看 25-3 等规定，例如无论成败都可明确向客户收取的成本。此处不推断所有替代处理。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+          "name": "baseAsset",
+          "short": "合同取得成本",
+          "summary": "25-2 以“若未取得合同是否仍会发生”为反事实检验。变量正向问是否仍发生，故代码取反。25-1 还要求预计可收回，故两项用 &&。",
+          "title": "取得合同的佣金能否先记资产？"
+        }
+      }
+    },
+    "R08": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R08",
+      "previous": "ef7f1d8b6b7774b49dddc98b004bf87d741fd58fbe861a8094fcbfca07e3738f",
+      "requires": {
+        "S13": 1,
+        "S14": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Entity elected expense expedient",
+            "key": "expedientElected",
+            "links": [
+              "S14"
+            ],
+            "note": "按同类交易政策，不逐笔选择",
+            "pos": "R08.elected",
+            "ref": "340-40-25-4",
+            "scope": "同类合同政策",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "采用简化政策"
+          },
+          {
+            "en": "Original amortization term in months",
+            "key": "amortizationMonths",
+            "links": [
+              "S13"
+            ],
+            "note": "与 R09 同项成本且估计未变，正整月模型",
+            "pos": "R08.n",
+            "ref": "340-40-25-4",
+            "scope": "同项合同取得成本、估计未变化",
+            "type": "Int",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "原本摊销期整月数"
+          }
+        ],
+        "code": "-- R08  ASC 340-40-25-4：对已符合 R07 的成本，固定政策下是否发生时费用化？\n-- n 为原本应摊销的正整月数。非正数不属于本模型的输入域。\ndef expenseNow (elected : Bool) (n : Int) : Bool :=\n  elected && decide (n ≤ 12)\n",
+        "kind": "demo",
+        "links": [
+          "S13",
+          "S14"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 340-40-25-4",
+          "extra": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=54",
+          "i": 8,
+          "limit": "仅对 R07 合格成本，假设按整月。受益期可能包含预期续约，不能直接读合同期限。公共企业还要注意 ASC 606-10-50-22 的简化选择披露。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+          "name": "expenseNow",
+          "short": "佣金简化选择",
+          "summary": "条文允许选择，所以保留 elected。原本的摊销期为一年或更短，整月模型写成 n ≤ 12，等于 12 包含在内。decide 把可判定的比较转成真假。",
+          "title": "可以立即把佣金计入费用吗？"
+        }
+      }
+    },
+    "R09": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R09",
+      "previous": "ca16736fe7e6eb4c7baa3d3447d1914fa700bd98107796788b130fd200fd1074",
+      "requires": {
+        "S12": 1,
+        "S13": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Capitalized cost",
+            "key": "capitalizedCost",
+            "links": [
+              "S12"
+            ],
+            "note": "须先判断确认与简化条件",
+            "pos": "R09.c",
+            "ref": "340-40-35-1",
+            "scope": "同项合同取得成本、估计未变化",
+            "type": "Int",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+            "zh": "已资本化成本金额"
+          },
+          {
+            "en": "Original amortization term in months",
+            "key": "amortizationMonths",
+            "links": [
+              "S13"
+            ],
+            "note": "同 R08.n 的限定，不能直接采用合同期限",
+            "pos": "R09.n",
+            "ref": "340-40-35-1",
+            "scope": "同项合同取得成本、估计未变化",
+            "type": "Int",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+            "zh": "原本摊销期整月数"
+          },
+          {
+            "en": "Months elapsed",
+            "key": "elapsedMonths",
+            "links": [
+              "S13"
+            ],
+            "note": "与预计总摊销期不同",
+            "pos": "R09.m",
+            "ref": "340-40-35-1",
+            "scope": "同项合同取得成本、估计未变化",
+            "type": "Int",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+            "zh": "经过整月数"
+          }
+        ],
+        "code": "-- R09  ASC 340-40-35-1：限定一项均匀转移的服务。累计摊销额 × n。\n-- n ≥ 1，m ≥ 0，c 为已资本化的成本，无估计变更、减值或其他受益合同。\ndef amortNum (c n m : Int) : Int :=\n  min m n * c\n",
+        "kind": "demo",
+        "links": [
+          "S12",
+          "S13"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 340-40-35-1",
+          "extra": null,
+          "i": 9,
+          "limit": "均匀转移是场景假设。准则没有要求一律直线摊销。这里排除减值、预计转移时间变化、跨合同受益等情形。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=152",
+          "name": "amortNum",
+          "short": "累计摊销分子",
+          "summary": "条文要求摊销模式与相关商品或服务转移一致。本例只有一项均匀服务，每月转移 1/n。累计转移比例为 min(m,n)/n。为避免整除误差，Lean 返回分子，实际金额再除以 n。",
+          "title": "资本化后，累计摊销多少？"
+        }
+      }
+    },
+    "R10": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R10",
+      "previous": "cdc639dc2374f0dbbf4248d9c670c953fc0fad059b94b8985fa483db086dbabd",
+      "requires": {
+        "G056": 1,
+        "S15": 1,
+        "S16": 1
+      },
+      "rev": 2,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Carrying amount at testing date",
+            "key": "carryingAmount",
+            "links": [
+              "S15"
+            ],
+            "note": "与公允价值分开",
+            "pos": "R10.book",
+            "ref": "360-10-35-17",
+            "scope": "同一资产组和测试日同币种单位",
+            "type": "Int",
+            "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+            "zh": "账面价值"
+          },
+          {
+            "en": "Total undiscounted expected net cash flows",
+            "key": "undiscountedNetCashFlows",
+            "links": [
+              "S16"
+            ],
+            "note": "预测口径，不取当期经营现金流",
+            "pos": "R10.flows",
+            "ref": "360-10-35-17",
+            "scope": "同一资产组和测试日同币种单位",
+            "type": "Int",
+            "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+            "zh": "使用及最终处置预计未折现净现金流之和"
+          },
+          {
+            "en": "Fair value at testing date",
+            "key": "fairValue",
+            "links": [
+              "G056"
+            ],
+            "note": "同一资产组、日期、币种和单位",
+            "pos": "R10.fair",
+            "ref": "360-10-35-17",
+            "scope": "同一资产组和测试日同币种单位",
+            "type": "Int",
+            "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+            "zh": "公允价值"
+          }
+        ],
+        "code": "-- R10  ASC 360-10-35-17：输入为测试日账面额、使用及最终处置的未折现\n-- 预计净现金流量之和、公允价值。资产组划分、测试触发、估计合规均为前提。\ndef loss (book flows fair : Int) : Int :=\n  if book > flows ∧ book > fair then book - fair else 0\n",
+        "kind": "demo",
+        "links": [
+          "G056",
+          "S15",
+          "S16"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 360-10-35-17",
+          "extra": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-us/technical/accountinglink/documents/ey-frdbb1887-08-19-2024.pdf#page=24",
+          "i": 10,
+          "limit": "适用于持有并使用、已触发测试的合适资产组。35-21、35-23、35-29 至 35-30 等另有限制。估计须有证据，考虑其他行动方案及可能性。排除商誉、待售资产及其他计量模型。",
+          "link": "https://www.grantthornton.com/content/dam/grantthornton/website/assets/content-page-files/audit/pdfs/viewpoint-2020/applying-ASC-360-right-use-assets/applying-asc-360-right-use-assets.pdf#page=12",
+          "name": "loss",
+          "short": "长期资产减值",
+          "summary": "先比较账面额和使用及最终处置的预计未折现净现金流量之和，再比较账面额和公允价值。两次都严格大于才确认。计量用账面额减公允价值，不能减未折现现金流。",
+          "title": "长期资产减值为何会突然变化？"
+        }
+      }
+    },
+    "R11": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R11",
+      "previous": null,
+      "requires": {
+        "G022": 1,
+        "S08": 1,
+        "S09": 1,
+        "S27": 1,
+        "S28": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Asset transferred to customer",
+            "key": "customerControl",
+            "links": [
+              "S09",
+              "G022"
+            ],
+            "note": "本例与 R04.controlPassed 同一事实，不可直接改用 R04 结果",
+            "pos": "R11.transferred",
+            "ref": "606-10-45-3",
+            "scope": "单一时点商品、同一报告日",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "客户已取得该商品控制权"
+          },
+          {
+            "en": "Customer paid in full",
+            "key": "paidInFull",
+            "links": [
+              "G022",
+              "S08"
+            ],
+            "note": "收款与到期分别记录",
+            "pos": "R11.paid",
+            "ref": "606-10-45-3",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "客户已全额支付"
+          },
+          {
+            "en": "Unconditional right to consideration",
+            "key": "unconditionalRight",
+            "links": [
+              "G022",
+              "S08",
+              "S27",
+              "S28"
+            ],
+            "note": "即使未收款仍可能成立",
+            "pos": "R11.unconditional",
+            "ref": "606-10-45-3",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "无条件收款权"
+          }
+        ],
+        "code": "-- R11  ASC 606-10-45-3：一项商品、同一笔全额对价。转移后有对价权，\n-- 未收到的款项若仍附有时间以外的条件，列为合同资产。排除部分结算。\ndef contractAsset (transferred paid unconditional : Bool) : Bool :=\n  transferred && !paid && !unconditional\n",
+        "kind": "demo",
+        "links": [
+          "G022",
+          "S08",
+          "S09",
+          "S27",
+          "S28"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-45-3",
+          "extra": null,
+          "i": 11,
+          "limit": "有效客户合同、单项时点履约、全额口径。假设转移后已有对价权，排除部分收款、已结清及减值计量。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+          "name": "contractAsset",
+          "short": "合同资产",
+          "summary": "商品已转移，企业已取得对价权。款项未收且收款权仍附有时间以外的条件时，这一笔属于合同资产。",
+          "title": "何时列为合同资产？"
+        }
+      }
+    },
+    "R12": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R12",
+      "previous": null,
+      "requires": {
+        "S08": 1,
+        "S27": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Customer paid in full",
+            "key": "paidInFull",
+            "links": [
+              "S08"
+            ],
+            "note": "收款与到期分别记录",
+            "pos": "R12.paid",
+            "ref": "606-10-45-4",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "客户已全额支付"
+          },
+          {
+            "en": "Unconditional right to consideration",
+            "key": "unconditionalRight",
+            "links": [
+              "S08",
+              "S27"
+            ],
+            "note": "即使未收款仍可能成立",
+            "pos": "R12.unconditional",
+            "ref": "606-10-45-4",
+            "scope": "单笔全额对价",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+            "zh": "无条件收款权"
+          }
+        ],
+        "code": "-- R12  ASC 606-10-45-4：只判别该笔未结清款项的列报，不计算减值。\ndef openReceivable (paid unconditional : Bool) : Bool :=\n  !paid && unconditional\n",
+        "kind": "demo",
+        "links": [
+          "S08",
+          "S27"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 606-10-45-4",
+          "extra": null,
+          "i": 12,
+          "limit": "同一笔全额对价。收款权性质作为已核实的输入，只判定未结清应收款，不处理退款、计量和减值。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48",
+          "name": "openReceivable",
+          "short": "应收款项",
+          "summary": "对价权已无条件且未收款时，列为应收款项。无条件指到付款日只需等待时间。",
+          "title": "何时单列应收款项？"
+        }
+      }
+    },
+    "R13": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "R13",
+      "previous": null,
+      "requires": {
+        "S26": 1,
+        "S29": 1
+      },
+      "rev": 1,
+      "snapshot": {
+        "bindings": [
+          {
+            "en": "Cost incurred even without contract",
+            "key": "wouldIncurWithoutWin",
+            "links": [
+              "S26"
+            ],
+            "note": "判断增量成本时取反",
+            "pos": "R13.incurredWithoutWin",
+            "ref": "340-40-25-3",
+            "scope": "合同取得成本",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "未取得合同也会发生该成本"
+          },
+          {
+            "en": "Explicitly chargeable regardless of outcome",
+            "key": "chargeRegardless",
+            "links": [
+              "S29"
+            ],
+            "note": "需核验无论签约与否都能向客户收取的明文约定。",
+            "pos": "R13.chargeRegardless",
+            "ref": "340-40-25-3",
+            "scope": "合同取得成本",
+            "type": "Bool",
+            "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+            "zh": "未签约也明确可向客户收取"
+          }
+        ],
+        "code": "-- R13  ASC 340-40-25-3：是否由这一款要求发生时费用化。\n-- 例外只排除该要求，不能据此推导资本化。\ndef expenseRegardless (incurredWithoutWin chargeRegardless : Bool) : Bool :=\n  incurredWithoutWin && !chargeRegardless\n",
+        "kind": "demo",
+        "links": [
+          "S26",
+          "S29"
+        ],
+        "path": "USGAAP.lean",
+        "rule": {
+          "asc": "ASC 340-40-25-3",
+          "extra": null,
+          "i": 13,
+          "limit": "仅限取得合同的成本。例外只排除本款的费用化要求，后续处理需要其他依据。",
+          "link": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150",
+          "name": "expenseRegardless",
+          "short": "非增量成本费用化",
+          "summary": "未签约仍会发生的合同取得成本，在发生时费用化。若明确约定无论签约与否都能向客户收取，则本款有例外。",
+          "title": "未签约也会发生的成本要费用化吗？"
+        }
+      }
+    },
+    "S26": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "S26",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "kind": "term",
+        "path": "data/terms.json",
+        "term": {
+          "en": "Nonincremental costs of obtaining a contract",
+          "hints": [
+            "未签约也发生的成本",
+            "未中标也会发生",
+            "非增量成本"
+          ],
+          "id": "S26",
+          "note": "即使最终没有取得该合同也会发生的取得成本。应另查是否有明确向客户收费的例外。",
+          "refs": [
+            {
+              "cite": "340-40-25-3",
+              "flag": "研究补充，单独核对准则依据",
+              "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+            }
+          ],
+          "variant": false,
+          "zh": "非增量合同取得成本"
+        }
+      }
+    },
+    "S27": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "S27",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "kind": "term",
+        "path": "data/terms.json",
+        "term": {
+          "en": "Unconditional right to consideration",
+          "hints": [
+            "无条件收款权",
+            "收款权已无条件",
+            "无条件的收款权"
+          ],
+          "id": "S27",
+          "note": "就取得对价的权利而言，收款到期只需等待时间，不代表已收款。",
+          "refs": [
+            {
+              "cite": "606-10-45-4",
+              "flag": "研究补充，单独核对准则依据",
+              "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+            }
+          ],
+          "variant": false,
+          "zh": "无条件对价权"
+        }
+      }
+    },
+    "S28": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "S28",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "kind": "term",
+        "path": "data/terms.json",
+        "term": {
+          "en": "Conditional right to consideration",
+          "hints": [
+            "有条件收款权",
+            "收款权仍附条件",
+            "附条件收款权"
+          ],
+          "id": "S28",
+          "note": "就已向客户转移的商品或服务取得的权利，收款还要满足时间以外的条件。需确认该权利确已产生。",
+          "refs": [
+            {
+              "cite": "606-10-45-3",
+              "flag": "研究补充，单独核对准则依据",
+              "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=48"
+            }
+          ],
+          "variant": false,
+          "zh": "附条件的对价权"
+        }
+      }
+    },
+    "S29": {
+      "decision": {
+        "kind": "import",
+        "review": "unreviewed",
+        "windows": []
+      },
+      "id": "S29",
+      "previous": null,
+      "requires": {},
+      "rev": 1,
+      "snapshot": {
+        "kind": "term",
+        "path": "data/terms.json",
+        "term": {
+          "en": "Explicit reimbursement regardless of contract award",
+          "hints": [
+            "未签约也可收费",
+            "未中标也能收回"
+          ],
+          "id": "S29",
+          "note": "无论是否取得合同，都有明确约定可向客户收取相关取得成本。仅有回收预期不能证明存在这项约定。",
+          "refs": [
+            {
+              "cite": "340-40-25-3",
+              "flag": "研究补充，单独核对准则依据",
+              "url": "https://storage.fasb.org/ASU%202014-09_Section%20A.pdf#page=150"
+            }
+          ],
+          "variant": false,
+          "zh": "不取决于签约结果的收费约定"
+        }
+      }
+    }
+  },
+  "files": {
+    "Cases/advance.lean": "750a1c3687146da97a119cb82ccb3928eb6140f20860a019f61d3ae25bd38e42",
+    "Cases/classifyRight.lean": "4aea9ba3dc2066502ffd054a5b27f44b2a2dadef50128595692c58fdce068237",
+    "Cases/commission.lean": "6e74c56143f4c2ca8c1ed9cd7858162843d732256e535463a875e284d081029c",
+    "Cases/hold.lean": "3cf0e495ab3baf5ca41655f80a00741cd5a62835c5816238d9aa6bdac88d1916",
+    "Cases/impairment.lean": "77ab580eb5d9cb30f04fc1b5ad1e8579bb25c45d4166296d068179df01582d94",
+    "Cases/splitSale.lean": "00772de069a18670ec588330dad0e9d11d03e773d38b6ca8172959bf3d94d273",
+    "Formalization/Adapters.lean": "931473a4d3ef3d703c5b67849a81d2c422d9bcc80b757a57d46d56298fc9ebec",
+    "Gaap/Audit.lean": "e1302bfaddf5ef0c03a1030f673061a05730fc64cf9c5f591450eac7dc1a4cf4",
+    "Gaap/Export.lean": "9ca37430c20b4b38c86f48a6ff97f96d1bffc66cccf14bc0df615fc3b38cee11",
+    "Gaap/FieldTest.lean": "5bf358f5c7a30ae86c39f5c6630a57cdba1bd369f19b8291f900428500d3492f",
+    "Gaap/Findings.lean": "e4d3e1c531020fcf25310f2c7446b32ac278466af279366f48711ea59175d174",
+    "Gaap/Semantic.lean": "d04fcb9ffb222d3493c75f1a98212fc70aff6afdae4d672272e5b9c57bb67710",
+    "Gaap/Semantics.lean": "75f834312a3a9d4379824940c9e7df91aaab6ca36ca8b24759970fa903f91be1",
+    "Pilot100/Examples.lean": "8db8510c9024d4f78a3fe8f769bfee0ef5456becbfb66dba508721ade34e9e72",
+    "Pilot100/Rules.lean": "d88bc93b8f81c2de9482efbea2bf2be6df72ae65908e81c59e31f7a5064aa789",
+    "USGAAP.lean": "30b1fb6d560a173184d19ca2e4b4c2250f4e7191720b53c0e35968cf9c9f684f",
+    "Workbench.lean": "408f313975717ee7ff6fd31e893782fa32eea2dcb04f9a617a3137c74001cbc8",
+    "data/bindings.json": "4b5c439671f2706cb20e401a45403b76150997c408b6e2f4e12c3e2cdd1c0722",
+    "data/decisions.txt": "8c397b5e4ea76ed10832cac89db1de4dbdf5b8ab8a370055b303941d237d1500",
+    "data/occurrences.json": "f8a711a6bdcee5e6dd658f36739864f15200b8372c965efc9cf7bb8340d7ab79",
+    "data/relations.json": "acd6bd9097ae06e1639e06faeddb230507e9212ea1c91ff6df0fad029cde6f41",
+    "data/rules.json": "70eb604141b456b9da27f1cbee9d1d1d1385e3ea2c957d60627312d9e01f02e1",
+    "data/schema.json": "a8f3dea7acc6afffe54aed76c6327fb97827370688413b6b303d2cddd29a5188",
+    "data/terms.json": "a80d96ec69d23a02f1ccd1a90eb1b549ac64f1a53acf4a42684712e9185dbaad",
+    "lab/walk.lean": "f1e7b862c7f0937acbe22c1e31388fa30ab128e60d3edfc71f7ab4c10a066ff2",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "tests/Properties.lean": "27da783a8ba51e1bca8e409adfac4e0f4473e48675961d3b63dba98c0689d243"
+  },
+  "number": 5,
+  "parent": "a86c6fff3218b22fde673c2499dc68cf994cece28797d38e2ff6ee75b0716852",
+  "recordedAt": "2026-12-25T20:19:22+00:00",
+  "schema": 1,
+  "sha256": "f527116b55ff564240c268294932ded4046f779257e105d354d2d70ee9b3c025",
+  "sourceCommit": "e334ba5a6461371c0cd7461220849c687f91f311",
+  "summary": "Publish four Lean GAAP modules and connect the interactive rules catalog to the ASC progress index",
+  "toolchain": "leanprover/lean4:v4.19.0"
+}

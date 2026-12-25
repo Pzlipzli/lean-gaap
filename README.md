@@ -4,6 +4,10 @@
 
 Search US GAAP terms, translate short Chinese scenarios into Lean 4, or explore thresholds in thirteen rule models. Research prototype. Use synthetic data only.
 
+[术语与 Lean 版本索引](versions/INDEX.md) · [如何核验版本](versions/README.md) · [AI 转写流程](versions/AI.md) · [可编译示例](versions/examples/ContractLiability.lean)
+
+项目修订号和准则生效期分别记录。先核对适用期和复核状态。可运行 `python3 versions/records.py history 606-10-45-2` 查看合同负债模型及其依赖变化。
+
 ## 在线试用
 
 点击下表中的模块或页面顶部导航切换功能。公开站可直接检索、生成案例代码和运行扫描。编译新案例请使用本机版或 Lean 网页编辑器。
