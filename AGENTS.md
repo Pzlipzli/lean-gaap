@@ -2,6 +2,10 @@
 
 Scope: repository-wide. Follow the contributor’s publication instructions and preserve unrelated work.
 
+## Before any anomaly or boundary search on this branch
+
+Read [the shared search protocol](research/discovery/tracker/README.md) and [current work queue](research/discovery/tracker/PROGRESS.md). This batch uses the pinned research/systematic-discovery-v1 sources. Keep ASC formalization status separate from anomaly-search status. Check the live queue for the contributor's existing work before requesting the next task. Resume checkpoints first. Reuse the original proofs, negative results and previously tested ranges. A preview or a local fork does not reserve a path. With publication authorization, use the shared claim command and wait for its confirmed commit before running new searches. Never silently mark blocked or incomplete analyses as clear. The full scan is for explicit reproduction, not for routine assignment.
+
 ## Mandatory for terminology, Lean and source revisions
 
 1. Read [versions/AI.md](versions/AI.md), [policy.json](versions/policy.json) and [the compiling example](versions/examples/ContractLiability.lean). Start with `python3 versions/records.py check`. Use `show`, `history` and `impact` on the affected IDs. Search unregistered links manually.

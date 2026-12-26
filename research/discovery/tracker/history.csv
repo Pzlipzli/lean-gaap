@@ -1,0 +1,207 @@
+来源,对象,段落或输出要求,历史结论,范围,变化或见证数量
+网页扫描,R10_flows,ASC 360-10-35-17,已证明,62400 组比较,780
+网页扫描,R08_n,ASC 340-40-25-4,已证明,78 组比较,1
+网页扫描,R05_canRedirect,ASC 606-10-55-83,已证明,16 组比较,1
+网页扫描,R06_due,ASC 606-10-45-2,已证明,8 组比较,1
+网页扫描,R01_near,ASC 606-10-25-9,归纳有反例,16 组比较,7
+网页扫描,R01_sameOrRelated,ASC 606-10-25-9,归纳有反例,16 组比较,7
+网页扫描,R01_packageDeal,ASC 606-10-25-9,已证明,16 组比较,1
+网页扫描,R01_linkedPrice,ASC 606-10-25-9,已证明,16 组比较,1
+网页扫描,R01_singlePO,ASC 606-10-25-9,已证明,16 组比较,1
+网页扫描,R02_alone,ASC 606-10-25-19,已证明,4 组比较,1
+网页扫描,R02_withAvailable,ASC 606-10-25-19,已证明,4 组比较,1
+网页扫描,R02_separatePromise,ASC 606-10-25-19,归纳有反例,4 组比较,3
+网页扫描,R03_simultaneous,ASC 606-10-25-27,归纳有反例,8 组比较,3
+网页扫描,R03_controlsWIP,ASC 606-10-25-27,归纳有反例,8 组比较,3
+网页扫描,R03_noAlt,ASC 606-10-25-27,已证明,8 组比较,1
+网页扫描,R03_rightToDate,ASC 606-10-25-27,已证明,8 组比较,1
+网页扫描,R04_isOverTime,ASC 606-10-25-23、24、30,已证明,2 组比较,1
+网页扫描,R04_controlPassed,ASC 606-10-25-23、24、30,已证明,2 组比较,1
+网页扫描,R05_substantive,ASC 606-10-55-83,已证明,16 组比较,1
+网页扫描,R05_identified,ASC 606-10-55-83,已证明,16 组比较,1
+网页扫描,R05_ready,ASC 606-10-55-83,已证明,16 组比较,1
+网页扫描,R05_canUse,ASC 606-10-55-83,已证明,16 组比较,1
+网页扫描,R06_transferred,ASC 606-10-45-2,归纳有反例,8 组比较,5
+网页扫描,R06_paid,ASC 606-10-45-2,归纳有反例,8 组比较,3
+网页扫描,R06_unconditional,ASC 606-10-45-2,已证明,8 组比较,1
+网页扫描,R07_incurredWithoutWin,ASC 340-40-25-1、2,已证明,2 组比较,1
+网页扫描,R07_expectRecovery,ASC 340-40-25-1、2,已证明,2 组比较,1
+网页扫描,R08_elected,ASC 340-40-25-4,归纳有反例,40 组比较,12
+网页扫描,R09_c,ASC 340-40-35-1,未证明,62400 组比较,62400
+网页扫描,R09_n,ASC 340-40-35-1,未证明,62400 组比较,31200
+网页扫描,R09_m,ASC 340-40-35-1,未证明,62400 组比较,31200
+网页扫描,R10_book,ASC 360-10-35-17,归纳有反例,62400 组比较,20540
+网页扫描,R10_fair,ASC 360-10-35-17,已证明,62400 组比较,20540
+网页扫描,R11_transferred,ASC 606-10-45-3,已证明,4 组比较,1
+网页扫描,R11_paid,ASC 606-10-45-3,已证明,4 组比较,1
+网页扫描,R11_unconditional,ASC 606-10-45-3,已证明,4 组比较,1
+网页扫描,R12_paid,ASC 606-10-45-4,已证明,2 组比较,1
+网页扫描,R12_unconditional,ASC 606-10-45-4,已证明,2 组比较,1
+网页扫描,R13_incurredWithoutWin,ASC 340-40-25-3,已证明,2 组比较,1
+网页扫描,R13_chargeRegardless,ASC 340-40-25-3,已证明,2 组比较,1
+交互模型配对,R01+R02,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R03,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R04,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R05,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R06,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R01+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R03,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R04,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R05,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R06,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R02+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R04,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R05,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R06,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R03+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R05,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R06,,exclusive,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R11,,compatible,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R04+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R06,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R05+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R07,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R11,,exclusive,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R12,,compatible,见 snapshot.json / cross / pairs,
+交互模型配对,R06+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R08,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R09,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R07+R13,,exclusive,见 snapshot.json / cross / pairs,
+交互模型配对,R08+R09,,needs_numeric_relation,见 snapshot.json / cross / pairs,
+交互模型配对,R08+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R08+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R08+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R08+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R09+R10,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R09+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R09+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R09+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R10+R11,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R10+R12,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R10+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R11+R12,,exclusive,见 snapshot.json / cross / pairs,
+交互模型配对,R11+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+交互模型配对,R12+R13,,no_direct_link,见 snapshot.json / cross / pairs,
+输出组合,R04+R06+R11+R12,***0,可达,已枚举,12
+输出组合,R04+R06+R11+R12,***1,可达,已枚举,4
+输出组合,R04+R06+R11+R12,**0*,可达,已枚举,14
+输出组合,R04+R06+R11+R12,**00,可达,已枚举,10
+输出组合,R04+R06+R11+R12,**01,可达,已枚举,4
+输出组合,R04+R06+R11+R12,**1*,可达,已枚举,2
+输出组合,R04+R06+R11+R12,**10,可达,已枚举,2
+输出组合,R04+R06+R11+R12,**11,不可达,极小排除,0
+输出组合,R04+R06+R11+R12,*0**,可达,已枚举,11
+输出组合,R04+R06+R11+R12,*0*0,可达,已枚举,8
+输出组合,R04+R06+R11+R12,*0*1,可达,已枚举,3
+输出组合,R04+R06+R11+R12,*00*,可达,已枚举,9
+输出组合,R04+R06+R11+R12,*000,可达,已枚举,6
+输出组合,R04+R06+R11+R12,*001,可达,已枚举,3
+输出组合,R04+R06+R11+R12,*01*,可达,已枚举,2
+输出组合,R04+R06+R11+R12,*010,可达,已枚举,2
+输出组合,R04+R06+R11+R12,*011,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,*1**,可达,已枚举,5
+输出组合,R04+R06+R11+R12,*1*0,可达,已枚举,4
+输出组合,R04+R06+R11+R12,*1*1,可达,已枚举,1
+输出组合,R04+R06+R11+R12,*10*,可达,已枚举,5
+输出组合,R04+R06+R11+R12,*100,可达,已枚举,4
+输出组合,R04+R06+R11+R12,*101,可达,已枚举,1
+输出组合,R04+R06+R11+R12,*11*,不可达,极小排除,0
+输出组合,R04+R06+R11+R12,*110,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,*111,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0***,可达,已枚举,8
+输出组合,R04+R06+R11+R12,0**0,可达,已枚举,6
+输出组合,R04+R06+R11+R12,0**1,可达,已枚举,2
+输出组合,R04+R06+R11+R12,0*0*,可达,已枚举,8
+输出组合,R04+R06+R11+R12,0*00,可达,已枚举,6
+输出组合,R04+R06+R11+R12,0*01,可达,已枚举,2
+输出组合,R04+R06+R11+R12,0*1*,不可达,极小排除,0
+输出组合,R04+R06+R11+R12,0*10,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0*11,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,00**,可达,已枚举,3
+输出组合,R04+R06+R11+R12,00*0,可达,已枚举,2
+输出组合,R04+R06+R11+R12,00*1,可达,已枚举,1
+输出组合,R04+R06+R11+R12,000*,可达,已枚举,3
+输出组合,R04+R06+R11+R12,0000,可达,已枚举,2
+输出组合,R04+R06+R11+R12,0001,可达,已枚举,1
+输出组合,R04+R06+R11+R12,001*,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0010,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0011,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,01**,可达,已枚举,5
+输出组合,R04+R06+R11+R12,01*0,可达,已枚举,4
+输出组合,R04+R06+R11+R12,01*1,可达,已枚举,1
+输出组合,R04+R06+R11+R12,010*,可达,已枚举,5
+输出组合,R04+R06+R11+R12,0100,可达,已枚举,4
+输出组合,R04+R06+R11+R12,0101,可达,已枚举,1
+输出组合,R04+R06+R11+R12,011*,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0110,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,0111,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,1***,可达,已枚举,8
+输出组合,R04+R06+R11+R12,1**0,可达,已枚举,6
+输出组合,R04+R06+R11+R12,1**1,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1*0*,可达,已枚举,6
+输出组合,R04+R06+R11+R12,1*00,可达,已枚举,4
+输出组合,R04+R06+R11+R12,1*01,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1*1*,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1*10,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1*11,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,10**,可达,已枚举,8
+输出组合,R04+R06+R11+R12,10*0,可达,已枚举,6
+输出组合,R04+R06+R11+R12,10*1,可达,已枚举,2
+输出组合,R04+R06+R11+R12,100*,可达,已枚举,6
+输出组合,R04+R06+R11+R12,1000,可达,已枚举,4
+输出组合,R04+R06+R11+R12,1001,可达,已枚举,2
+输出组合,R04+R06+R11+R12,101*,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1010,可达,已枚举,2
+输出组合,R04+R06+R11+R12,1011,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,11**,不可达,极小排除,0
+输出组合,R04+R06+R11+R12,11*0,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,11*1,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,110*,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,1100,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,1101,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,111*,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,1110,不可达,已枚举,0
+输出组合,R04+R06+R11+R12,1111,不可达,已枚举,0
+输出组合,R07+R13,*0,可达,已枚举,6
+输出组合,R07+R13,*1,可达,已枚举,2
+输出组合,R07+R13,0*,可达,已枚举,6
+输出组合,R07+R13,00,可达,已枚举,4
+输出组合,R07+R13,01,可达,已枚举,2
+输出组合,R07+R13,1*,可达,已枚举,2
+输出组合,R07+R13,10,可达,已枚举,2
+输出组合,R07+R13,11,不可达,极小排除,0

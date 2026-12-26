@@ -1,0 +1,1075 @@
+初始顺序,路径,模型修订,基线状态,依据类型,翻转边或条件区间数,证据位置
+1,A/340-40-25-1/incremental,1,covered,lean-axis,1,Certificates.lean#L1284
+2,A/340-40-25-1/recoverable,1,covered,lean-axis,1,Certificates.lean#L1290
+3,A/340-40-25-2/toObtain,1,covered,lean-axis,1,Certificates.lean#L1296
+4,A/340-40-25-2/withoutWin,1,covered,lean-axis,1,Certificates.lean#L1302
+5,A/340-40-25-3/withoutWin,1,covered,lean-axis,1,Certificates.lean#L1308
+6,A/340-40-25-3/chargeRegardless,1,covered,lean-axis,1,Certificates.lean#L1314
+7,A/340-40-25-4/eligible,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+8,A/340-40-25-4/elected,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+9,A/340-40-25-4/months,2,covered,interval,5,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+10,A/340-40-25-5/direct,1,covered,lean-axis,1,Certificates.lean#L1352
+11,A/340-40-25-5/futureResource,1,covered,lean-axis,1,Certificates.lean#L1358
+12,A/340-40-25-5/recoverable,1,covered,lean-axis,1,Certificates.lean#L1364
+13,A/340-40-25-6/fulfillment,1,covered,lean-axis,3,Certificates.lean#L1370
+14,A/340-40-25-6/inventory,1,covered,lean-axis,1,Certificates.lean#L1376
+15,A/340-40-25-6/otherGuidance,1,covered,lean-axis,1,Certificates.lean#L1382
+16,A/340-40-25-7/labor,1,covered,lean-axis,1,Certificates.lean#L1388
+17,A/340-40-25-7/material,1,covered,lean-axis,1,Certificates.lean#L1394
+18,A/340-40-25-7/allocation,1,covered,lean-axis,1,Certificates.lean#L1400
+19,A/340-40-25-7/chargeable,1,covered,lean-axis,1,Certificates.lean#L1406
+20,A/340-40-25-7/onlyBecause,1,covered,lean-axis,1,Certificates.lean#L1412
+21,A/340-40-25-8/admin,1,covered,lean-axis,1,Certificates.lean#L1418
+22,A/340-40-25-8/chargeable,1,covered,lean-axis,1,Certificates.lean#L1424
+23,A/340-40-25-8/unpricedWaste,1,covered,lean-axis,3,Certificates.lean#L1430
+24,A/340-40-25-8/past,1,covered,lean-axis,3,Certificates.lean#L1436
+25,A/340-40-25-8/unclear,1,covered,lean-axis,3,Certificates.lean#L1442
+26,A/340-40-35-1/cost,2,todo,,,
+27,A/340-40-35-1/months,2,todo,,,
+28,A/340-40-35-1/elapsed,2,todo,,,
+29,A/340-40-35-2/timingShift,1,covered,lean-axis,3,Certificates.lean#L1448
+30,A/340-40-35-2/updated,1,covered,lean-axis,1,Certificates.lean#L1454
+31,A/340-40-35-2/estimateTreatment,1,covered,lean-axis,1,Certificates.lean#L1460
+32,A/340-40-35-3/book,1,todo,,,
+33,A/340-40-35-3/future,1,todo,,,
+34,A/340-40-35-3/unearned,1,todo,,,
+35,A/340-40-35-3/directCosts,1,todo,,,
+36,A/340-40-35-5/otherStep,1,todo,,,
+37,A/340-40-35-5/contractStep,1,todo,,,
+38,A/340-40-35-5/groupStep,1,todo,,,
+39,A/340-40-35-5/updatedIncluded,1,todo,,,
+40,A/340-40-35-6/priorLoss,1,todo,,,
+41,A/340-40-35-6/proposed,1,todo,,,
+42,A/360-10-35-17/book,2,covered,lean-difference,,Certificates.lean#L1466
+43,A/360-10-35-17/flows,2,covered,lean-difference,,Certificates.lean#L1472
+44,A/360-10-35-17/fair,2,covered,lean-difference,,Certificates.lean#L1478
+45,A/606-10-25-1/approved,1,covered,lean-axis,1,Certificates.lean#L6
+46,A/606-10-25-1/committed,1,covered,lean-axis,1,Certificates.lean#L12
+47,A/606-10-25-1/rights,1,covered,lean-axis,1,Certificates.lean#L18
+48,A/606-10-25-1/terms,1,covered,lean-axis,1,Certificates.lean#L24
+49,A/606-10-25-1/substance,1,covered,lean-axis,1,Certificates.lean#L30
+50,A/606-10-25-1/probable,1,covered,lean-axis,1,Certificates.lean#L36
+51,A/606-10-25-2/parties,1,covered,interval,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+52,A/606-10-25-2/rights,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+53,A/606-10-25-2/obligations,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+54,A/606-10-25-3/first,1,todo,,,
+55,A/606-10-25-3/last,1,todo,,,
+56,A/606-10-25-3/current,1,todo,,,
+57,A/606-10-25-4/allMayExit,1,covered,lean-axis,1,Certificates.lean#L78
+58,A/606-10-25-4/transferred,1,covered,lean-axis,1,Certificates.lean#L84
+59,A/606-10-25-4/received,1,covered,lean-axis,1,Certificates.lean#L90
+60,A/606-10-25-4/entitled,1,covered,lean-axis,1,Certificates.lean#L96
+61,A/606-10-25-5/passedInitially,1,covered,lean-axis,1,Certificates.lean#L102
+62,A/606-10-25-5/significantSignal,1,covered,lean-axis,1,Certificates.lean#L108
+63,A/606-10-25-6/failedPreviously,1,covered,lean-axis,1,Certificates.lean#L114
+64,A/606-10-25-6/qualifiesNow,1,covered,lean-axis,1,Certificates.lean#L120
+65,A/606-10-25-7/nonrefundable,1,covered,lean-axis,21,Certificates.lean#L126
+66,A/606-10-25-7/noMore,1,covered,lean-axis,5,Certificates.lean#L132
+67,A/606-10-25-7/nearlyAll,1,covered,lean-axis,3,Certificates.lean#L138
+68,A/606-10-25-7/terminated,1,covered,lean-axis,11,Certificates.lean#L144
+69,A/606-10-25-7/control,1,covered,lean-axis,1,Certificates.lean#L150
+70,A/606-10-25-7/stopped,1,covered,lean-axis,1,Certificates.lean#L156
+71,A/606-10-25-8/received,1,todo,,,
+72,A/606-10-25-8/qualified,1,todo,,,
+73,A/606-10-25-8/exceptionMet,1,todo,,,
+74,A/606-10-25-9/near,2,covered,lean-axis,7,Certificates.lean#L162
+75,A/606-10-25-9/related,2,covered,lean-axis,7,Certificates.lean#L168
+76,A/606-10-25-9/package,2,covered,lean-axis,1,Certificates.lean#L174
+77,A/606-10-25-9/linked,2,covered,lean-axis,1,Certificates.lean#L180
+78,A/606-10-25-9/single,2,covered,lean-axis,1,Certificates.lean#L186
+79,A/606-10-25-10/approved,1,covered,lean-axis,3,Certificates.lean#L192
+80,A/606-10-25-10/changesRights,1,covered,lean-axis,3,Certificates.lean#L198
+81,A/606-10-25-10/scope,1,covered,lean-axis,1,Certificates.lean#L204
+82,A/606-10-25-10/price,1,covered,lean-axis,1,Certificates.lean#L210
+83,A/606-10-25-11/scopeApproved,1,covered,lean-axis,1,Certificates.lean#L216
+84,A/606-10-25-11/priceAgreed,1,covered,lean-axis,1,Certificates.lean#L222
+85,A/606-10-25-12/added,1,covered,lean-axis,1,Certificates.lean#L228
+86,A/606-10-25-12/distinctGoods,1,covered,lean-axis,1,Certificates.lean#L234
+87,A/606-10-25-12/priceReflectsSSP,1,covered,lean-axis,1,Certificates.lean#L240
+88,A/606-10-25-13/separate,1,todo,,,
+89,A/606-10-25-13/remainingDistinct,1,todo,,,
+90,A/606-10-25-13/unrecognized,1,todo,,,
+91,A/606-10-25-13/change,1,todo,,,
+92,A/606-10-25-14/distinctUnit,1,covered,lean-axis,7,Certificates.lean#L246
+93,A/606-10-25-14/seriesDistinct,1,covered,lean-axis,1,Certificates.lean#L252
+94,A/606-10-25-14/similar,1,covered,lean-axis,1,Certificates.lean#L258
+95,A/606-10-25-14/samePattern,1,covered,lean-axis,1,Certificates.lean#L264
+96,A/606-10-25-15/eachOverTime,1,covered,lean-axis,1,Certificates.lean#L270
+97,A/606-10-25-15/sameMethod,1,covered,lean-axis,1,Certificates.lean#L276
+98,A/606-10-25-16/express,1,covered,lean-axis,9,Certificates.lean#L282
+99,A/606-10-25-16/practice,1,covered,lean-axis,1,Certificates.lean#L288
+100,A/606-10-25-16/policy,1,covered,lean-axis,1,Certificates.lean#L294
+101,A/606-10-25-16/statement,1,covered,lean-axis,1,Certificates.lean#L300
+102,A/606-10-25-16/expectation,1,covered,lean-axis,7,Certificates.lean#L306
+103,A/606-10-25-16A/immaterial,1,todo,,,
+104,A/606-10-25-16A/revenueFirst,1,todo,,,
+105,A/606-10-25-16A/cost,1,todo,,,
+106,A/606-10-25-16B/purchaseOption,1,covered,lean-axis,1,Certificates.lean#L312
+107,A/606-10-25-16B/materialRight,1,covered,lean-axis,1,Certificates.lean#L318
+108,A/606-10-25-17/required,1,covered,lean-axis,1,Certificates.lean#L324
+109,A/606-10-25-17/transfers,1,covered,lean-axis,1,Certificates.lean#L330
+110,A/606-10-25-18/standby,1,covered,lean-axis,3,Certificates.lean#L336
+111,A/606-10-25-18/arranging,1,covered,lean-axis,3,Certificates.lean#L342
+112,A/606-10-25-18/optionOffered,1,covered,lean-axis,1,Certificates.lean#L348
+113,A/606-10-25-18/materialRight,1,covered,lean-axis,1,Certificates.lean#L354
+114,A/606-10-25-18A/shipping,1,covered,lean-axis,1,Certificates.lean#L360
+115,A/606-10-25-18A/beforeControl,1,covered,lean-axis,1,Certificates.lean#L366
+116,A/606-10-25-18B/afterControl,1,todo,,,
+117,A/606-10-25-18B/elected,1,todo,,,
+118,A/606-10-25-18B/revenueFirst,1,todo,,,
+119,A/606-10-25-18B/cost,1,todo,,,
+120,A/606-10-25-19/alone,2,covered,lean-axis,1,Certificates.lean#L372
+121,A/606-10-25-19/withResources,2,covered,lean-axis,1,Certificates.lean#L378
+122,A/606-10-25-19/separate,2,covered,lean-axis,3,Certificates.lean#L384
+123,A/606-10-25-20/soldHere,1,covered,lean-axis,1,Certificates.lean#L390
+124,A/606-10-25-20/soldElsewhere,1,covered,lean-axis,1,Certificates.lean#L396
+125,A/606-10-25-20/alreadyHeld,1,covered,lean-axis,1,Certificates.lean#L402
+126,A/606-10-25-21/integrated,1,covered,lean-axis,1,Certificates.lean#L408
+127,A/606-10-25-21/customized,1,covered,lean-axis,1,Certificates.lean#L414
+128,A/606-10-25-21/interdependent,1,covered,lean-axis,1,Certificates.lean#L420
+129,A/606-10-25-22/layers,1,todo,,,
+130,A/606-10-25-23/controlPassed,1,todo,,,
+131,A/606-10-25-23/allocated,1,todo,,,
+132,A/606-10-25-24/overTimeResult,1,covered,three-states,3,Certificates.lean#L425; Certificates.lean#L427; Certificates.lean#L429
+133,A/606-10-25-25/directUse,1,covered,lean-axis,1,Certificates.lean#L432
+134,A/606-10-25-25/getBenefits,1,covered,lean-axis,1,Certificates.lean#L438
+135,A/606-10-25-26/agreement,1,covered,lean-axis,1,Certificates.lean#L444
+136,A/606-10-25-26/reviewed,1,covered,lean-axis,1,Certificates.lean#L450
+137,A/606-10-25-27/consumes,2,covered,lean-axis,3,Certificates.lean#L456
+138,A/606-10-25-27/controlsWIP,2,covered,lean-axis,3,Certificates.lean#L462
+139,A/606-10-25-27/noAlternative,2,covered,lean-axis,1,Certificates.lean#L468
+140,A/606-10-25-27/rightToDate,2,covered,lean-axis,1,Certificates.lean#L474
+141,A/606-10-25-28/contractRestriction,1,covered,lean-axis,1,Certificates.lean#L480
+142,A/606-10-25-28/practicalLimit,1,covered,lean-axis,1,Certificates.lean#L486
+143,A/606-10-25-29/enforceable,1,covered,lean-axis,1,Certificates.lean#L492
+144,A/606-10-25-29/adequateThroughout,1,covered,lean-axis,1,Certificates.lean#L498
+145,A/606-10-25-30/overTime,2,covered,lean-axis,1,Certificates.lean#L504
+146,A/606-10-25-30/controlPassed,2,covered,lean-axis,1,Certificates.lean#L510
+147,A/606-10-25-31/amount,1,todo,,,
+148,A/606-10-25-31/done,1,todo,,,
+149,A/606-10-25-31/total,1,todo,,,
+150,A/606-10-25-32/methods,1,covered,interval,2,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+151,A/606-10-25-32/consistent,1,covered,interval-derived,1,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+152,A/606-10-25-32/remeasured,1,covered,interval-derived,1,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+153,A/606-10-25-33/inputOrOutput,1,covered,lean-axis,1,Certificates.lean#L552
+154,A/606-10-25-33/natureConsidered,1,covered,lean-axis,1,Certificates.lean#L558
+155,A/606-10-25-34/items,1,todo,,,
+156,A/606-10-25-35/outcomeChanged,1,covered,lean-axis,3,Certificates.lean#L564
+157,A/606-10-25-35/updated,1,covered,lean-axis,1,Certificates.lean#L570
+158,A/606-10-25-35/asEstimate,1,covered,lean-axis,1,Certificates.lean#L576
+159,A/606-10-25-36/reliable,1,covered,lean-axis,1,Certificates.lean#L582
+160,A/606-10-25-36/reasonable,1,covered,lean-axis,1,Certificates.lean#L588
+161,A/606-10-25-37/measurable,1,todo,,,
+162,A/606-10-25-37/recoverable,1,todo,,,
+163,A/606-10-25-37/incurred,1,todo,,,
+164,A/606-10-32-1/satisfied,1,todo,,,
+165,A/606-10-32-1/fixed,1,todo,,,
+166,A/606-10-32-1/variablePart,1,todo,,,
+167,A/606-10-32-1/constrained,1,todo,,,
+168,A/606-10-32-2/gross,1,todo,,,
+169,A/606-10-32-2/forOthers,1,todo,,,
+170,A/606-10-32-2A/elected,1,covered,lean-axis,1,Certificates.lean#L594
+171,A/606-10-32-2A/government,1,covered,lean-axis,1,Certificates.lean#L600
+172,A/606-10-32-2A/concurrentSpecific,1,covered,lean-axis,1,Certificates.lean#L606
+173,A/606-10-32-2A/collected,1,covered,lean-axis,1,Certificates.lean#L612
+174,A/606-10-32-2A/grossReceipts,1,covered,lean-axis,1,Certificates.lean#L618
+175,A/606-10-32-2A/procurement,1,covered,lean-axis,1,Certificates.lean#L624
+176,A/606-10-32-4/performs,1,covered,lean-axis,1,Certificates.lean#L630
+177,A/606-10-32-4/cancelled,1,covered,lean-axis,1,Certificates.lean#L636
+178,A/606-10-32-4/renewed,1,covered,lean-axis,1,Certificates.lean#L642
+179,A/606-10-32-4/modified,1,covered,lean-axis,1,Certificates.lean#L648
+180,A/606-10-32-7/explicitTerm,1,covered,lean-axis,1,Certificates.lean#L654
+181,A/606-10-32-7/expectation,1,covered,lean-axis,1,Certificates.lean#L660
+182,A/606-10-32-7/intent,1,covered,lean-axis,1,Certificates.lean#L666
+183,A/606-10-32-8/a,1,todo,,,
+184,A/606-10-32-8/b,1,todo,,,
+185,A/606-10-32-8/p,1,todo,,,
+186,A/606-10-32-10/received,1,todo,,,
+187,A/606-10-32-10/entitled,1,todo,,,
+188,A/606-10-32-11/estimate,1,todo,,,
+189,A/606-10-32-11/supportedCap,1,todo,,,
+190,A/606-10-32-14/periodEnd,1,covered,lean-axis,3,Certificates.lean#L672
+191,A/606-10-32-14/priceUpdated,1,covered,lean-axis,1,Certificates.lean#L678
+192,A/606-10-32-14/constraintUpdated,1,covered,lean-axis,1,Certificates.lean#L684
+193,A/606-10-32-17/prepaid,1,covered,lean-axis,9,Certificates.lean#L690
+194,A/606-10-32-17/buyerTiming,1,covered,lean-axis,9,Certificates.lean#L696
+195,A/606-10-32-17/majorVariable,1,covered,lean-axis,9,Certificates.lean#L702
+196,A/606-10-32-17/outsideControl,1,covered,lean-axis,9,Certificates.lean#L708
+197,A/606-10-32-17/nonfinance,1,covered,lean-axis,9,Certificates.lean#L714
+198,A/606-10-32-17/proportionate,1,covered,lean-axis,9,Certificates.lean#L720
+199,A/606-10-32-18/elected,1,covered,interval-derived,1,Certificates.lean#L726; Certificates.lean#L735
+200,A/606-10-32-18/gapMonths,1,covered,interval,1,Certificates.lean#L726; Certificates.lean#L735
+201,A/606-10-32-19/initialBps,1,todo,,,
+202,A/606-10-32-19/appliedBps,1,todo,,,
+203,A/606-10-32-20/interest,1,covered,interval,18,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+204,A/606-10-32-20/separate,1,covered,interval-derived,14,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+205,A/606-10-32-20/asset,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+206,A/606-10-32-20/receivable,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+207,A/606-10-32-20/liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+208,A/606-10-32-21/qualifiedOn,1,todo,,,
+209,A/606-10-32-21/measuredOn,1,todo,,,
+210,A/606-10-32-22/fair,1,todo,,,
+211,A/606-10-32-22/sellingPrice,1,todo,,,
+212,A/606-10-32-23/totalDelta,1,todo,,,
+213,A/606-10-32-23/formDelta,1,todo,,,
+214,A/606-10-32-24/facilitates,1,covered,lean-axis,1,Certificates.lean#L888
+215,A/606-10-32-24/controlled,1,covered,lean-axis,1,Certificates.lean#L894
+216,A/606-10-32-25/amount,1,todo,,,
+217,A/606-10-32-25/distinctExchange,1,todo,,,
+218,A/606-10-32-26/payment,1,todo,,,
+219,A/606-10-32-26/fair,1,todo,,,
+220,A/606-10-32-27/revenueDate,1,todo,,,
+221,A/606-10-32-27/paidOrPromised,1,todo,,,
+222,A/606-10-32-30/obligations,1,covered,interval,2,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+223,A/606-10-32-30/isSeries,1,covered,interval-derived,1,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+224,A/606-10-32-30/variablePrice,1,covered,interval-derived,1,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+225,A/606-10-32-31/price,1,todo,,,
+226,A/606-10-32-31/a,1,todo,,,
+227,A/606-10-32-31/b,1,todo,,,
+228,A/606-10-32-33/observable,1,covered,lean-axis,15,Certificates.lean#L936
+229,A/606-10-32-33/considered,1,covered,lean-axis,1,Certificates.lean#L942
+230,A/606-10-32-33/maximized,1,covered,lean-axis,1,Certificates.lean#L948
+231,A/606-10-32-33/consistent,1,covered,lean-axis,1,Certificates.lean#L954
+232,A/606-10-32-33/objective,1,covered,lean-axis,1,Certificates.lean#L960
+233,A/606-10-32-34/highlyVariable,1,covered,lean-axis,3,Certificates.lean#L966
+234,A/606-10-32-34/noPrice,1,covered,lean-axis,1,Certificates.lean#L972
+235,A/606-10-32-34/neverSoldAlone,1,covered,lean-axis,1,Certificates.lean#L978
+236,A/606-10-32-36/prices,1,todo,,,
+237,A/606-10-32-36/promisedTotal,1,todo,,,
+238,A/606-10-32-37/regularSingle,1,covered,lean-axis,1,Certificates.lean#L984
+239,A/606-10-32-37/regularBundle,1,covered,lean-axis,1,Certificates.lean#L990
+240,A/606-10-32-37/sameDiscount,1,covered,lean-axis,1,Certificates.lean#L996
+241,A/606-10-32-37/attributable,1,covered,lean-axis,1,Certificates.lean#L1002
+242,A/606-10-32-40/specific,1,covered,lean-axis,1,Certificates.lean#L1008
+243,A/606-10-32-40/consistentWithObjective,1,covered,lean-axis,1,Certificates.lean#L1014
+244,A/606-10-32-43/fulfilled,1,todo,,,
+245,A/606-10-32-43/allocatedChange,1,todo,,,
+246,A/606-10-32-44/subsetOnly,1,covered,lean-axis,3,Certificates.lean#L1020
+247,A/606-10-32-44/specific,1,covered,lean-axis,1,Certificates.lean#L1026
+248,A/606-10-32-44/consistent,1,covered,lean-axis,1,Certificates.lean#L1032
+249,A/606-10-45-1/eitherPerformed,1,covered,lean-axis,1,Certificates.lean#L1038
+250,A/606-10-45-1/unconditionalOpen,1,covered,lean-axis,1,Certificates.lean#L1044
+251,A/606-10-45-1/separate,1,covered,lean-axis,1,Certificates.lean#L1050
+252,A/606-10-45-2/transferred,2,covered,lean-axis,5,Certificates.lean#L1056
+253,A/606-10-45-2/paid,2,covered,lean-axis,3,Certificates.lean#L1062
+254,A/606-10-45-2/unconditional,2,covered,lean-axis,1,Certificates.lean#L1068
+255,A/606-10-45-2/due,2,covered,lean-axis,1,Certificates.lean#L1074
+256,A/606-10-45-3/transferred,1,covered,lean-axis,1,Certificates.lean#L1080
+257,A/606-10-45-3/hasRight,1,covered,lean-axis,1,Certificates.lean#L1086
+258,A/606-10-45-3/paid,1,covered,lean-axis,1,Certificates.lean#L1092
+259,A/606-10-45-3/due,1,covered,lean-axis,1,Certificates.lean#L1098
+260,A/606-10-45-3/receivable,1,covered,lean-axis,1,Certificates.lean#L1104
+261,A/606-10-45-4/presentRight,1,covered,lean-axis,1,Certificates.lean#L1110
+262,A/606-10-45-4/onlyTimeOrDue,1,covered,lean-axis,1,Certificates.lean#L1116
+263,A/606-10-45-4/settled,1,covered,lean-axis,1,Certificates.lean#L1122
+264,A/606-10-45-5/alternative,1,covered,lean-axis,1,Certificates.lean#L1128
+265,A/606-10-45-5/distinguishable,1,covered,lean-axis,1,Certificates.lean#L1134
+266,A/606-10-55-18/elected,1,todo,,,
+267,A/606-10-55-18/matchesValue,1,todo,,,
+268,A/606-10-55-18/rightToBill,1,todo,,,
+269,A/606-10-55-23/gross,1,todo,,,
+270,A/606-10-55-23/entitled,1,todo,,,
+271,A/606-10-55-23/recovery,1,todo,,,
+272,A/606-10-55-26/oldRefund,1,todo,,,
+273,A/606-10-55-26/newRefund,1,todo,,,
+274,A/606-10-55-27/carrying,1,todo,,,
+275,A/606-10-55-27/recoveryCost,1,todo,,,
+276,A/606-10-55-27/decline,1,todo,,,
+277,A/606-10-55-28/sameType,1,covered,lean-axis,1,Certificates.lean#L1140
+278,A/606-10-55-28/quality,1,covered,lean-axis,1,Certificates.lean#L1146
+279,A/606-10-55-28/condition,1,covered,lean-axis,1,Certificates.lean#L1152
+280,A/606-10-55-28/price,1,covered,lean-axis,1,Certificates.lean#L1158
+281,A/606-10-55-31/promisedWarranty,1,covered,lean-axis,1,Certificates.lean#L1164
+282,A/606-10-55-31/soldSeparately,1,covered,lean-axis,1,Certificates.lean#L1170
+283,A/606-10-55-79/deliveredForResale,1,covered,lean-axis,1,Certificates.lean#L1176
+284,A/606-10-55-79/consigned,1,covered,lean-axis,1,Certificates.lean#L1182
+285,A/606-10-55-83/substantive,2,covered,lean-axis,1,Certificates.lean#L1188
+286,A/606-10-55-83/identified,2,covered,lean-axis,1,Certificates.lean#L1194
+287,A/606-10-55-83/ready,2,covered,lean-axis,1,Certificates.lean#L1200
+288,A/606-10-55-83/canUse,2,covered,lean-axis,1,Certificates.lean#L1206
+289,A/606-10-55-83/redirect,2,covered,lean-axis,1,Certificates.lean#L1212
+290,A/606-10-55-84/recognized,1,covered,lean-axis,5,Certificates.lean#L1218
+291,A/606-10-55-84/assessed,1,covered,lean-axis,3,Certificates.lean#L1224
+292,A/606-10-55-84/remaining,1,covered,lean-axis,1,Certificates.lean#L1230
+293,A/606-10-55-84/allocated,1,covered,lean-axis,1,Certificates.lean#L1236
+294,A/606-10-55-87/clause,1,covered,lean-axis,1,Certificates.lean#L1242
+295,A/606-10-55-87/objective,1,covered,lean-axis,1,Certificates.lean#L1248
+296,A/606-10-55-87/accepted,1,covered,lean-axis,1,Certificates.lean#L1254
+297,A/606-10-55-88/trial,1,covered,lean-axis,1,Certificates.lean#L1260
+298,A/606-10-55-88/uncommitted,1,covered,lean-axis,1,Certificates.lean#L1266
+299,A/606-10-55-88/accepted,1,covered,lean-axis,1,Certificates.lean#L1272
+300,A/606-10-55-88/expired,1,covered,lean-axis,1,Certificates.lean#L1278
+301,B/340-40-25-1/incremental+recoverable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-1/joint; scan.py#joint_moves
+302,B/340-40-25-2/toObtain+withoutWin,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-2/joint; scan.py#joint_moves
+303,B/340-40-25-3/withoutWin+chargeRegardless,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-3/joint; scan.py#joint_moves
+304,B/340-40-25-4/eligible+elected,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+305,B/340-40-25-4/eligible+months,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+306,B/340-40-25-4/elected+months,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+307,B/340-40-25-4/eligible+elected+months,2,covered,interval-derived,1,Certificates.lean#L1320; Certificates.lean#L1328; Certificates.lean#L1336; Certificates.lean#L1344
+308,B/340-40-25-5/direct+futureResource,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-5/joint; scan.py#joint_moves
+309,B/340-40-25-5/direct+recoverable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-5/joint; scan.py#joint_moves
+310,B/340-40-25-5/futureResource+recoverable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-5/joint; scan.py#joint_moves
+311,B/340-40-25-5/direct+futureResource+recoverable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-5/joint; scan.py#joint_moves
+312,B/340-40-25-6/fulfillment+inventory,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-6/joint; scan.py#joint_moves
+313,B/340-40-25-6/fulfillment+otherGuidance,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-6/joint; scan.py#joint_moves
+314,B/340-40-25-6/inventory+otherGuidance,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-6/joint; scan.py#joint_moves
+315,B/340-40-25-6/fulfillment+inventory+otherGuidance,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-6/joint; scan.py#joint_moves
+316,B/340-40-25-7/labor+material,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+317,B/340-40-25-7/labor+allocation,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+318,B/340-40-25-7/labor+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+319,B/340-40-25-7/labor+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+320,B/340-40-25-7/material+allocation,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+321,B/340-40-25-7/material+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+322,B/340-40-25-7/material+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+323,B/340-40-25-7/allocation+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+324,B/340-40-25-7/allocation+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+325,B/340-40-25-7/chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+326,B/340-40-25-7/labor+material+allocation,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+327,B/340-40-25-7/labor+material+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+328,B/340-40-25-7/labor+material+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+329,B/340-40-25-7/labor+allocation+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+330,B/340-40-25-7/labor+allocation+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+331,B/340-40-25-7/labor+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+332,B/340-40-25-7/material+allocation+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+333,B/340-40-25-7/material+allocation+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+334,B/340-40-25-7/material+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+335,B/340-40-25-7/allocation+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+336,B/340-40-25-7/labor+material+allocation+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+337,B/340-40-25-7/labor+material+allocation+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+338,B/340-40-25-7/labor+material+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+339,B/340-40-25-7/labor+allocation+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+340,B/340-40-25-7/material+allocation+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+341,B/340-40-25-7/labor+material+allocation+chargeable+onlyBecause,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-7/joint; scan.py#joint_moves
+342,B/340-40-25-8/admin+chargeable,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+343,B/340-40-25-8/admin+unpricedWaste,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+344,B/340-40-25-8/admin+past,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+345,B/340-40-25-8/admin+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+346,B/340-40-25-8/chargeable+unpricedWaste,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+347,B/340-40-25-8/chargeable+past,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+348,B/340-40-25-8/chargeable+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+349,B/340-40-25-8/unpricedWaste+past,1,covered,finite-minimal,3,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+350,B/340-40-25-8/unpricedWaste+unclear,1,covered,finite-minimal,3,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+351,B/340-40-25-8/past+unclear,1,covered,finite-minimal,3,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+352,B/340-40-25-8/admin+chargeable+unpricedWaste,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+353,B/340-40-25-8/admin+chargeable+past,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+354,B/340-40-25-8/admin+chargeable+unclear,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+355,B/340-40-25-8/admin+unpricedWaste+past,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+356,B/340-40-25-8/admin+unpricedWaste+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+357,B/340-40-25-8/admin+past+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+358,B/340-40-25-8/chargeable+unpricedWaste+past,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+359,B/340-40-25-8/chargeable+unpricedWaste+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+360,B/340-40-25-8/chargeable+past+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+361,B/340-40-25-8/unpricedWaste+past+unclear,1,covered,finite-minimal,3,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+362,B/340-40-25-8/admin+chargeable+unpricedWaste+past,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+363,B/340-40-25-8/admin+chargeable+unpricedWaste+unclear,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+364,B/340-40-25-8/admin+chargeable+past+unclear,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+365,B/340-40-25-8/admin+unpricedWaste+past+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+366,B/340-40-25-8/chargeable+unpricedWaste+past+unclear,1,covered,finite-minimal,1,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+367,B/340-40-25-8/admin+chargeable+unpricedWaste+past+unclear,1,covered,finite-minimal,0,snapshot.json/rules/340-40-25-8/joint; scan.py#joint_moves
+368,B/340-40-35-1/cost+months,2,todo,,,
+369,B/340-40-35-1/cost+elapsed,2,todo,,,
+370,B/340-40-35-1/months+elapsed,2,todo,,,
+371,B/340-40-35-1/cost+months+elapsed,2,todo,,,
+372,B/340-40-35-2/timingShift+updated,1,covered,finite-minimal,1,snapshot.json/rules/340-40-35-2/joint; scan.py#joint_moves
+373,B/340-40-35-2/timingShift+estimateTreatment,1,covered,finite-minimal,1,snapshot.json/rules/340-40-35-2/joint; scan.py#joint_moves
+374,B/340-40-35-2/updated+estimateTreatment,1,covered,finite-minimal,1,snapshot.json/rules/340-40-35-2/joint; scan.py#joint_moves
+375,B/340-40-35-2/timingShift+updated+estimateTreatment,1,covered,finite-minimal,0,snapshot.json/rules/340-40-35-2/joint; scan.py#joint_moves
+376,B/340-40-35-3/book+future,1,todo,,,
+377,B/340-40-35-3/book+unearned,1,todo,,,
+378,B/340-40-35-3/book+directCosts,1,todo,,,
+379,B/340-40-35-3/future+unearned,1,todo,,,
+380,B/340-40-35-3/future+directCosts,1,todo,,,
+381,B/340-40-35-3/unearned+directCosts,1,todo,,,
+382,B/340-40-35-3/book+future+unearned,1,todo,,,
+383,B/340-40-35-3/book+future+directCosts,1,todo,,,
+384,B/340-40-35-3/book+unearned+directCosts,1,todo,,,
+385,B/340-40-35-3/future+unearned+directCosts,1,todo,,,
+386,B/340-40-35-3/book+future+unearned+directCosts,1,todo,,,
+387,B/340-40-35-5/otherStep+contractStep,1,todo,,,
+388,B/340-40-35-5/otherStep+groupStep,1,todo,,,
+389,B/340-40-35-5/otherStep+updatedIncluded,1,todo,,,
+390,B/340-40-35-5/contractStep+groupStep,1,todo,,,
+391,B/340-40-35-5/contractStep+updatedIncluded,1,todo,,,
+392,B/340-40-35-5/groupStep+updatedIncluded,1,todo,,,
+393,B/340-40-35-5/otherStep+contractStep+groupStep,1,todo,,,
+394,B/340-40-35-5/otherStep+contractStep+updatedIncluded,1,todo,,,
+395,B/340-40-35-5/otherStep+groupStep+updatedIncluded,1,todo,,,
+396,B/340-40-35-5/contractStep+groupStep+updatedIncluded,1,todo,,,
+397,B/340-40-35-5/otherStep+contractStep+groupStep+updatedIncluded,1,todo,,,
+398,B/340-40-35-6/priorLoss+proposed,1,todo,,,
+399,B/360-10-35-17/book+flows,2,todo,,,
+400,B/360-10-35-17/book+fair,2,todo,,,
+401,B/360-10-35-17/flows+fair,2,todo,,,
+402,B/360-10-35-17/book+flows+fair,2,todo,,,
+403,B/606-10-25-1/approved+committed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+404,B/606-10-25-1/approved+rights,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+405,B/606-10-25-1/approved+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+406,B/606-10-25-1/approved+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+407,B/606-10-25-1/approved+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+408,B/606-10-25-1/committed+rights,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+409,B/606-10-25-1/committed+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+410,B/606-10-25-1/committed+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+411,B/606-10-25-1/committed+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+412,B/606-10-25-1/rights+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+413,B/606-10-25-1/rights+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+414,B/606-10-25-1/rights+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+415,B/606-10-25-1/terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+416,B/606-10-25-1/terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+417,B/606-10-25-1/substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+418,B/606-10-25-1/approved+committed+rights,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+419,B/606-10-25-1/approved+committed+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+420,B/606-10-25-1/approved+committed+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+421,B/606-10-25-1/approved+committed+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+422,B/606-10-25-1/approved+rights+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+423,B/606-10-25-1/approved+rights+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+424,B/606-10-25-1/approved+rights+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+425,B/606-10-25-1/approved+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+426,B/606-10-25-1/approved+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+427,B/606-10-25-1/approved+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+428,B/606-10-25-1/committed+rights+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+429,B/606-10-25-1/committed+rights+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+430,B/606-10-25-1/committed+rights+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+431,B/606-10-25-1/committed+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+432,B/606-10-25-1/committed+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+433,B/606-10-25-1/committed+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+434,B/606-10-25-1/rights+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+435,B/606-10-25-1/rights+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+436,B/606-10-25-1/rights+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+437,B/606-10-25-1/terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+438,B/606-10-25-1/approved+committed+rights+terms,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+439,B/606-10-25-1/approved+committed+rights+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+440,B/606-10-25-1/approved+committed+rights+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+441,B/606-10-25-1/approved+committed+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+442,B/606-10-25-1/approved+committed+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+443,B/606-10-25-1/approved+committed+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+444,B/606-10-25-1/approved+rights+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+445,B/606-10-25-1/approved+rights+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+446,B/606-10-25-1/approved+rights+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+447,B/606-10-25-1/approved+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+448,B/606-10-25-1/committed+rights+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+449,B/606-10-25-1/committed+rights+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+450,B/606-10-25-1/committed+rights+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+451,B/606-10-25-1/committed+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+452,B/606-10-25-1/rights+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+453,B/606-10-25-1/approved+committed+rights+terms+substance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+454,B/606-10-25-1/approved+committed+rights+terms+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+455,B/606-10-25-1/approved+committed+rights+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+456,B/606-10-25-1/approved+committed+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+457,B/606-10-25-1/approved+rights+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+458,B/606-10-25-1/committed+rights+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+459,B/606-10-25-1/approved+committed+rights+terms+substance+probable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-1/joint; scan.py#joint_moves
+460,B/606-10-25-2/parties+rights,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+461,B/606-10-25-2/parties+obligations,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+462,B/606-10-25-2/rights+obligations,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+463,B/606-10-25-2/parties+rights+obligations,1,covered,interval-derived,1,Certificates.lean#L42; Certificates.lean#L51; Certificates.lean#L60; Certificates.lean#L69
+464,B/606-10-25-3/first+last,1,todo,,,
+465,B/606-10-25-3/first+current,1,todo,,,
+466,B/606-10-25-3/last+current,1,todo,,,
+467,B/606-10-25-3/first+last+current,1,todo,,,
+468,B/606-10-25-4/allMayExit+transferred,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+469,B/606-10-25-4/allMayExit+received,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+470,B/606-10-25-4/allMayExit+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+471,B/606-10-25-4/transferred+received,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+472,B/606-10-25-4/transferred+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+473,B/606-10-25-4/received+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+474,B/606-10-25-4/allMayExit+transferred+received,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+475,B/606-10-25-4/allMayExit+transferred+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+476,B/606-10-25-4/allMayExit+received+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+477,B/606-10-25-4/transferred+received+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+478,B/606-10-25-4/allMayExit+transferred+received+entitled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-4/joint; scan.py#joint_moves
+479,B/606-10-25-5/passedInitially+significantSignal,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-5/joint; scan.py#joint_moves
+480,B/606-10-25-6/failedPreviously+qualifiesNow,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-6/joint; scan.py#joint_moves
+481,B/606-10-25-7/nonrefundable+noMore,1,covered,finite-minimal,5,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+482,B/606-10-25-7/nonrefundable+nearlyAll,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+483,B/606-10-25-7/nonrefundable+terminated,1,covered,finite-minimal,11,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+484,B/606-10-25-7/nonrefundable+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+485,B/606-10-25-7/nonrefundable+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+486,B/606-10-25-7/noMore+nearlyAll,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+487,B/606-10-25-7/noMore+terminated,1,covered,finite-minimal,5,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+488,B/606-10-25-7/noMore+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+489,B/606-10-25-7/noMore+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+490,B/606-10-25-7/nearlyAll+terminated,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+491,B/606-10-25-7/nearlyAll+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+492,B/606-10-25-7/nearlyAll+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+493,B/606-10-25-7/terminated+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+494,B/606-10-25-7/terminated+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+495,B/606-10-25-7/control+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+496,B/606-10-25-7/nonrefundable+noMore+nearlyAll,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+497,B/606-10-25-7/nonrefundable+noMore+terminated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+498,B/606-10-25-7/nonrefundable+noMore+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+499,B/606-10-25-7/nonrefundable+noMore+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+500,B/606-10-25-7/nonrefundable+nearlyAll+terminated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+501,B/606-10-25-7/nonrefundable+nearlyAll+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+502,B/606-10-25-7/nonrefundable+nearlyAll+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+503,B/606-10-25-7/nonrefundable+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+504,B/606-10-25-7/nonrefundable+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+505,B/606-10-25-7/nonrefundable+control+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+506,B/606-10-25-7/noMore+nearlyAll+terminated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+507,B/606-10-25-7/noMore+nearlyAll+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+508,B/606-10-25-7/noMore+nearlyAll+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+509,B/606-10-25-7/noMore+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+510,B/606-10-25-7/noMore+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+511,B/606-10-25-7/noMore+control+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+512,B/606-10-25-7/nearlyAll+terminated+control,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+513,B/606-10-25-7/nearlyAll+terminated+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+514,B/606-10-25-7/nearlyAll+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+515,B/606-10-25-7/terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+516,B/606-10-25-7/nonrefundable+noMore+nearlyAll+terminated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+517,B/606-10-25-7/nonrefundable+noMore+nearlyAll+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+518,B/606-10-25-7/nonrefundable+noMore+nearlyAll+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+519,B/606-10-25-7/nonrefundable+noMore+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+520,B/606-10-25-7/nonrefundable+noMore+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+521,B/606-10-25-7/nonrefundable+noMore+control+stopped,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+522,B/606-10-25-7/nonrefundable+nearlyAll+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+523,B/606-10-25-7/nonrefundable+nearlyAll+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+524,B/606-10-25-7/nonrefundable+nearlyAll+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+525,B/606-10-25-7/nonrefundable+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+526,B/606-10-25-7/noMore+nearlyAll+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+527,B/606-10-25-7/noMore+nearlyAll+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+528,B/606-10-25-7/noMore+nearlyAll+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+529,B/606-10-25-7/noMore+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+530,B/606-10-25-7/nearlyAll+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+531,B/606-10-25-7/nonrefundable+noMore+nearlyAll+terminated+control,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+532,B/606-10-25-7/nonrefundable+noMore+nearlyAll+terminated+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+533,B/606-10-25-7/nonrefundable+noMore+nearlyAll+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+534,B/606-10-25-7/nonrefundable+noMore+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+535,B/606-10-25-7/nonrefundable+nearlyAll+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+536,B/606-10-25-7/noMore+nearlyAll+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+537,B/606-10-25-7/nonrefundable+noMore+nearlyAll+terminated+control+stopped,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-7/joint; scan.py#joint_moves
+538,B/606-10-25-8/received+qualified,1,todo,,,
+539,B/606-10-25-8/received+exceptionMet,1,todo,,,
+540,B/606-10-25-8/qualified+exceptionMet,1,todo,,,
+541,B/606-10-25-8/received+qualified+exceptionMet,1,todo,,,
+542,B/606-10-25-9/near+related,2,covered,finite-minimal,7,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+543,B/606-10-25-9/near+package,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+544,B/606-10-25-9/near+linked,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+545,B/606-10-25-9/near+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+546,B/606-10-25-9/related+package,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+547,B/606-10-25-9/related+linked,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+548,B/606-10-25-9/related+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+549,B/606-10-25-9/package+linked,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+550,B/606-10-25-9/package+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+551,B/606-10-25-9/linked+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+552,B/606-10-25-9/near+related+package,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+553,B/606-10-25-9/near+related+linked,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+554,B/606-10-25-9/near+related+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+555,B/606-10-25-9/near+package+linked,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+556,B/606-10-25-9/near+package+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+557,B/606-10-25-9/near+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+558,B/606-10-25-9/related+package+linked,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+559,B/606-10-25-9/related+package+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+560,B/606-10-25-9/related+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+561,B/606-10-25-9/package+linked+single,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+562,B/606-10-25-9/near+related+package+linked,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+563,B/606-10-25-9/near+related+package+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+564,B/606-10-25-9/near+related+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+565,B/606-10-25-9/near+package+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+566,B/606-10-25-9/related+package+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+567,B/606-10-25-9/near+related+package+linked+single,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-9/joint; scan.py#joint_moves
+568,B/606-10-25-10/approved+changesRights,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+569,B/606-10-25-10/approved+scope,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+570,B/606-10-25-10/approved+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+571,B/606-10-25-10/changesRights+scope,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+572,B/606-10-25-10/changesRights+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+573,B/606-10-25-10/scope+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+574,B/606-10-25-10/approved+changesRights+scope,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+575,B/606-10-25-10/approved+changesRights+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+576,B/606-10-25-10/approved+scope+price,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+577,B/606-10-25-10/changesRights+scope+price,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+578,B/606-10-25-10/approved+changesRights+scope+price,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-10/joint; scan.py#joint_moves
+579,B/606-10-25-11/scopeApproved+priceAgreed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-11/joint; scan.py#joint_moves
+580,B/606-10-25-12/added+distinctGoods,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-12/joint; scan.py#joint_moves
+581,B/606-10-25-12/added+priceReflectsSSP,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-12/joint; scan.py#joint_moves
+582,B/606-10-25-12/distinctGoods+priceReflectsSSP,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-12/joint; scan.py#joint_moves
+583,B/606-10-25-12/added+distinctGoods+priceReflectsSSP,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-12/joint; scan.py#joint_moves
+584,B/606-10-25-13/separate+remainingDistinct,1,todo,,,
+585,B/606-10-25-13/separate+unrecognized,1,todo,,,
+586,B/606-10-25-13/separate+change,1,todo,,,
+587,B/606-10-25-13/remainingDistinct+unrecognized,1,todo,,,
+588,B/606-10-25-13/remainingDistinct+change,1,todo,,,
+589,B/606-10-25-13/unrecognized+change,1,todo,,,
+590,B/606-10-25-13/separate+remainingDistinct+unrecognized,1,todo,,,
+591,B/606-10-25-13/separate+remainingDistinct+change,1,todo,,,
+592,B/606-10-25-13/separate+unrecognized+change,1,todo,,,
+593,B/606-10-25-13/remainingDistinct+unrecognized+change,1,todo,,,
+594,B/606-10-25-13/separate+remainingDistinct+unrecognized+change,1,todo,,,
+595,B/606-10-25-14/distinctUnit+seriesDistinct,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+596,B/606-10-25-14/distinctUnit+similar,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+597,B/606-10-25-14/distinctUnit+samePattern,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+598,B/606-10-25-14/seriesDistinct+similar,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+599,B/606-10-25-14/seriesDistinct+samePattern,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+600,B/606-10-25-14/similar+samePattern,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+601,B/606-10-25-14/distinctUnit+seriesDistinct+similar,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+602,B/606-10-25-14/distinctUnit+seriesDistinct+samePattern,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+603,B/606-10-25-14/distinctUnit+similar+samePattern,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+604,B/606-10-25-14/seriesDistinct+similar+samePattern,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+605,B/606-10-25-14/distinctUnit+seriesDistinct+similar+samePattern,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-14/joint; scan.py#joint_moves
+606,B/606-10-25-15/eachOverTime+sameMethod,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-15/joint; scan.py#joint_moves
+607,B/606-10-25-16/express+practice,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+608,B/606-10-25-16/express+policy,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+609,B/606-10-25-16/express+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+610,B/606-10-25-16/express+expectation,1,covered,finite-minimal,7,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+611,B/606-10-25-16/practice+policy,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+612,B/606-10-25-16/practice+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+613,B/606-10-25-16/practice+expectation,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+614,B/606-10-25-16/policy+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+615,B/606-10-25-16/policy+expectation,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+616,B/606-10-25-16/statement+expectation,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+617,B/606-10-25-16/express+practice+policy,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+618,B/606-10-25-16/express+practice+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+619,B/606-10-25-16/express+practice+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+620,B/606-10-25-16/express+policy+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+621,B/606-10-25-16/express+policy+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+622,B/606-10-25-16/express+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+623,B/606-10-25-16/practice+policy+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+624,B/606-10-25-16/practice+policy+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+625,B/606-10-25-16/practice+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+626,B/606-10-25-16/policy+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+627,B/606-10-25-16/express+practice+policy+statement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+628,B/606-10-25-16/express+practice+policy+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+629,B/606-10-25-16/express+practice+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+630,B/606-10-25-16/express+policy+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+631,B/606-10-25-16/practice+policy+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+632,B/606-10-25-16/express+practice+policy+statement+expectation,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-16/joint; scan.py#joint_moves
+633,B/606-10-25-16A/immaterial+revenueFirst,1,todo,,,
+634,B/606-10-25-16A/immaterial+cost,1,todo,,,
+635,B/606-10-25-16A/revenueFirst+cost,1,todo,,,
+636,B/606-10-25-16A/immaterial+revenueFirst+cost,1,todo,,,
+637,B/606-10-25-16B/purchaseOption+materialRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-16B/joint; scan.py#joint_moves
+638,B/606-10-25-17/required+transfers,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-17/joint; scan.py#joint_moves
+639,B/606-10-25-18/standby+arranging,1,covered,finite-minimal,3,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+640,B/606-10-25-18/standby+optionOffered,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+641,B/606-10-25-18/standby+materialRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+642,B/606-10-25-18/arranging+optionOffered,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+643,B/606-10-25-18/arranging+materialRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+644,B/606-10-25-18/optionOffered+materialRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+645,B/606-10-25-18/standby+arranging+optionOffered,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+646,B/606-10-25-18/standby+arranging+materialRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+647,B/606-10-25-18/standby+optionOffered+materialRight,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+648,B/606-10-25-18/arranging+optionOffered+materialRight,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+649,B/606-10-25-18/standby+arranging+optionOffered+materialRight,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-18/joint; scan.py#joint_moves
+650,B/606-10-25-18A/shipping+beforeControl,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-18A/joint; scan.py#joint_moves
+651,B/606-10-25-18B/afterControl+elected,1,todo,,,
+652,B/606-10-25-18B/afterControl+revenueFirst,1,todo,,,
+653,B/606-10-25-18B/afterControl+cost,1,todo,,,
+654,B/606-10-25-18B/elected+revenueFirst,1,todo,,,
+655,B/606-10-25-18B/elected+cost,1,todo,,,
+656,B/606-10-25-18B/revenueFirst+cost,1,todo,,,
+657,B/606-10-25-18B/afterControl+elected+revenueFirst,1,todo,,,
+658,B/606-10-25-18B/afterControl+elected+cost,1,todo,,,
+659,B/606-10-25-18B/afterControl+revenueFirst+cost,1,todo,,,
+660,B/606-10-25-18B/elected+revenueFirst+cost,1,todo,,,
+661,B/606-10-25-18B/afterControl+elected+revenueFirst+cost,1,todo,,,
+662,B/606-10-25-19/alone+withResources,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-19/joint; scan.py#joint_moves
+663,B/606-10-25-19/alone+separate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-19/joint; scan.py#joint_moves
+664,B/606-10-25-19/withResources+separate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-19/joint; scan.py#joint_moves
+665,B/606-10-25-19/alone+withResources+separate,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-19/joint; scan.py#joint_moves
+666,B/606-10-25-20/soldHere+soldElsewhere,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-20/joint; scan.py#joint_moves
+667,B/606-10-25-20/soldHere+alreadyHeld,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-20/joint; scan.py#joint_moves
+668,B/606-10-25-20/soldElsewhere+alreadyHeld,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-20/joint; scan.py#joint_moves
+669,B/606-10-25-20/soldHere+soldElsewhere+alreadyHeld,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-20/joint; scan.py#joint_moves
+670,B/606-10-25-21/integrated+customized,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-21/joint; scan.py#joint_moves
+671,B/606-10-25-21/integrated+interdependent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-21/joint; scan.py#joint_moves
+672,B/606-10-25-21/customized+interdependent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-21/joint; scan.py#joint_moves
+673,B/606-10-25-21/integrated+customized+interdependent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-21/joint; scan.py#joint_moves
+674,B/606-10-25-23/controlPassed+allocated,1,todo,,,
+675,B/606-10-25-25/directUse+getBenefits,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-25/joint; scan.py#joint_moves
+676,B/606-10-25-26/agreement+reviewed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-26/joint; scan.py#joint_moves
+677,B/606-10-25-27/consumes+controlsWIP,2,covered,finite-minimal,3,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+678,B/606-10-25-27/consumes+noAlternative,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+679,B/606-10-25-27/consumes+rightToDate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+680,B/606-10-25-27/controlsWIP+noAlternative,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+681,B/606-10-25-27/controlsWIP+rightToDate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+682,B/606-10-25-27/noAlternative+rightToDate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+683,B/606-10-25-27/consumes+controlsWIP+noAlternative,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+684,B/606-10-25-27/consumes+controlsWIP+rightToDate,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+685,B/606-10-25-27/consumes+noAlternative+rightToDate,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+686,B/606-10-25-27/controlsWIP+noAlternative+rightToDate,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+687,B/606-10-25-27/consumes+controlsWIP+noAlternative+rightToDate,2,covered,finite-minimal,0,snapshot.json/rules/606-10-25-27/joint; scan.py#joint_moves
+688,B/606-10-25-28/contractRestriction+practicalLimit,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-28/joint; scan.py#joint_moves
+689,B/606-10-25-29/enforceable+adequateThroughout,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-29/joint; scan.py#joint_moves
+690,B/606-10-25-30/overTime+controlPassed,2,covered,finite-minimal,1,snapshot.json/rules/606-10-25-30/joint; scan.py#joint_moves
+691,B/606-10-25-31/amount+done,1,todo,,,
+692,B/606-10-25-31/amount+total,1,todo,,,
+693,B/606-10-25-31/done+total,1,todo,,,
+694,B/606-10-25-31/amount+done+total,1,todo,,,
+695,B/606-10-25-32/methods+consistent,1,covered,interval-derived,2,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+696,B/606-10-25-32/methods+remeasured,1,covered,interval-derived,2,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+697,B/606-10-25-32/consistent+remeasured,1,covered,interval-derived,1,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+698,B/606-10-25-32/methods+consistent+remeasured,1,covered,interval-derived,2,Certificates.lean#L516; Certificates.lean#L525; Certificates.lean#L534; Certificates.lean#L543
+699,B/606-10-25-33/inputOrOutput+natureConsidered,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-33/joint; scan.py#joint_moves
+700,B/606-10-25-35/outcomeChanged+updated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-35/joint; scan.py#joint_moves
+701,B/606-10-25-35/outcomeChanged+asEstimate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-35/joint; scan.py#joint_moves
+702,B/606-10-25-35/updated+asEstimate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-35/joint; scan.py#joint_moves
+703,B/606-10-25-35/outcomeChanged+updated+asEstimate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-25-35/joint; scan.py#joint_moves
+704,B/606-10-25-36/reliable+reasonable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-25-36/joint; scan.py#joint_moves
+705,B/606-10-25-37/measurable+recoverable,1,todo,,,
+706,B/606-10-25-37/measurable+incurred,1,todo,,,
+707,B/606-10-25-37/recoverable+incurred,1,todo,,,
+708,B/606-10-25-37/measurable+recoverable+incurred,1,todo,,,
+709,B/606-10-32-1/satisfied+fixed,1,todo,,,
+710,B/606-10-32-1/satisfied+variablePart,1,todo,,,
+711,B/606-10-32-1/satisfied+constrained,1,todo,,,
+712,B/606-10-32-1/fixed+variablePart,1,todo,,,
+713,B/606-10-32-1/fixed+constrained,1,todo,,,
+714,B/606-10-32-1/variablePart+constrained,1,todo,,,
+715,B/606-10-32-1/satisfied+fixed+variablePart,1,todo,,,
+716,B/606-10-32-1/satisfied+fixed+constrained,1,todo,,,
+717,B/606-10-32-1/satisfied+variablePart+constrained,1,todo,,,
+718,B/606-10-32-1/fixed+variablePart+constrained,1,todo,,,
+719,B/606-10-32-1/satisfied+fixed+variablePart+constrained,1,todo,,,
+720,B/606-10-32-2/gross+forOthers,1,todo,,,
+721,B/606-10-32-2A/elected+government,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+722,B/606-10-32-2A/elected+concurrentSpecific,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+723,B/606-10-32-2A/elected+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+724,B/606-10-32-2A/elected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+725,B/606-10-32-2A/elected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+726,B/606-10-32-2A/government+concurrentSpecific,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+727,B/606-10-32-2A/government+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+728,B/606-10-32-2A/government+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+729,B/606-10-32-2A/government+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+730,B/606-10-32-2A/concurrentSpecific+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+731,B/606-10-32-2A/concurrentSpecific+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+732,B/606-10-32-2A/concurrentSpecific+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+733,B/606-10-32-2A/collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+734,B/606-10-32-2A/collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+735,B/606-10-32-2A/grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+736,B/606-10-32-2A/elected+government+concurrentSpecific,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+737,B/606-10-32-2A/elected+government+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+738,B/606-10-32-2A/elected+government+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+739,B/606-10-32-2A/elected+government+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+740,B/606-10-32-2A/elected+concurrentSpecific+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+741,B/606-10-32-2A/elected+concurrentSpecific+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+742,B/606-10-32-2A/elected+concurrentSpecific+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+743,B/606-10-32-2A/elected+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+744,B/606-10-32-2A/elected+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+745,B/606-10-32-2A/elected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+746,B/606-10-32-2A/government+concurrentSpecific+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+747,B/606-10-32-2A/government+concurrentSpecific+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+748,B/606-10-32-2A/government+concurrentSpecific+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+749,B/606-10-32-2A/government+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+750,B/606-10-32-2A/government+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+751,B/606-10-32-2A/government+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+752,B/606-10-32-2A/concurrentSpecific+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+753,B/606-10-32-2A/concurrentSpecific+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+754,B/606-10-32-2A/concurrentSpecific+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+755,B/606-10-32-2A/collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+756,B/606-10-32-2A/elected+government+concurrentSpecific+collected,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+757,B/606-10-32-2A/elected+government+concurrentSpecific+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+758,B/606-10-32-2A/elected+government+concurrentSpecific+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+759,B/606-10-32-2A/elected+government+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+760,B/606-10-32-2A/elected+government+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+761,B/606-10-32-2A/elected+government+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+762,B/606-10-32-2A/elected+concurrentSpecific+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+763,B/606-10-32-2A/elected+concurrentSpecific+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+764,B/606-10-32-2A/elected+concurrentSpecific+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+765,B/606-10-32-2A/elected+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+766,B/606-10-32-2A/government+concurrentSpecific+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+767,B/606-10-32-2A/government+concurrentSpecific+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+768,B/606-10-32-2A/government+concurrentSpecific+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+769,B/606-10-32-2A/government+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+770,B/606-10-32-2A/concurrentSpecific+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+771,B/606-10-32-2A/elected+government+concurrentSpecific+collected+grossReceipts,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+772,B/606-10-32-2A/elected+government+concurrentSpecific+collected+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+773,B/606-10-32-2A/elected+government+concurrentSpecific+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+774,B/606-10-32-2A/elected+government+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+775,B/606-10-32-2A/elected+concurrentSpecific+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+776,B/606-10-32-2A/government+concurrentSpecific+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+777,B/606-10-32-2A/elected+government+concurrentSpecific+collected+grossReceipts+procurement,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-2A/joint; scan.py#joint_moves
+778,B/606-10-32-4/performs+cancelled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+779,B/606-10-32-4/performs+renewed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+780,B/606-10-32-4/performs+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+781,B/606-10-32-4/cancelled+renewed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+782,B/606-10-32-4/cancelled+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+783,B/606-10-32-4/renewed+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+784,B/606-10-32-4/performs+cancelled+renewed,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+785,B/606-10-32-4/performs+cancelled+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+786,B/606-10-32-4/performs+renewed+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+787,B/606-10-32-4/cancelled+renewed+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+788,B/606-10-32-4/performs+cancelled+renewed+modified,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-4/joint; scan.py#joint_moves
+789,B/606-10-32-7/explicitTerm+expectation,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-7/joint; scan.py#joint_moves
+790,B/606-10-32-7/explicitTerm+intent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-7/joint; scan.py#joint_moves
+791,B/606-10-32-7/expectation+intent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-7/joint; scan.py#joint_moves
+792,B/606-10-32-7/explicitTerm+expectation+intent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-7/joint; scan.py#joint_moves
+793,B/606-10-32-8/a+b,1,todo,,,
+794,B/606-10-32-8/a+p,1,todo,,,
+795,B/606-10-32-8/b+p,1,todo,,,
+796,B/606-10-32-8/a+b+p,1,todo,,,
+797,B/606-10-32-10/received+entitled,1,todo,,,
+798,B/606-10-32-11/estimate+supportedCap,1,todo,,,
+799,B/606-10-32-14/periodEnd+priceUpdated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-14/joint; scan.py#joint_moves
+800,B/606-10-32-14/periodEnd+constraintUpdated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-14/joint; scan.py#joint_moves
+801,B/606-10-32-14/priceUpdated+constraintUpdated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-14/joint; scan.py#joint_moves
+802,B/606-10-32-14/periodEnd+priceUpdated+constraintUpdated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-14/joint; scan.py#joint_moves
+803,B/606-10-32-17/prepaid+buyerTiming,1,covered,finite-minimal,9,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+804,B/606-10-32-17/prepaid+majorVariable,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+805,B/606-10-32-17/prepaid+outsideControl,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+806,B/606-10-32-17/prepaid+nonfinance,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+807,B/606-10-32-17/prepaid+proportionate,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+808,B/606-10-32-17/buyerTiming+majorVariable,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+809,B/606-10-32-17/buyerTiming+outsideControl,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+810,B/606-10-32-17/buyerTiming+nonfinance,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+811,B/606-10-32-17/buyerTiming+proportionate,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+812,B/606-10-32-17/majorVariable+outsideControl,1,covered,finite-minimal,9,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+813,B/606-10-32-17/majorVariable+nonfinance,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+814,B/606-10-32-17/majorVariable+proportionate,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+815,B/606-10-32-17/outsideControl+nonfinance,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+816,B/606-10-32-17/outsideControl+proportionate,1,covered,finite-minimal,3,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+817,B/606-10-32-17/nonfinance+proportionate,1,covered,finite-minimal,9,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+818,B/606-10-32-17/prepaid+buyerTiming+majorVariable,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+819,B/606-10-32-17/prepaid+buyerTiming+outsideControl,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+820,B/606-10-32-17/prepaid+buyerTiming+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+821,B/606-10-32-17/prepaid+buyerTiming+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+822,B/606-10-32-17/prepaid+majorVariable+outsideControl,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+823,B/606-10-32-17/prepaid+majorVariable+nonfinance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+824,B/606-10-32-17/prepaid+majorVariable+proportionate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+825,B/606-10-32-17/prepaid+outsideControl+nonfinance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+826,B/606-10-32-17/prepaid+outsideControl+proportionate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+827,B/606-10-32-17/prepaid+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+828,B/606-10-32-17/buyerTiming+majorVariable+outsideControl,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+829,B/606-10-32-17/buyerTiming+majorVariable+nonfinance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+830,B/606-10-32-17/buyerTiming+majorVariable+proportionate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+831,B/606-10-32-17/buyerTiming+outsideControl+nonfinance,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+832,B/606-10-32-17/buyerTiming+outsideControl+proportionate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+833,B/606-10-32-17/buyerTiming+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+834,B/606-10-32-17/majorVariable+outsideControl+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+835,B/606-10-32-17/majorVariable+outsideControl+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+836,B/606-10-32-17/majorVariable+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+837,B/606-10-32-17/outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+838,B/606-10-32-17/prepaid+buyerTiming+majorVariable+outsideControl,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+839,B/606-10-32-17/prepaid+buyerTiming+majorVariable+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+840,B/606-10-32-17/prepaid+buyerTiming+majorVariable+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+841,B/606-10-32-17/prepaid+buyerTiming+outsideControl+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+842,B/606-10-32-17/prepaid+buyerTiming+outsideControl+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+843,B/606-10-32-17/prepaid+buyerTiming+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+844,B/606-10-32-17/prepaid+majorVariable+outsideControl+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+845,B/606-10-32-17/prepaid+majorVariable+outsideControl+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+846,B/606-10-32-17/prepaid+majorVariable+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+847,B/606-10-32-17/prepaid+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+848,B/606-10-32-17/buyerTiming+majorVariable+outsideControl+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+849,B/606-10-32-17/buyerTiming+majorVariable+outsideControl+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+850,B/606-10-32-17/buyerTiming+majorVariable+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+851,B/606-10-32-17/buyerTiming+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+852,B/606-10-32-17/majorVariable+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+853,B/606-10-32-17/prepaid+buyerTiming+majorVariable+outsideControl+nonfinance,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+854,B/606-10-32-17/prepaid+buyerTiming+majorVariable+outsideControl+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+855,B/606-10-32-17/prepaid+buyerTiming+majorVariable+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+856,B/606-10-32-17/prepaid+buyerTiming+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+857,B/606-10-32-17/prepaid+majorVariable+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+858,B/606-10-32-17/buyerTiming+majorVariable+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+859,B/606-10-32-17/prepaid+buyerTiming+majorVariable+outsideControl+nonfinance+proportionate,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-17/joint; scan.py#joint_moves
+860,B/606-10-32-18/elected+gapMonths,1,covered,interval-derived,1,Certificates.lean#L726; Certificates.lean#L735
+861,B/606-10-32-19/initialBps+appliedBps,1,todo,,,
+862,B/606-10-32-20/interest+separate,1,covered,interval-derived,14,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+863,B/606-10-32-20/interest+asset,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+864,B/606-10-32-20/interest+receivable,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+865,B/606-10-32-20/interest+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+866,B/606-10-32-20/separate+asset,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+867,B/606-10-32-20/separate+receivable,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+868,B/606-10-32-20/separate+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+869,B/606-10-32-20/asset+receivable,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+870,B/606-10-32-20/asset+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+871,B/606-10-32-20/receivable+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+872,B/606-10-32-20/interest+separate+asset,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+873,B/606-10-32-20/interest+separate+receivable,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+874,B/606-10-32-20/interest+separate+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+875,B/606-10-32-20/interest+asset+receivable,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+876,B/606-10-32-20/interest+asset+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+877,B/606-10-32-20/interest+receivable+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+878,B/606-10-32-20/separate+asset+receivable,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+879,B/606-10-32-20/separate+asset+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+880,B/606-10-32-20/separate+receivable+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+881,B/606-10-32-20/asset+receivable+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+882,B/606-10-32-20/interest+separate+asset+receivable,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+883,B/606-10-32-20/interest+separate+asset+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+884,B/606-10-32-20/interest+separate+receivable+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+885,B/606-10-32-20/interest+asset+receivable+liability,1,covered,interval-derived,2,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+886,B/606-10-32-20/separate+asset+receivable+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+887,B/606-10-32-20/interest+separate+asset+receivable+liability,1,covered,interval-derived,0,Certificates.lean#L744; Certificates.lean#L753; Certificates.lean#L762; Certificates.lean#L771; Certificates.lean#L780; Certificates.lean#L789; Certificates.lean#L798; Certificates.lean#L807; Certificates.lean#L816; Certificates.lean#L825; Certificates.lean#L834; Certificates.lean#L843; Certificates.lean#L852; Certificates.lean#L861; Certificates.lean#L870; Certificates.lean#L879
+888,B/606-10-32-21/qualifiedOn+measuredOn,1,todo,,,
+889,B/606-10-32-22/fair+sellingPrice,1,todo,,,
+890,B/606-10-32-23/totalDelta+formDelta,1,todo,,,
+891,B/606-10-32-24/facilitates+controlled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-24/joint; scan.py#joint_moves
+892,B/606-10-32-25/amount+distinctExchange,1,todo,,,
+893,B/606-10-32-26/payment+fair,1,todo,,,
+894,B/606-10-32-27/revenueDate+paidOrPromised,1,todo,,,
+895,B/606-10-32-30/obligations+isSeries,1,covered,interval-derived,2,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+896,B/606-10-32-30/obligations+variablePrice,1,covered,interval-derived,2,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+897,B/606-10-32-30/isSeries+variablePrice,1,covered,interval-derived,1,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+898,B/606-10-32-30/obligations+isSeries+variablePrice,1,covered,interval-derived,2,Certificates.lean#L900; Certificates.lean#L909; Certificates.lean#L918; Certificates.lean#L927
+899,B/606-10-32-31/price+a,1,todo,,,
+900,B/606-10-32-31/price+b,1,todo,,,
+901,B/606-10-32-31/a+b,1,todo,,,
+902,B/606-10-32-31/price+a+b,1,todo,,,
+903,B/606-10-32-33/observable+considered,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+904,B/606-10-32-33/observable+maximized,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+905,B/606-10-32-33/observable+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+906,B/606-10-32-33/observable+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+907,B/606-10-32-33/considered+maximized,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+908,B/606-10-32-33/considered+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+909,B/606-10-32-33/considered+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+910,B/606-10-32-33/maximized+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+911,B/606-10-32-33/maximized+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+912,B/606-10-32-33/consistent+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+913,B/606-10-32-33/observable+considered+maximized,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+914,B/606-10-32-33/observable+considered+consistent,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+915,B/606-10-32-33/observable+considered+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+916,B/606-10-32-33/observable+maximized+consistent,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+917,B/606-10-32-33/observable+maximized+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+918,B/606-10-32-33/observable+consistent+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+919,B/606-10-32-33/considered+maximized+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+920,B/606-10-32-33/considered+maximized+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+921,B/606-10-32-33/considered+consistent+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+922,B/606-10-32-33/maximized+consistent+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+923,B/606-10-32-33/observable+considered+maximized+consistent,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+924,B/606-10-32-33/observable+considered+maximized+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+925,B/606-10-32-33/observable+considered+consistent+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+926,B/606-10-32-33/observable+maximized+consistent+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+927,B/606-10-32-33/considered+maximized+consistent+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+928,B/606-10-32-33/observable+considered+maximized+consistent+objective,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-33/joint; scan.py#joint_moves
+929,B/606-10-32-34/highlyVariable+noPrice,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-34/joint; scan.py#joint_moves
+930,B/606-10-32-34/highlyVariable+neverSoldAlone,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-34/joint; scan.py#joint_moves
+931,B/606-10-32-34/noPrice+neverSoldAlone,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-34/joint; scan.py#joint_moves
+932,B/606-10-32-34/highlyVariable+noPrice+neverSoldAlone,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-34/joint; scan.py#joint_moves
+933,B/606-10-32-36/prices+promisedTotal,1,todo,,,
+934,B/606-10-32-37/regularSingle+regularBundle,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+935,B/606-10-32-37/regularSingle+sameDiscount,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+936,B/606-10-32-37/regularSingle+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+937,B/606-10-32-37/regularBundle+sameDiscount,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+938,B/606-10-32-37/regularBundle+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+939,B/606-10-32-37/sameDiscount+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+940,B/606-10-32-37/regularSingle+regularBundle+sameDiscount,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+941,B/606-10-32-37/regularSingle+regularBundle+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+942,B/606-10-32-37/regularSingle+sameDiscount+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+943,B/606-10-32-37/regularBundle+sameDiscount+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+944,B/606-10-32-37/regularSingle+regularBundle+sameDiscount+attributable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-37/joint; scan.py#joint_moves
+945,B/606-10-32-40/specific+consistentWithObjective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-40/joint; scan.py#joint_moves
+946,B/606-10-32-43/fulfilled+allocatedChange,1,todo,,,
+947,B/606-10-32-44/subsetOnly+specific,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-44/joint; scan.py#joint_moves
+948,B/606-10-32-44/subsetOnly+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-44/joint; scan.py#joint_moves
+949,B/606-10-32-44/specific+consistent,1,covered,finite-minimal,1,snapshot.json/rules/606-10-32-44/joint; scan.py#joint_moves
+950,B/606-10-32-44/subsetOnly+specific+consistent,1,covered,finite-minimal,0,snapshot.json/rules/606-10-32-44/joint; scan.py#joint_moves
+951,B/606-10-45-1/eitherPerformed+unconditionalOpen,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-1/joint; scan.py#joint_moves
+952,B/606-10-45-1/eitherPerformed+separate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-1/joint; scan.py#joint_moves
+953,B/606-10-45-1/unconditionalOpen+separate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-1/joint; scan.py#joint_moves
+954,B/606-10-45-1/eitherPerformed+unconditionalOpen+separate,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-1/joint; scan.py#joint_moves
+955,B/606-10-45-2/transferred+paid,2,covered,finite-minimal,3,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+956,B/606-10-45-2/transferred+unconditional,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+957,B/606-10-45-2/transferred+due,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+958,B/606-10-45-2/paid+unconditional,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+959,B/606-10-45-2/paid+due,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+960,B/606-10-45-2/unconditional+due,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+961,B/606-10-45-2/transferred+paid+unconditional,2,covered,finite-minimal,0,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+962,B/606-10-45-2/transferred+paid+due,2,covered,finite-minimal,0,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+963,B/606-10-45-2/transferred+unconditional+due,2,covered,finite-minimal,1,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+964,B/606-10-45-2/paid+unconditional+due,2,covered,finite-minimal,0,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+965,B/606-10-45-2/transferred+paid+unconditional+due,2,covered,finite-minimal,0,snapshot.json/rules/606-10-45-2/joint; scan.py#joint_moves
+966,B/606-10-45-3/transferred+hasRight,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+967,B/606-10-45-3/transferred+paid,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+968,B/606-10-45-3/transferred+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+969,B/606-10-45-3/transferred+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+970,B/606-10-45-3/hasRight+paid,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+971,B/606-10-45-3/hasRight+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+972,B/606-10-45-3/hasRight+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+973,B/606-10-45-3/paid+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+974,B/606-10-45-3/paid+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+975,B/606-10-45-3/due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+976,B/606-10-45-3/transferred+hasRight+paid,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+977,B/606-10-45-3/transferred+hasRight+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+978,B/606-10-45-3/transferred+hasRight+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+979,B/606-10-45-3/transferred+paid+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+980,B/606-10-45-3/transferred+paid+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+981,B/606-10-45-3/transferred+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+982,B/606-10-45-3/hasRight+paid+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+983,B/606-10-45-3/hasRight+paid+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+984,B/606-10-45-3/hasRight+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+985,B/606-10-45-3/paid+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+986,B/606-10-45-3/transferred+hasRight+paid+due,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+987,B/606-10-45-3/transferred+hasRight+paid+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+988,B/606-10-45-3/transferred+hasRight+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+989,B/606-10-45-3/transferred+paid+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+990,B/606-10-45-3/hasRight+paid+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+991,B/606-10-45-3/transferred+hasRight+paid+due+receivable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-3/joint; scan.py#joint_moves
+992,B/606-10-45-4/presentRight+onlyTimeOrDue,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-4/joint; scan.py#joint_moves
+993,B/606-10-45-4/presentRight+settled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-4/joint; scan.py#joint_moves
+994,B/606-10-45-4/onlyTimeOrDue+settled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-4/joint; scan.py#joint_moves
+995,B/606-10-45-4/presentRight+onlyTimeOrDue+settled,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-4/joint; scan.py#joint_moves
+996,B/606-10-45-5/alternative+distinguishable,1,covered,finite-minimal,1,snapshot.json/rules/606-10-45-5/joint; scan.py#joint_moves
+997,B/606-10-55-18/elected+matchesValue,1,todo,,,
+998,B/606-10-55-18/elected+rightToBill,1,todo,,,
+999,B/606-10-55-18/matchesValue+rightToBill,1,todo,,,
+1000,B/606-10-55-18/elected+matchesValue+rightToBill,1,todo,,,
+1001,B/606-10-55-23/gross+entitled,1,todo,,,
+1002,B/606-10-55-23/gross+recovery,1,todo,,,
+1003,B/606-10-55-23/entitled+recovery,1,todo,,,
+1004,B/606-10-55-23/gross+entitled+recovery,1,todo,,,
+1005,B/606-10-55-26/oldRefund+newRefund,1,todo,,,
+1006,B/606-10-55-27/carrying+recoveryCost,1,todo,,,
+1007,B/606-10-55-27/carrying+decline,1,todo,,,
+1008,B/606-10-55-27/recoveryCost+decline,1,todo,,,
+1009,B/606-10-55-27/carrying+recoveryCost+decline,1,todo,,,
+1010,B/606-10-55-28/sameType+quality,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1011,B/606-10-55-28/sameType+condition,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1012,B/606-10-55-28/sameType+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1013,B/606-10-55-28/quality+condition,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1014,B/606-10-55-28/quality+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1015,B/606-10-55-28/condition+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1016,B/606-10-55-28/sameType+quality+condition,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1017,B/606-10-55-28/sameType+quality+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1018,B/606-10-55-28/sameType+condition+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1019,B/606-10-55-28/quality+condition+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1020,B/606-10-55-28/sameType+quality+condition+price,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-28/joint; scan.py#joint_moves
+1021,B/606-10-55-31/promisedWarranty+soldSeparately,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-31/joint; scan.py#joint_moves
+1022,B/606-10-55-79/deliveredForResale+consigned,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-79/joint; scan.py#joint_moves
+1023,B/606-10-55-83/substantive+identified,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1024,B/606-10-55-83/substantive+ready,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1025,B/606-10-55-83/substantive+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1026,B/606-10-55-83/substantive+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1027,B/606-10-55-83/identified+ready,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1028,B/606-10-55-83/identified+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1029,B/606-10-55-83/identified+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1030,B/606-10-55-83/ready+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1031,B/606-10-55-83/ready+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1032,B/606-10-55-83/canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1033,B/606-10-55-83/substantive+identified+ready,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1034,B/606-10-55-83/substantive+identified+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1035,B/606-10-55-83/substantive+identified+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1036,B/606-10-55-83/substantive+ready+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1037,B/606-10-55-83/substantive+ready+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1038,B/606-10-55-83/substantive+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1039,B/606-10-55-83/identified+ready+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1040,B/606-10-55-83/identified+ready+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1041,B/606-10-55-83/identified+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1042,B/606-10-55-83/ready+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1043,B/606-10-55-83/substantive+identified+ready+canUse,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1044,B/606-10-55-83/substantive+identified+ready+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1045,B/606-10-55-83/substantive+identified+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1046,B/606-10-55-83/substantive+ready+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1047,B/606-10-55-83/identified+ready+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1048,B/606-10-55-83/substantive+identified+ready+canUse+redirect,2,covered,finite-minimal,1,snapshot.json/rules/606-10-55-83/joint; scan.py#joint_moves
+1049,B/606-10-55-84/recognized+assessed,1,covered,finite-minimal,3,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1050,B/606-10-55-84/recognized+remaining,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1051,B/606-10-55-84/recognized+allocated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1052,B/606-10-55-84/assessed+remaining,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1053,B/606-10-55-84/assessed+allocated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1054,B/606-10-55-84/remaining+allocated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1055,B/606-10-55-84/recognized+assessed+remaining,1,covered,finite-minimal,0,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1056,B/606-10-55-84/recognized+assessed+allocated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1057,B/606-10-55-84/recognized+remaining+allocated,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1058,B/606-10-55-84/assessed+remaining+allocated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1059,B/606-10-55-84/recognized+assessed+remaining+allocated,1,covered,finite-minimal,0,snapshot.json/rules/606-10-55-84/joint; scan.py#joint_moves
+1060,B/606-10-55-87/clause+objective,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-87/joint; scan.py#joint_moves
+1061,B/606-10-55-87/clause+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-87/joint; scan.py#joint_moves
+1062,B/606-10-55-87/objective+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-87/joint; scan.py#joint_moves
+1063,B/606-10-55-87/clause+objective+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-87/joint; scan.py#joint_moves
+1064,B/606-10-55-88/trial+uncommitted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1065,B/606-10-55-88/trial+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1066,B/606-10-55-88/trial+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1067,B/606-10-55-88/uncommitted+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1068,B/606-10-55-88/uncommitted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1069,B/606-10-55-88/accepted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1070,B/606-10-55-88/trial+uncommitted+accepted,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1071,B/606-10-55-88/trial+uncommitted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1072,B/606-10-55-88/trial+accepted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1073,B/606-10-55-88/uncommitted+accepted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves
+1074,B/606-10-55-88/trial+uncommitted+accepted+expired,1,covered,finite-minimal,1,snapshot.json/rules/606-10-55-88/joint; scan.py#joint_moves

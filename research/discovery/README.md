@@ -2,6 +2,8 @@
 
 [离线交互页](explore.html) · [全部结果](snapshot.json) · [Lean 证明](Certificates.lean) · [扫描器](scan.py) · [反例测试](test_scan.py)
 
+**准备继续搜索**　先读[共享进度与下一条路径](tracker/PROGRESS.md)和[协作流程](tracker/README.md)。常规接力无需重跑全量扫描。可查看[已覆盖的路径及证据](tracker/paths.csv)和[旧交互实验记录](tracker/history.csv)。
+
 研究快照固定于 [Lean GAAP d944396](https://github.com/Pzlipzli/lean-gaap/tree/d9443965a1c3631ed0376d06c59e675d1c9d65e7) 的首批 100 个段落和 13 个交互模型。两个集合存在复用，不能相加。下载 `explore.html` 后可直接打开。网页使用已算好的快照。复现需要运行下方命令。
 
 **先定义能检查的集合，再报告覆盖率。** 可以证明某些模型的某类边界已全部覆盖，也能列出遗漏风险。无从据此断言所有 US GAAP 的解释、交易或操纵手段已经查完。
