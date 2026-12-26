@@ -1,0 +1,26 @@
+{
+  "method": "scalable-discovery-v2",
+  "base_commit": "d19f5250870ce3c321a86760cf2419e841899f83",
+  "receipt": "f527116b55ff564240c268294932ded4046f779257e105d354d2d70ee9b3c025",
+  "lean": "4.19.0",
+  "scope": "method, archived controls and synthetic tests only",
+  "asc_ids_changed": [],
+  "source_sha256": {
+    "../snapshot.json": "7f505d0a33179a42fb0d8e1e6fa1f39296e9bcb8b37ad192d4444bfbec866b7e",
+    "../tracker/paths.csv": "9fec5be5e1c20c25796131b33c48e38368f8ac54d01db76303dac5e49a479474",
+    "../tracker/plan.py": "c764fdb43d5e39fac13f3ae74d43f4892809202572d6647285731181da6a913f"
+  },
+  "artifact_sha256": {
+    "Core.lean": "df5e35053ffaaf5ee08aa02cf739b9f9a5032a2943b6b82a2645f1ee15393bec",
+    "README.md": "76ee26ba96b65f2b148973a288c4077fbea05374aa97a358d84e7509b710334f",
+    "cores.py": "7b9dc7bcd330343e7d82edfd970e9b4133a9062c2441b53caba2c22de608bad6",
+    "interfaces.json": "6946c4a4176f6d30d9e07868847e579eb81a760b9299b24746fb12fc8aa77cca",
+    "packages.csv": "11fa3a907167ef4b8dd785c961fe903939bf82f53db4baf0c98a2fb327fdef49",
+    "pilot.py": "b6de8b2281098d3d04e907fad2c46912644fc6150971203cc19f77a4404349fc",
+    "report.json": "02fa05bcf4f7a122ea4506e17b7680336d78b70d2b85253081ec24ccb2e45160",
+    "routing.py": "f04b7948f96ea45fa5111eee359a5f8e0710f1f71d0b9d255eef84e7c51555cd",
+    "symbolic.py": "fb41a9514dd10d8e9087dfac0a84dc3a6135d6d2819a631a48c64f3672e49c04",
+    "synthetic.json": "f9af5b68c8eb43c3e2a6b5f79bf90b0b877f70b592d5f31e2388ccd637dad876",
+    "test_scale.py": "5813cfa656ce83c081f08d3f9c30e1c88e971fb28910667e31899937a8cb925c"
+  }
+}

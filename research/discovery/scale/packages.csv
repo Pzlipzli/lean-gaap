@@ -1,0 +1,101 @@
+段落,主题,项目修订,接口状态,旧版显式依赖,候选交互映射,原有待查路径数,同一模型的待查路径（起点）
+340-40-25-1,取得成本资本化,1,待复核,,R07,0,
+340-40-25-2,增量取得成本,1,待复核,,R07,0,
+340-40-25-3,取得合同与否均发生的成本,1,待复核,,R13,0,
+340-40-25-4,取得成本的一年简化,2,待复核,R08,R08,0,
+340-40-25-5,履约成本资本化门槛,1,待复核,,,0,
+340-40-25-6,其他专题优先,1,待复核,,,0,
+340-40-25-7,直接相关成本类型,1,待复核,,,0,
+340-40-25-8,应立即费用化的履约成本,1,待复核,,,0,
+340-40-35-1,合同成本摊销,2,待复核,R09,R09,7,A/cost | A/months | A/elapsed | B/cost+months | B/cost+elapsed | B/months+elapsed | B/cost+months+elapsed
+340-40-35-2,摊销估计变更,1,待复核,,,0,
+340-40-35-3,合同成本减值,1,待复核,,,15,A/book | A/future | A/unearned | A/directCosts | B/book+future | B/book+unearned | B/book+directCosts | B/future+unearned | B/future+directCosts | B/unearned+directCosts | B/book+future+unearned | B/book+future+directCosts | B/book+unearned+directCosts | B/future+unearned+directCosts | B/book+future+unearned+directCosts
+340-40-35-5,减值测试顺序,1,待复核,,,15,A/otherStep | A/contractStep | A/groupStep | A/updatedIncluded | B/otherStep+contractStep | B/otherStep+groupStep | B/otherStep+updatedIncluded | B/contractStep+groupStep | B/contractStep+updatedIncluded | B/groupStep+updatedIncluded | B/otherStep+contractStep+groupStep | B/otherStep+contractStep+updatedIncluded | B/otherStep+groupStep+updatedIncluded | B/contractStep+groupStep+updatedIncluded | B/otherStep+contractStep+groupStep+updatedIncluded
+340-40-35-6,已确认减值不得转回,1,待复核,,,3,A/priorLoss | A/proposed | B/priorLoss+proposed
+360-10-35-17,长期资产可收回性,2,待复核,R10,R10,4,B/book+flows | B/book+fair | B/flows+fair | B/book+flows+fair
+606-10-25-1,合同成立的五项条件,1,待复核,,,0,
+606-10-25-2,协议的可执行性,1,待复核,,,0,
+606-10-25-3,合同期间,1,待复核,,,7,A/first | A/last | A/current | B/first+last | B/first+current | B/last+current | B/first+last+current
+606-10-25-4,双方可无偿终止,1,待复核,,,0,
+606-10-25-5,已合格合同的重评限制,1,待复核,,,0,
+606-10-25-6,未合格合同的持续评估,1,待复核,,,0,
+606-10-25-7,未合格合同的收款转收入,1,待复核,,,0,
+606-10-25-8,未合格时收到的对价,1,待复核,,,7,A/received | A/qualified | A/exceptionMet | B/received+qualified | B/received+exceptionMet | B/qualified+exceptionMet | B/received+qualified+exceptionMet
+606-10-25-9,合同合并,2,待复核,R01,R01,0,
+606-10-25-10,合同变更成立,1,待复核,,,0,
+606-10-25-11,变更价格待定,1,待复核,,,0,
+606-10-25-12,变更单独成约,1,待复核,,,0,
+606-10-25-13,变更后剩余对价,1,待复核,,,15,A/separate | A/remainingDistinct | A/unrecognized | A/change | B/separate+remainingDistinct | B/separate+unrecognized | B/separate+change | B/remainingDistinct+unrecognized | B/remainingDistinct+change | B/unrecognized+change | B/separate+remainingDistinct+unrecognized | B/separate+remainingDistinct+change | B/separate+unrecognized+change | B/remainingDistinct+unrecognized+change | B/separate+remainingDistinct+unrecognized+change
+606-10-25-14,识别履约义务,1,待复核,,,0,
+606-10-25-15,系列转移模式,1,待复核,,,0,
+606-10-25-16,明示和默示承诺,1,待复核,,,0,
+606-10-25-16A,不重大项目的成本,1,待复核,,,7,A/immaterial | A/revenueFirst | A/cost | B/immaterial+revenueFirst | B/immaterial+cost | B/revenueFirst+cost | B/immaterial+revenueFirst+cost
+606-10-25-16B,重大权利例外,1,待复核,,,0,
+606-10-25-17,履约准备活动,1,待复核,,,0,
+606-10-25-18,承诺类型举例,1,待复核,,,0,
+606-10-25-18A,控制转移前运输,1,待复核,,,0,
+606-10-25-18B,控制转移后运输,1,待复核,,,15,A/afterControl | A/elected | A/revenueFirst | A/cost | B/afterControl+elected | B/afterControl+revenueFirst | B/afterControl+cost | B/elected+revenueFirst | B/elected+cost | B/revenueFirst+cost | B/afterControl+elected+revenueFirst | B/afterControl+elected+cost | B/afterControl+revenueFirst+cost | B/elected+revenueFirst+cost | B/afterControl+elected+revenueFirst+cost
+606-10-25-19,可区分的商品或服务,2,待复核,R02,R02,0,
+606-10-25-20,可随时取得的资源,1,待复核,,,0,
+606-10-25-21,不可单独识别的迹象,1,待复核,,,0,
+606-10-25-22,组合至可区分,1,待复核,,,1,A/layers
+606-10-25-23,控制权转移与确认,1,待复核,,R04,3,A/controlPassed | A/allocated | B/controlPassed+allocated
+606-10-25-24,履约时间分类,1,待复核,,R04,0,
+606-10-25-25,控制的两项能力,1,待复核,,,0,
+606-10-25-26,回购安排复核,1,待复核,,,0,
+606-10-25-27,时段法三条路径,2,待复核,R03,R03,0,
+606-10-25-28,无替代用途,1,待复核,,,0,
+606-10-25-29,迄今履约收款权,1,待复核,,,0,
+606-10-25-30,时点确认门槛,2,待复核,R04,R04,0,
+606-10-25-31,时段法累计收入,1,待复核,,,7,A/amount | A/done | A/total | B/amount+done | B/amount+total | B/done+total | B/amount+done+total
+606-10-25-32,进度方法的一致性,1,待复核,,,0,
+606-10-25-33,进度方法评估,1,待复核,,,0,
+606-10-25-34,排除未转移项目,1,待复核,,,1,A/items
+606-10-25-35,履约进度估计变更,1,待复核,,,0,
+606-10-25-36,进度信息可靠性,1,待复核,,,0,
+606-10-25-37,按可收回成本确认,1,待复核,,,7,A/measurable | A/recoverable | A/incurred | B/measurable+recoverable | B/measurable+incurred | B/recoverable+incurred | B/measurable+recoverable+incurred
+606-10-32-1,履约时确认的金额,1,待复核,,,15,A/satisfied | A/fixed | A/variablePart | A/constrained | B/satisfied+fixed | B/satisfied+variablePart | B/satisfied+constrained | B/fixed+variablePart | B/fixed+constrained | B/variablePart+constrained | B/satisfied+fixed+variablePart | B/satisfied+fixed+constrained | B/satisfied+variablePart+constrained | B/fixed+variablePart+constrained | B/satisfied+fixed+variablePart+constrained
+606-10-32-2,剔除代收款,1,待复核,,,3,A/gross | A/forOthers | B/gross+forOthers
+606-10-32-2A,交易税政策选择,1,待复核,,,0,
+606-10-32-4,交易价格的合同假设,1,待复核,,,0,
+606-10-32-7,隐含价格让步,1,待复核,,,0,
+606-10-32-8,期望值法,1,待复核,,,7,A/a | A/b | A/p | B/a+b | B/a+p | B/b+p | B/a+b+p
+606-10-32-10,退款负债,1,待复核,,,3,A/received | A/entitled | B/received+entitled
+606-10-32-11,限制可变对价,1,待复核,,,3,A/estimate | A/supportedCap | B/estimate+supportedCap
+606-10-32-14,期末交易价格重估,1,待复核,,,0,
+606-10-32-17,重大融资成分排除,1,待复核,,,0,
+606-10-32-18,一年内融资简化,1,待复核,,,0,
+606-10-32-19,折现率锁定,1,待复核,,,3,A/initialBps | A/appliedBps | B/initialBps+appliedBps
+606-10-32-20,融资影响的列报,1,待复核,,,0,
+606-10-32-21,非现金对价计量日,1,待复核,,,3,A/qualifiedOn | A/measuredOn | B/qualifiedOn+measuredOn
+606-10-32-22,无法估计非现金公允价值,1,待复核,,,3,A/fair | A/sellingPrice | B/fair+sellingPrice
+606-10-32-23,非现金对价变动,1,待复核,,,3,A/totalDelta | A/formDelta | B/totalDelta+formDelta
+606-10-32-24,客户提供的投入,1,待复核,,,0,
+606-10-32-25,应付客户的对价,1,待复核,,,3,A/amount | A/distinctExchange | B/amount+distinctExchange
+606-10-32-26,超过取得标的公允价值,1,待复核,,,3,A/payment | A/fair | B/payment+fair
+606-10-32-27,冲减收入的时点,1,待复核,,,3,A/revenueDate | A/paidOrPromised | B/revenueDate+paidOrPromised
+606-10-32-30,单项系列的例外,1,待复核,,,0,
+606-10-32-31,相对单独售价分摊,1,待复核,,,7,A/price | A/a | A/b | B/price+a | B/price+b | B/a+b | B/price+a+b
+606-10-32-33,估计单独售价的复核,1,待复核,,,0,
+606-10-32-34,余值法资格,1,待复核,,,0,
+606-10-32-36,合同折扣,1,待复核,,,3,A/prices | A/promisedTotal | B/prices+promisedTotal
+606-10-32-37,折扣定向分配,1,待复核,,,0,
+606-10-32-40,可变对价定向分配,1,待复核,,,0,
+606-10-32-43,交易价格变动的当期影响,1,待复核,,,3,A/fulfilled | A/allocatedChange | B/fulfilled+allocatedChange
+606-10-32-44,价格变化定向分配的限制,1,待复核,,,0,
+606-10-45-1,无条件收款权单列,1,待复核,,,0,
+606-10-45-2,合同负债,2,待复核,R06,R06,0,
+606-10-45-3,合同资产,1,待复核,,R11,0,
+606-10-45-4,应收款,1,待复核,,R12,0,
+606-10-45-5,合同资产使用其他名称,1,待复核,,,0,
+606-10-55-18,按有权开票金额确认,1,待复核,,,7,A/elected | A/matchesValue | A/rightToBill | B/elected+matchesValue | B/elected+rightToBill | B/matchesValue+rightToBill | B/elected+matchesValue+rightToBill
+606-10-55-23,附退货权销售,1,待复核,,,7,A/gross | A/entitled | A/recovery | B/gross+entitled | B/gross+recovery | B/entitled+recovery | B/gross+entitled+recovery
+606-10-55-26,期末退款估计调整,1,待复核,,,3,A/oldRefund | A/newRefund | B/oldRefund+newRefund
+606-10-55-27,收回商品权资产,1,待复核,,,7,A/carrying | A/recoveryCost | A/decline | B/carrying+recoveryCost | B/carrying+decline | B/recoveryCost+decline | B/carrying+recoveryCost+decline
+606-10-55-28,等同商品交换,1,待复核,,,0,
+606-10-55-31,单独购买的保修,1,待复核,,,0,
+606-10-55-79,寄售交货,1,待复核,,,0,
+606-10-55-83,售后代管附加门槛,2,待复核,R05,R05,0,
+606-10-55-84,代管服务的剩余义务,1,待复核,,,0,
+606-10-55-87,无法客观核实验收条件,1,待复核,,,0,
+606-10-55-88,试用期控制转移,1,待复核,,,0,

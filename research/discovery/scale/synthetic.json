@@ -1,0 +1,5 @@
+{
+  "scope": "虚构案例，仅验证搜索方法。A、B、C 是三个互斥且穷尽的抽象处理。",
+  "treatments": ["A", "B", "C"],
+  "rejects": {"Rule1": ["A"], "Rule2": ["B"], "Rule3": ["C"]}
+}
